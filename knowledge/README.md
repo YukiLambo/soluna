@@ -23,10 +23,11 @@
 | [11-ziwei-heluo.md](11-ziwei-heluo.md) | 北派河洛：來因宮、向心離心自化；全書富貴貧賤局 | 北派河洛紫微斗數止觀錄、紫微斗數全書完整版 |
 | [12-jyotish.md](12-jyotish.md) | 印度占星：恆星黃道、Vimshottari 大運、八分法、Sade Sati；星座入門 | Jyotish Praveen II、Mehta/Dadwal Ashtakvarga、Chatterjee、Complete Guide to Your Horoscope |
 | [13-ziwei-bazi-qizheng.md](13-ziwei-bazi-qizheng.md) | 紫微轉宮、官帶；八字快速計分；七政四餘 | 紫微斗數講義、天紀筆記、九龍道長八字教程、七政四餘論命 |
+| [14-qimen.md](14-qimen.md) | 奇門遁甲：時家轉盤起局、九宮報數斷事、用神、十干克應、應期 | 九宮奇門、探秘奇門遁甲、李氏家傳奇門教材 |
 
 ## AI 解讀點樣用呢啲規則
 
-DeepSeek 解讀嘅提示（`prompt()`）會按任務自動加入相關規則：卜卦同擇日用 `HZ_RULES`，運勢同計劃用 `EB_RULES`，事業同天賦用 `CAREER_RULES`，紫微用 `ZW_RULES`。改咗呢度嘅規則，記得同步改呢幾段文字。
+DeepSeek 解讀嘅提示（`prompt()`）會按任務自動加入相關規則：卜卦同擇日用 `HZ_RULES`，運勢同計劃用 `EB_RULES`，事業同天賦用 `CAREER_RULES`，紫微用 `ZW_RULES`，奇門用 `QM_RULES`。改咗呢度嘅規則，記得同步改呢幾段文字。
 
 ## 星曆同計算原則
 
@@ -47,3 +48,4 @@ Yuki 上載嘅原書只留喺專案私人上載區，唔放入呢個公開 repo�
 - 2026-11-29：加入印度占星（Vimshottari 大運、八分法 BAV/SAV 同 Kakshya、Sade Sati、Yogakaraka）同星座邊界提示。
 - 2026-11-29：加入雷諾曼（36 張、組合讀法、三張／五張／九宮格）同塔羅補充。
 - 2026-11-29：加入紫微轉宮（財庫、股東位、藏福）、天紀官帶分類、八字快速計分，同七政四餘簡介。
+- 2026-11-29：加入奇門遁甲（時家轉盤起局、九宮報數紅吉綠凶計分、用神、十干克應 81 格、應期、方位），App 占卜頁新增「奇門遁甲」。

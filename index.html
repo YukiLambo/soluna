@@ -101,7 +101,7 @@ header.top{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filt
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--fg);border-left:1px solid var(--fg)}
 .tiles button{border:0;border-right:1px solid var(--fg);border-bottom:1px solid var(--fg);background:var(--bg);padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:background .15s,color .15s}
 .tiles button svg{width:40px;height:40px}
-.tiles button:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;justify-content:center;gap:14px;padding:14px 10px}
+.tiles button:last-child:nth-child(3n+1){grid-column:1/-1!important;flex-direction:row;justify-content:center;gap:14px;padding:14px 10px}
 .tiles button svg *{stroke:currentColor;fill:none;stroke-width:1.2}
 .tiles button svg .f{fill:currentColor;stroke:none}
 .tiles button b{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2}
@@ -577,7 +577,7 @@ footer.s-foot .brand{color:#b6b1a9;font-size:11.5px}
 .tiles{border-color:var(--line)}
 .tiles button{background:transparent;border-color:var(--line)}
 .tiles button[aria-pressed="true"]{background:var(--gold2);color:var(--hi-fg)}
-.tiles button[aria-pressed="true"] small{color:#312e61}
+.tiles button[aria-pressed="true"] small{color:inherit;opacity:.75}
 .tiles button b{font-family:"Noto Serif TC",serif;font-weight:400}
 .tiles button small{font-family:var(--f-latin);font-style:normal}
 .ln-spread{display:grid;gap:10px;justify-content:center}
@@ -594,6 +594,23 @@ footer.s-foot .brand{color:#b6b1a9;font-size:11.5px}
 .ln-num{position:absolute;top:5px;left:7px;font-size:10px;color:var(--mute);font-variant-numeric:tabular-nums}
 .ln-card em{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;padding:0 7px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute2);white-space:nowrap}
 .ln-5 .ln-card b{font-size:13px}.ln-5 .ln-card small{display:none}
+.qm-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto;width:100%}
+.qm-pick button{aspect-ratio:1.5/1;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--fg);font-family:"Noto Serif TC",serif;font-size:22px;font-variant-numeric:tabular-nums}
+.qm-pick button[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold)}
+.qm-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.qm-c{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px;line-height:1.35;min-height:118px;text-align:center}
+.qm-c[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 14%,transparent);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.qm-h{display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.qm-h small{font-size:11px;color:var(--mute)}
+.qm-h i{font-style:normal;font-size:10px;padding:0 4px;border-radius:999px;border:1px solid var(--line);color:var(--mute2)}
+.qm-l[data-t="x"],.qm-gz b[data-t="x"]{color:#c97a72}
+.qm-l[data-t="g"],.qm-gz b[data-t="g"]{color:var(--gold)}
+.qm-gz{display:flex;flex-direction:column;align-items:center;margin-top:3px;font-family:"Noto Serif TC",serif;line-height:1.15}
+.qm-gz b{font-weight:400;font-size:16px}.qm-gz b+b{font-size:13px;opacity:.75;border-top:1px solid var(--line);padding-top:1px}
+.qm-seg{flex-wrap:wrap;border-radius:20px;overflow:visible}.qm-seg button{flex:1 0 22%}
+.qm-5{justify-content:center;color:var(--mute)}.qm-5 small{font-size:11px}.qm-5 span{font-size:12px}
+.tiles{grid-template-columns:repeat(6,1fr)}.tiles button{grid-column:span 2}
+.tiles button:last-child:nth-child(3n+2),.tiles button:nth-last-child(2):nth-child(3n+1){grid-column:span 3}
 .q-box{border:1px solid var(--line);border-radius:16px;padding:14px 16px 10px;background:color-mix(in srgb,var(--surface) 70%,transparent);display:flex;flex-direction:column;gap:6px;transition:border-color .2s}
 .q-box:focus-within{border-color:var(--gold)}
 .q-lab{font-size:12.5px;letter-spacing:.12em;color:var(--gold)}
@@ -3355,12 +3372,15 @@ function ziweiGrid(z,o){
 /* ============ Oracle ============ */
 const ORICON={"tarot": "<svg viewBox=\"0 0 40 40\"><rect x=\"9\" y=\"5\" width=\"16\" height=\"27\" rx=\"1\" transform=\"rotate(-10 17 18)\"/><rect x=\"15\" y=\"8\" width=\"16\" height=\"27\" rx=\"1\"/><path d=\"M23 15 L25 20 L23 25 L21 20Z\" class=\"f\"/></svg>", "shin": "<svg viewBox=\"0 0 40 40\"><path d=\"M20 6 V10 M13 24 C13 14 27 14 27 24 L29 28 H11 Z\"/><circle cx=\"20\" cy=\"31\" r=\"2\" class=\"f\"/><ellipse cx=\"9\" cy=\"35\" rx=\"1.6\" ry=\".8\" class=\"f\"/><ellipse cx=\"31\" cy=\"34\" rx=\"1.6\" ry=\".8\" class=\"f\"/><ellipse cx=\"25\" cy=\"37\" rx=\"1.6\" ry=\".8\" class=\"f\"/></svg>", "dream": "<svg viewBox=\"0 0 40 40\"><path d=\"M25 6 A14 14 0 1 0 34 26 A11 11 0 1 1 25 6Z\"/><path d=\"M30 9 L31 11 L33 12 L31 13 L30 15 L29 13 L27 12 L29 11Z\" class=\"f\"/></svg>", "face": "<svg viewBox=\"0 0 40 40\"><path d=\"M13 30 C9 22 10 8 20 8 C30 8 31 22 27 30 C24 34 16 34 13 30Z\"/><path d=\"M15 18 H18 M22 18 H25 M20 19 V24 H18 M17 28 C19 29 21 29 23 28\"/></svg>", "ifa": "<svg viewBox=\"0 0 40 40\"><path d=\"M8 8 C14 12 14 30 8 34 M32 8 C26 12 26 30 32 34 M8 8 Q20 2 32 8\"/><ellipse cx=\"12\" cy=\"14\" rx=\"2.4\" ry=\"3.4\"/><ellipse cx=\"12\" cy=\"24\" rx=\"2.4\" ry=\"3.4\" class=\"f\"/><ellipse cx=\"28\" cy=\"14\" rx=\"2.4\" ry=\"3.4\" class=\"f\"/><ellipse cx=\"28\" cy=\"24\" rx=\"2.4\" ry=\"3.4\"/></svg>", "runes": "<svg viewBox=\"0 0 40 40\"><path d=\"M10 34 V14 C10 6 30 6 30 14 V34 Z\"/><path d=\"M20 12 V30 M20 16 L26 12 M20 22 L26 18\"/></svg>"};
 let orTab=store("xuanjing.or")||"tarot";if(orTab==="dream")orTab="tarot";
+const OR_TABS=[["tarot","塔羅","Tarot · 타로"],["leno","雷諾曼","Lenormand"],["horary","卜卦占星","Horary"],["elect","擇日","Electional"],["omen","身體預兆","Body Omens"],["qimen","奇門遁甲","Qi Men Dun Jia"],["meihua","梅花易數","Plum Blossom I Ching"],["shin","神占","Mudang · 신점"],["face","面相手相","Face & Palm"],["ifa","Ifá 占卜","Yorùbá Opele"],["runes","盧恩符文","Witch Runes"]];
+let orJump=false;
 function renderOracle(el){
-  const tabs=[["tarot","塔羅","Tarot · 타로"],["leno","雷諾曼","Lenormand"],["horary","卜卦占星","Horary"],["elect","擇日","Electional"],["omen","身體預兆","Body Omens"],["meihua","梅花易數","Plum Blossom I Ching"],["shin","神占","Mudang · 신점"],["face","面相手相","Face & Palm"],["ifa","Ifá 占卜","Yorùbá Opele"],["runes","盧恩符文","Witch Runes"]];
+  const tabs=OR_TABS;
   el.innerHTML=`<a class="back-link" href="#me">${ic("arrow")} 返回我的</a><div class="stack"><span class="eyebrow">占卜</span><h1>問一個問題<span class="lat">ask, then listen</span></h1></div>
   <div class="tiles" role="group" aria-label="占卜方法">${tabs.map(([k,n,e])=>`<button type="button" data-k="${k}" aria-pressed="${orTab===k}">${ORICON[k]}<b>${n}</b><small>${e}</small></button>`).join("")}</div><div id="orBody" class="stack" style="gap:22px"></div>`;
-  el.querySelectorAll(".tiles button").forEach(b=>b.onclick=()=>{orTab=b.dataset.k;store("xuanjing.or",orTab);renderOracle(el)});
-  (({tarot:orTarot,meihua:orMeihua,shin:orShin,face:orFace,ifa:orIfa,runes:orRunes,horary:orHorary,elect:orElect,omen:orOmen,leno:orLeno})[orTab]||orTarot)($("#orBody",el));
+  el.querySelectorAll(".tiles button").forEach(b=>b.onclick=()=>{orTab=b.dataset.k;store("xuanjing.or",orTab);orJump=true;renderOracle(el)});
+  (({tarot:orTarot,meihua:orMeihua,shin:orShin,face:orFace,ifa:orIfa,runes:orRunes,horary:orHorary,elect:orElect,omen:orOmen,leno:orLeno,qimen:orQimen})[orTab]||orTarot)($("#orBody",el));
+  if(orJump){orJump=false;const ob=$("#orBody",el);requestAnimationFrame(()=>{const y=ob.getBoundingClientRect().top+scrollY-(innerWidth<760?70:90);scrollTo({top:Math.max(0,y),behavior:"smooth"})})}
 }
 
 /* ===== 梅花易數（先天數起卦、體用生剋） ===== */
@@ -4266,6 +4286,180 @@ function orLeno(el){
     ai.appendChild(aiBlock("雷諾曼完整解讀",()=>prompt(`使用者用雷諾曼（Lenormand）${sp===9?"九宮格":sp+"張"}牌陣占卜${q?`，問題：「${q}」`:""}，範疇：${LENO_TOPIC[tp].n}。牌（順序）：${cards.map((c,i)=>`${i+1}. ${c[0]}（${c[2]}）`).join("；")}。雷諾曼讀法：牌兩張兩張連住讀，前一張係名詞、後一張係形容；九宮格中間一行係過去現在將來，上面一行係壓住件事嘅外力，下面一行係使用者可以改變嘅建議，四角係框架；講具體、直接、溫暖，最後俾一個實際行動建議。`,chart),{local:()=>R.map(([k,t])=>`## ${k}\n${t}`).join("\n\n"),save:()=>({kind:"雷諾曼",title:LENO_TOPIC[tp].n,q,result:cards.map(c=>c[0]).join("、")})}));
   })}
 
+/* ---------- 奇門遁甲（時家轉盤；九宮報數斷事 + 用神 + 十干克應） ---------- */
+ORICON.qimen='<svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" rx="1.5"/><path d="M15.7 7v26M24.3 7v26M7 15.7h26M7 24.3h26"/><circle cx="20" cy="20" r="2.2" class="f"/><path d="M20 3v3M20 34v3M3 20h3M34 20h3"/></svg>';
+const QM_RING=[1,8,3,4,9,2,7,6];
+const QM_STAR=["天蓬","天任","天沖","天輔","天英","天芮","天柱","天心"];
+const QM_DOOR=["休門","生門","傷門","杜門","景門","死門","驚門","開門"];
+const QM_GOD=["值符","螣蛇","太陰","六合","白虎","玄武","九地","九天"];
+const QM_YI="戊己庚辛壬癸丁丙乙";
+const QM_PN={1:"坎一",8:"艮八",3:"震三",4:"巽四",9:"離九",2:"坤二",7:"兌七",6:"乾六",5:"中五"};
+const QM_DIR={1:"正北",8:"東北",3:"正東",4:"東南",9:"正南",2:"西南",7:"正西",6:"西北"};
+const QM_PEL={1:4,8:2,3:0,4:0,9:1,2:2,7:3,6:3};
+const QM_DEL={休門:4,生門:2,傷門:0,杜門:0,景門:1,死門:2,驚門:3,開門:3};
+const QM_ZP={子:1,丑:8,寅:8,卯:3,辰:4,巳:4,午:9,未:2,申:2,酉:7,戌:6,亥:6};
+const QM_JQ={冬至:[1,7,4],小寒:[2,8,5],大寒:[3,9,6],立春:[8,5,2],雨水:[9,6,3],驚蟄:[1,7,4],春分:[3,9,6],清明:[4,1,7],穀雨:[5,2,8],立夏:[4,1,7],小滿:[5,2,8],芒種:[6,3,9],
+  夏至:[9,3,6],小暑:[8,2,5],大暑:[7,1,4],立秋:[2,5,8],處暑:[1,4,7],白露:[9,3,6],秋分:[7,1,4],寒露:[6,9,3],霜降:[5,8,2],立冬:[6,9,3],小雪:[5,8,2],大雪:[4,7,1]};
+const QM_YANG="冬至小寒大寒立春雨水驚蟄春分清明穀雨立夏小滿芒種";
+const QM_T2={"惊蛰":"驚蟄","谷雨":"穀雨","小满":"小滿","芒种":"芒種","处暑":"處暑"};
+/* 符號含意（論事），分數跟九宮報數法：神 20、星 20、門 40、天地盤干各 10；大凶符號一見即否決 */
+const QM_SYM={
+  值符:[1,"貴人同上司撐你，有後台"],螣蛇:[0,"心緒不定、虛驚、事情反覆，唔好靠估"],太陰:[1,"暗中有人幫，適合低調部署、私下傾"],六合:[1,"人緣好，合作、中間人、撮合有利"],
+  白虎:[-1,"阻力大、強勢對手，或者有傷損同衝突"],玄武:[0,"資訊唔透明，提防講大話、小偷小摸"],九地:[0,"慢、穩、低，適合守唔適合衝"],九天:[1,"向上發展，適合高調出擊、擴張"],
+  天蓬:[-1,"冒險、膽大過頭，容易破財"],天任:[1,"穩陣、可靠、肯承擔"],天沖:[0,"行動快、衝勁足，但易急躁"],天輔:[1,"有人提點、利學習同文書"],
+  天英:[0,"有名氣同光芒，但容易心急或者曝光過度"],天芮:[-1,"件事本身有隱藏問題，或者身體要留神"],天柱:[0,"口舌是非、破損，講嘢要小心"],天心:[1,"有方法有策略，利規劃、醫療、管理"],天禽:[0,"居中、平穩"],
+  休門:[1,"關係和睦、可以休養生息，人事順"],生門:[1,"有生機、有利錢，最利求財同置業"],傷門:[0,"競爭、追討、行動中易有損傷"],杜門:[0,"閉塞、要保密，適合收埋做技術嘢"],
+  景門:[0,"文書、計劃、宣傳有利，但虛多實少"],死門:[-1,"門路閂死，停滯、行唔通"],驚門:[0,"驚慌、口舌、官非，要穩住情緒"],開門:[1,"門路打開，利開始、工作、見上司"],
+  乙:[1,"有機會、有希望"],丙:[1,"光明、有轉機、有人睇見你"],丁:[1,"奇蹟同轉機，利文書"],戊:[1,"資本同貴人，有錢有後台"],
+  己:[0,"困、悶、暗地有計算"],庚:[-1,"大阻滯，好似撞埋銅牆鐵壁"],辛:[0,"出錯、糾紛，要小心細節"],壬:[0,"流動、變數多，唔夠穩定"],癸:[0,"拖延、網羅，訊息唔清"]};
+/* 十干克應：天盤干加地盤干（只存名同大意，用自己嘅說法寫） */
+const QM_KY={
+ 戊:{戊:["伏吟",-1,"凡事閉塞，宜守"],乙:["青龍和會",0,"門吉事吉，門凶事凶"],丙:["青龍返首",1,"所謀大吉"],丁:["青龍耀明",1,"利見上司、求名"],己:["貴人入獄",-1,"公私都唔順"],庚:["值符飛宮",-1,"吉事唔吉，主變動搬遷"],辛:["青龍折足",-1,"門吉尚可，門凶損財傷足"],壬:["青龍入天牢",-1,"做咩都受困"],癸:["青龍華蓋",0,"門吉招福，門凶多阻"]},
+ 乙:{戊:["陰害陽門",0,"利陰柔低調之事"],乙:["日奇伏吟",-1,"唔宜求名求利，安守為上"],丙:["奇儀順遂",1,"升職有望；凶星則防感情反目"],丁:["奇儀相佐",1,"最利文書考試"],己:["日奇入墓",-1,"被埋沒，門吉先有轉機"],庚:["日奇被刑",-1,"爭財爭產，夫妻各有心事"],辛:["青龍逃走",-1,"破財、人走、合作散"],壬:["日奇入地",-1,"上下顛倒，防是非"],癸:["華蓋逢星",0,"宜退隱避難"]},
+ 丙:{戊:["飛鳥跌穴",1,"百事吉，可謀大事"],乙:["日月並行",1,"公事私事都吉"],丙:["月奇悖師",-1,"文書遺失、單據唔清"],丁:["星奇朱雀",1,"貴人文書吉利"],己:["火悖入刑",-1,"文書唔通，門凶更凶"],庚:["熒入太白",-1,"破耗、防盜"],辛:["謀事能成",1,"丙辛相合，病者無礙"],壬:["火入天羅",-1,"是非多，主動方唔利"],癸:["華蓋悖師",-1,"小人暗害"]},
+ 丁:{戊:["青龍轉光",1,"升遷、聲望好"],乙:["人遁吉格",1,"婚姻財帛有喜"],丙:["星隨月轉",0,"升得快，但要忍"],丁:["星奇入太陰",1,"文書即到，喜事從心"],己:["火入勾陳",-1,"因女人或私情生是非"],庚:["文書阻隔",-1,"消息受阻；問人則會返"],辛:["朱雀入獄",-1,"官者失位，困者得釋"],壬:["五神互合",1,"貴人相助，事情公道"],癸:["朱雀投江",-1,"口舌官非，音信沉"]},
+ 己:{戊:["犬遇青龍",0,"門吉遂意，門凶白費"],乙:["墓神不明",-1,"宜隱藏唔宜出頭"],丙:["火悖地戶",-1,"冤冤相報"],丁:["朱雀入墓",0,"文書官非先曲後直"],己:["地戶逢鬼",-1,"百事唔遂，暫停"],庚:["刑格返名",-1,"先動手嗰個輸"],辛:["遊魂入墓",-1,"心神不寧"],壬:["地網高張",-1,"防感情糾纏"],癸:["地刑玄武",-1,"病訟都凶"]},
+ 庚:{戊:["天乙伏宮",-1,"百事不可謀"],乙:["太白逢星",-1,"退吉進凶"],丙:["太白入熒",-1,"防賊；客勝主敗"],丁:["亭亭之格",-1,"因私情生是非，門吉有救"],己:["官符刑格",-1,"官司口舌"],庚:["太白同宮",-1,"同輩相爭，橫禍"],辛:["白虎干格",-1,"唔宜遠行同求財"],壬:["上格",-1,"迷路、音信難通"],癸:["大格",-1,"防車禍，行人唔到"]},
+ 辛:{戊:["困龍被伤",-1,"守則可，妄動招禍"],乙:["白虎猖狂",-1,"破敗離散"],丙:["干合悖師",0,"門吉事吉，防因財生訟"],丁:["獄神得奇",1,"求財倍利，困者得釋"],己:["入獄自刑",-1,"有苦難言"],庚:["白虎出力",-1,"讓步可免，硬來受傷"],辛:["伏吟天庭",-1,"自招是非"],壬:["凶蛇入獄",-1,"兩爭一，糾纏不息"],癸:["天牢華蓋",-1,"誤入羅網，行止失當"]},
+ 壬:{戊:["小蛇化龍",1,"發達有望"],乙:["小蛇得勢",1,"柔順得利"],丙:["水蛇入火",-1,"官非刑禁"],丁:["干合蛇刑",0,"貴人匆匆，男吉女凶"],己:["反吟蛇刑",-1,"守則吉，妄動凶"],庚:["太白擒蛇",1,"事情公道，邪正分明"],辛:["螣蛇相纏",-1,"縱有吉門都唔安寧"],壬:["蛇入地羅",-1,"外人纏擾"],癸:["幼女奸淫",-1,"家醜外揚"]},
+ 癸:{戊:["天乙會合",1,"求財婚姻有喜"],乙:["華蓋逢星",0,"門吉則吉"],丙:["華蓋悖師",-1,"唯上位者見喜"],丁:["螣蛇夭矯",-1,"文書官司難避"],己:["華蓋地戶",-1,"音信阻，宜避"],庚:["太白入網",-1,"因暴力爭訟"],辛:["網蓋天牢",-1,"官非病訟大凶"],壬:["復見螣蛇",-1,"婚事反覆"],癸:["天網四張",-1,"失伴，病訟皆傷"]}};
+const QM_TOPIC={
+  any:{n:"一般",use:null},
+  work:{n:"工作",use:{k:"door",v:"開門",lab:"工作／單位（開門）"}},
+  money:{n:"求財",use:{k:"door",v:"生門",lab:"利潤（生門）"}},
+  love:{n:"感情",use:{k:"pair"}},
+  exam:{n:"考試",use:{k:"door",v:"景門",lab:"試卷（景門）"}},
+  health:{n:"健康",use:{k:"heal"}},
+  lost:{n:"搵失物",use:{k:"lost"}},
+  deal:{n:"合作",use:{k:"door",v:"開門",lab:"對方同門路（開門）"}}};
+function qmJi(p,yang){return p===5?(yang?8:2):p}
+function qmCast(t){
+  const S=Solar.fromDate(t),L=S.getLunar();
+  const jq=L.getPrevJieQi(false);let jn=jq.getName();jn=QM_T2[jn]||jn;
+  const js=jq.getSolar(),jt=Date.UTC(js.getYear(),js.getMonth()-1,js.getDay(),js.getHour()-8,js.getMinute(),js.getSecond());
+  const hrs=(t-jt)/36e5,yuan=Math.max(0,Math.min(2,Math.floor(hrs/120)));
+  const yang=QM_YANG.includes(jn),ju=(QM_JQ[jn]||[1,7,4])[yuan];
+  const di={};for(let k=0;k<9;k++){const p=yang?((ju-1+k)%9)+1:(((ju-1-k)%9+9)%9)+1;di[p]=QM_YI[k]}
+  const pOf=st=>+Object.keys(di).find(p=>di[p]===st);
+  const hgz=L.getTimeInGanZhi(),dgz=L.getDayInGanZhi(),hs=hgz[0],hb=hgz[1];
+  const xz=(ZHI.indexOf(hb)-GAN.indexOf(hs)+12)%12;
+  const XY={0:"戊",10:"己",8:"庚",6:"辛",4:"壬",2:"癸"},yi=XY[xz];
+  const xp=pOf(yi),xj=qmJi(xp,yang),xi=QM_RING.indexOf(xj);
+  const zf=xp===5?"天禽":QM_STAR[xi],zs=QM_DOOR[xi];
+  const tp=qmJi(pOf(hs==="甲"?yi:hs),yang),ti=QM_RING.indexOf(tp),sh=(ti-xi+8)%8;
+  const off=(ZHI.indexOf(hb)-xz+12)%12;
+  let dp=yang?((xp-1+off)%9)+1:(((xp-1-off)%9+9)%9)+1;dp=qmJi(dp,yang);const dsh=(QM_RING.indexOf(dp)-xi+8)%8;
+  const ji5=yang?8:2,P={};
+  QM_RING.forEach((p,i)=>{const oi=(i-sh+8)%8,op=QM_RING[oi];
+    P[p]={p,di:di[p],tian:di[op],star:QM_STAR[oi],qin:op===ji5?di[5]:null,door:QM_DOOR[(i-dsh+8)%8],god:yang?QM_GOD[(i-ti+8)%8]:QM_GOD[(ti-i+8)%8],kong:false,ma:false}});
+  [(xz+10)%12,(xz+11)%12].forEach(z=>{P[QM_ZP[ZHI[z]]].kong=true});
+  const MA={申:"寅",子:"寅",辰:"寅",寅:"申",午:"申",戌:"申",巳:"亥",酉:"亥",丑:"亥",亥:"巳",卯:"巳",未:"巳"};P[QM_ZP[MA[hb]]].ma=true;
+  const fu=sh===0,fan=sh===4;
+  const findT=st=>{for(const p of QM_RING){if(P[p].tian===st||P[p].qin===st)return p}return null};
+  const dxz=(ZHI.indexOf(dgz[1])-GAN.indexOf(dgz[0])+12)%12;
+  const ds=dgz[0]==="甲"?XY[dxz]:dgz[0],hs2=hs==="甲"?yi:hs;
+  return {t,jn,yuan,yang,ju,P,hgz,dgz,yi,zf,zs,zfP:tp,zsP:dp,fu,fan,dayP:findT(ds),hourP:findT(hs2),ds,hs:hs2,findT,
+    pz:L.getYearInGanZhiExact()+" "+L.getMonthInGanZhiExact()+" "+dgz+" "+hgz};
+}
+function qmJudge(c){
+  const S=[["god",c.god,20],["star",c.star,20],["door",c.door,40],["tian",c.tian,10],["di",c.di,10]];
+  const bad=[],good=[];let sc=0;
+  S.forEach(([k,v,w])=>{const m=QM_SYM[v];if(!m)return;if(m[0]<0)bad.push(v);else if(m[0]>0&&!(k!=="tian"&&k!=="di"&&false)){if((k==="tian"||k==="di")&&!"乙丙丁戊".includes(v))return;sc+=w;good.push([v,w])}});
+  if(c.kong)bad.push("空亡");
+  const ky=(QM_KY[c.tian]||{})[c.di];
+  return {bad:[...new Set(bad)],good,sc,ok:!bad.length&&sc>=60,ky};
+}
+function qmRel(a,b){if(a===b)return"same";if((a+1)%5===b)return"gen";if((b+1)%5===a)return"genby";if((a+2)%5===b)return"ctrl";return"ctrlby"}
+function qmInner(p,yang){return yang?[1,8,3,4].includes(p):[9,2,7,6].includes(p)}
+function qmUse(Q,tp){
+  const U=QM_TOPIC[tp].use;if(!U)return[];
+  const out=[],me=Q.dayP,pe=p=>QM_PEL[p],nm=p=>`${QM_PN[p]}宮`;
+  const findDoor=d=>QM_RING.find(p=>Q.P[p].door===d),findStar=s=>QM_RING.find(p=>Q.P[p].star===s);
+  const relTxt=(a,b,A,B)=>{const r=qmRel(pe(a),pe(b));
+    return a===b?`${A}同${B}同一宮，關係最直接，事情容易埋身`:
+      r==="same"?`${A}同${B}五行相同，彼此合拍`:r==="gen"?`${A}生${B}，你要付出多啲先得`:r==="genby"?`${B}生${A}，件事主動幫你，最順`:r==="ctrl"?`${A}克${B}，要努力爭取，但拎得到`:`${B}克${A}，件事壓住你，難度大`};
+  out.push(["你（日干）",`${Q.ds} 落${nm(me)}（${Q.P[me].star}、${Q.P[me].door}、${Q.P[me].god}）${Q.P[me].kong?"，逢空亡，自己狀態未到位":""}。`]);
+  if(U.k==="door"){const p=findDoor(U.v);const j=qmJudge(Q.P[p]);
+    out.push([U.lab,`落${nm(p)}，${j.bad.length?"見"+j.bad.join("、")+"，呢邊有硬傷":"冇大凶符號"}。${relTxt(me,p,"你",U.v)}。`]);
+    if(tp==="money"){const q=Q.findT("戊");if(q)out.push(["本錢（戊）",`落${nm(q)}${Q.P[q].kong?"，逢空亡，資金未到位":""}。${relTxt(me,q,"你","戊")}。`])}
+    if(tp==="exam"){const q=findStar("天輔"),r=Q.findT("丁");out.push(["考場同文章",`天輔（考試院）落${nm(q)}，${relTxt(me,q,"你","天輔")}；丁奇（文章）落${nm(r)}${Q.P[r].kong?"，逢空亡，發揮唔足":""}。`])}
+    if(tp==="work"){const q=Q.zfP;out.push(["上司（值符）",`落${nm(q)}，${relTxt(me,q,"你","值符")}。`])}}
+  if(U.k==="pair"){const a=Q.findT("乙"),b=Q.findT("庚"),m=QM_RING.find(p=>Q.P[p].god==="六合");
+    out.push(["女方（乙）同男方（庚）",`乙落${nm(a)}，庚落${nm(b)}。${(()=>{const r=qmRel(pe(a),pe(b));return a===b?"兩個同宮，關係好近":r==="same"?"五行比和，性格合拍":r==="gen"?"女方生男方，女方付出多啲":r==="genby"?"男方生女方，男方付出多啲":r==="ctrl"?"女方克男方，相處有拉扯，女方較強勢":"男方克女方，相處有拉扯，男方較強勢"})()}${Q.P[a].kong||Q.P[b].kong?"；有一方逢空亡，心未定":""}。`]);
+    out.push(["中間人（六合）",`落${nm(m)}，${qmRel(pe(m),pe(a))==="gen"?"偏幫女方":qmRel(pe(m),pe(b))==="gen"?"偏幫男方":"企中間"}。`])}
+  if(U.k==="heal"){const a=findStar("天芮"),b=findStar("天心"),d=Q.findT("乙");const r=qmRel(pe(b),pe(a)),r2=qmRel(pe(d),pe(a));
+    out.push(["病（天芮）",`落${nm(a)}，部位傾向${({1:"腎、泌尿、內分泌",8:"腸胃、鼻、左腿",3:"肝膽、左邊肋腰、足",4:"肝膽、氣血、左手",9:"心、眼、頭面",2:"脾胃、消化、右手",7:"肺、口齒、右邊肋腰",6:"頭、骨、大腸、右腿"})[a]}。`]);
+    out.push(["醫同藥（天心、乙）",`${r==="ctrl"||r2==="ctrl"?"醫藥克住病，治療有效":r==="genby"||r2==="genby"?"病反過嚟耗醫藥，要換方法或者多睇一個醫生":"醫藥同病冇明顯生克，要慢慢調"}。呢度只作參考，身體問題一定要睇醫生。`])}
+  if(U.k==="lost"){const h=Q.hourP;const r=qmRel(pe(h),pe(me));
+    out.push(["失物（時干）",`${Q.hs} 落${nm(h)}。${h===me?"同你同宮，冇真係唔見，好大機會喺身邊":r==="gen"?"物生你，搵得返":Q.P[h].kong?"逢空亡，難搵":r==="ctrl"?"物克你，要花唔少力":"有機會搵到，要耐心"}。${Q.P[h].god==="玄武"?"臨玄武，可能俾人拎咗或者自己唔記得放咗邊。":""}`]);
+    const ih=qmInner(h,Q.yang),im=qmInner(me,Q.yang);out.push(["喺邊",`${ih&&im?"喺屋企或者附近":!ih&&!im?"喺外面或者較遠":ih?"喺屋企":"喺外面"}，方向偏${QM_DIR[h]}。`])}
+  return out;
+}
+function qmBest(Q){let best=null;QM_RING.forEach(p=>{const j=qmJudge(Q.P[p]);if(!j.bad.length&&(!best||j.sc>best.sc))best={p,sc:j.sc}});return best}
+function qmCellHTML(Q,p,sel){
+  if(p===5)return `<div class="qm-c qm-5"><small>中五</small><span>${Q.yang?"寄艮八":"寄坤二"}</span><em>${esc(Q.P[Q.yang?8:2].qin?"":"")}</em></div>`;
+  const c=Q.P[p],mk=v=>{const m=QM_SYM[v];return m?(m[0]<0?"x":m[0]>0?"g":""):""};
+  return `<button type="button" class="qm-c" data-p="${p}" aria-pressed="${p===sel}"><span class="qm-h"><small>${QM_PN[p]}</small>${c.kong?'<i>空</i>':""}${c.ma?'<i>馬</i>':""}</span>
+    <span class="qm-l" data-t="${mk(c.god)}">${c.god}</span><span class="qm-l" data-t="${mk(c.star)}">${c.star}${c.qin?"·禽":""}</span><span class="qm-l" data-t="${mk(c.door)}">${c.door}</span>
+    <span class="qm-gz"><b data-t="${mk(c.tian)}">${c.tian}${c.qin||""}</b><b data-t="${mk(c.di)}">${c.di}</b></span></button>`;
+}
+function qmPalaceRead(Q,p,tp){
+  const c=Q.P[p],j=qmJudge(c),R=[];
+  const v=j.bad.length?"唔宜":j.ok?"可以做":"未夠火候";
+  R.push(["結論",j.bad.length?`見到 ${j.bad.join("、")}，按九宮報數法直接否決：呢件事風險大，唔好硬推。`:j.ok?`冇大凶符號，吉符號合共 ${j.sc} 分（及格 60），可以進行。`:`冇大凶符號，但吉符號得 ${j.sc} 分，未到 60，要再準備或者等時機。`]);
+  R.push(["神 · 助力",`${c.god}：${QM_SYM[c.god][1]}。`]);
+  R.push(["星 · 時機",`${c.star}：${QM_SYM[c.star][1]}。`]);
+  R.push(["門 · 方法",`${c.door}：${QM_SYM[c.door][1]}。${(()=>{const r=qmRel(QM_DEL[c.door],QM_PEL[p]);return r==="ctrl"?"門克宮（門迫），吉門減力、凶門更凶。":r==="ctrlby"?"宮克門，做法受環境限制。":""})()}`]);
+  R.push(["干 · 機會",`天盤${c.tian}、地盤${c.di}。${j.ky?`呢個組合叫「${j.ky[0]}」：${j.ky[2]}。`:""}${c.kong?"本宮逢空亡：付出多、回報少，或者件事會落空；等空亡填實先再發力。":""}`]);
+  const XING={戊:3,己:2,庚:8,辛:9,壬:4,癸:4};if(XING[c.tian]===p)R.push(["擊刑",`${c.tian}落${QM_PN[p]}係擊刑，做事易有損傷或者自找麻煩。`]);
+  R.push(["快慢",`${qmInner(p,Q.yang)?"內盤，事情來得快、近":"外盤，事情慢、要等"}${Q.fu?"；成盤伏吟，宜守唔宜動":Q.fan?"；成盤反吟，事情反覆、翻轉得快":""}。`]);
+  return {R,v,j};
+}
+function qmReport(Q,p,tp,q){
+  const {R,v}=qmPalaceRead(Q,p,tp),U=qmUse(Q,tp),b=qmBest(Q);
+  let s=`## ${v}\n${q?`你問：「${q}」\n\n`:""}${Q.yang?"陽":"陰"}遁${"一二三四五六七八九"[Q.ju-1]}局（${Q.jn}${"上中下"[Q.yuan]}元），值符${Q.zf}、值使${Q.zs}。你揀咗 ${QM_PN[p]}宮。\n\n`;
+  s+=R.map(([k,t])=>`- **${k}**：${t}`).join("\n");
+  if(U.length)s+="\n\n## 用神（按你問嘅範疇）\n"+U.map(([k,t])=>`- **${k}**：${t}`).join("\n");
+  s+=`\n\n## 方位同行動\n${b?`成盤最好嘅宮係${QM_PN[b.p]}（${b.sc} 分），方向${QM_DIR[b.p]}。見人、傾生意、出門，可以向呢個方向，或者坐向呢邊。`:"成盤八宮都有凶符號，今個時辰唔宜主動出擊，兩個鐘後（換時辰）再起一局。"}`;
+  return s;
+}
+const QM_RULES=`奇門遁甲規則（請跟從，但唔好引用書名）：時家轉盤奇門，一個時辰一局。斷事先用九宮報數：問事者心入面諗住件事報 1–9，5 用 2 代；鎖定該宮睇神、星、門、干。宮內只要見白虎、天蓬、天芮、死門、庚或者空亡，就直接否決；否則計吉符號分數（值符太陰六合九天各 20，天輔天心天任 20，開休生 40，乙丙丁戊每個 10），夠 60 分先算吉。神係助力或小人，星係時機同發展，門係方法同門路，干係機會或阻滯。再按用神橫看各宮五行生克：日干係問事人，時干係件事；工作睇開門，求財睇生門同戊，感情睇乙（女）庚（男）同六合，考試睇景門丁奇天輔，健康睇天芮對天心同乙，失物睇時干對日干同玄武。天地盤干組合（十干克應）定件事本質；門克宮為門迫。內盤快、外盤慢，伏吟宜守，反吟反覆。用白話講，唔好成篇術語。`;
+let qmTp="any",qmPick=0;
+function orQimen(el){
+  el.innerHTML=`<p class="mute" style="font-size:13.5px">奇門遁甲將你問嘢嗰一刻排成九個格。每格有神（助力）、星（時機）、門（方法）、干（機會），一齊睇就知件事做唔做得、點樣做先順。</p>
+  <div class="q-box"><label for="qmq" class="q-lab">你想決定嘅事</label><textarea id="qmq" maxlength="200" rows="3" placeholder="例如：應唔應該接呢個合作？下個月轉工好唔好？"></textarea><div class="q-foot"><span>一次問一件事；有幾個選擇，可以逐個報數</span><span id="qmqn">0 / 200</span></div></div>
+  <div class="seg qm-seg" role="group" aria-label="範疇">${Object.entries(QM_TOPIC).map(([k,t])=>`<button type="button" data-tp="${k}" aria-pressed="${k===qmTp}">${t.n}</button>`).join("")}</div>
+  <div class="stack" style="gap:8px"><span class="eyebrow">諗住件事，憑直覺揀一個數字</span>
+  <div class="qm-pick">${[4,9,2,3,5,7,8,1,6].map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===qmPick}">${n}</button>`).join("")}</div>
+  <p class="mute" style="font-size:12.5px;margin:0">揀 5 會借用 2 號格。唔想揀，可以直接起局，會幫你隨機抽一個。</p></div>
+  <details class="hz-more"><summary class="mute" style="font-size:13.5px;cursor:pointer">提問時間</summary><label class="f" for="qmt" style="margin-top:10px">預設係而家；如果你係早前心動想問，可以改返嗰陣<input id="qmt" type="datetime-local" value="${hzLocalInput(new Date())}"></label></details>
+  <button class="btn solid" type="button" id="qmGo">起局</button><div id="qmOut" class="stack"></div><div id="qmAI" class="stack"></div>`;
+  {const q=$("#qmq",el),n=$("#qmqn",el);q.oninput=()=>{n.textContent=`${q.value.length} / 200`}}
+  el.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{qmTp=b.dataset.tp;el.querySelectorAll("[data-tp]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
+  el.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{qmPick=+b.dataset.n;el.querySelectorAll("[data-n]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
+  $("#qmGo",el).onclick=()=>{const tv=$("#qmt",el).value,t=tv?new Date(tv):new Date();if(isNaN(+t)){toastMsg("時間格式唔啱");return}
+    dailyFree("qimen","奇門遁甲",()=>{
+      const Q=qmCast(t),q=$("#qmq",el).value.trim(),tp=qmTp;let n=qmPick||1+Math.floor(Math.random()*9);const p0=n===5?2:n;
+      const out=$("#qmOut",el);
+      const draw=p=>{const {R,v,j}=qmPalaceRead(Q,p,tp),U=qmUse(Q,tp),b=qmBest(Q);
+        out.innerHTML=`<span class="eyebrow">${elFmt(t,undefined,{year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"})} · ${Q.yang?"陽":"陰"}遁${"一二三四五六七八九"[Q.ju-1]}局 · ${Q.jn}${"上中下"[Q.yuan]}元</span>
+        ${q?`<p class="mute" style="font-size:14px">「${esc(q)}」</p>`:""}
+        <div class="qm-grid" role="group" aria-label="九宮盤">${[4,9,2,3,5,7,8,1,6].map(x=>qmCellHTML(Q,x,p)).join("")}</div>
+        <p class="mute" style="font-size:12px;margin:0">值符${Q.zf} · 值使${Q.zs} · ${Q.pz}${Q.fu?" · 伏吟":Q.fan?" · 反吟":""}　撳其他格可以比較另一個選擇</p>
+        <div class="om-card" data-t="${j.bad.length?"bad":j.ok?"good":""}"><p class="om-h">${QM_PN[p]}宮<span class="om-tone">${v}</span></p>
+        ${R.map(([k,t])=>`<div class="deep-row"><b>${k}</b><p>${esc(t)}</p></div>`).join("")}</div>
+        ${U.length?`<span class="eyebrow">用神 · ${QM_TOPIC[tp].n}</span>${U.map(([k,t])=>`<div class="deep-row"><b>${k}</b><p>${esc(t)}</p></div>`).join("")}`:""}
+        <div class="deep-row"><b>好方位</b><p>${b?`${QM_DIR[b.p]}（${QM_PN[b.p]}宮，${b.sc} 分）：見人、傾嘢、出門可以向呢邊。`:"八個宮都有凶符號，呢個時辰唔宜主動出擊，換個時辰再起局。"}</p></div>`;
+        out.querySelectorAll(".qm-c[data-p]").forEach(c=>c.onclick=()=>{draw(+c.dataset.p);ai(+c.dataset.p)});};
+      const ai=p=>{const box=$("#qmAI",el);box.innerHTML="";
+        const sv=()=>({kind:"奇門遁甲",title:QM_TOPIC[tp].n,q,result:qmPalaceRead(Q,p,tp).v});
+        const task=()=>prompt(`使用者用時家奇門遁甲問事${q?`：「${q}」`:""}，範疇：${QM_TOPIC[tp].n}。起局：${Q.pz}，${Q.yang?"陽":"陰"}遁${Q.ju}局，值符${Q.zf}，值使${Q.zs}${Q.fu?"，伏吟":Q.fan?"，反吟":""}。九宮：${QM_RING.map(x=>{const c=Q.P[x];return `${QM_PN[x]}宮 ${c.god}/${c.star}/${c.door}/天${c.tian}地${c.di}${c.kong?"/空":""}${c.ma?"/馬":""}`}).join("；")}。使用者報數鎖定${QM_PN[p]}宮；日干${Q.ds}落${QM_PN[Q.dayP]}宮，時干${Q.hs}落${QM_PN[Q.hourP]}宮。\n${QM_RULES}\n請先俾結論（做唔做得），再講原因、要留意嘅人同事、點樣做會順啲同方位時機。`,null);
+        box.appendChild(aiBlock("奇門完整判斷",task,{local:()=>qmReport(Q,p,tp,q),save:sv}));
+        box.appendChild(aiBlock("請解讀師再講多啲",task));};
+      draw(p0);ai(p0);
+    })};
+}
+
 /* ---------- 身體預兆（眼跳、耳鳴等十二時辰法） ---------- */
 ORICON.omen='<svg viewBox="0 0 40 40"><path d="M5 20c4-7 9.5-10.5 15-10.5S31 13 35 20c-4 7-9.5 10.5-15 10.5S9 27 5 20z"/><circle cx="20" cy="20" r="5.2"/><circle cx="20" cy="20" r="2" class="f"/><path d="M11 7l1.5 3M20 4.5v3.5M29 7l-1.5 3"/></svg>';
 const OM_SHI=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
@@ -4680,9 +4874,9 @@ function renderMe(el){
   if(meTab==="chart"){renderChart(body);const h=body.firstElementChild;if(h&&h.querySelector(".eyebrow"))h.remove();return}
   if(meTab==="oracle"){
     body.innerHTML=`<div class="stack"><p class="mute" style="font-size:13.5px">${isMember()?"會員可以無限次占卜。":`每日 ${FREE_PER_DAY} 次免費（今日仲有 ${freeLeft()} 次）${ENT.credits?`，另有 ${ENT.credits} 次已購買次數`:""}。`}</p><h2 style="font-family:var(--f-display);font-weight:300;font-size:22px">問一個問題</h2>
-    <div class="tiles" role="group" aria-label="占卜方法">${[["tarot","塔羅","Tarot · 타로"],["meihua","梅花易數","Plum Blossom"],["shin","神占","Mudang · 신점"],["face","面相手相","Face & Palm"],["ifa","Ifá 占卜","Yorùbá Opele"],["runes","盧恩符文","Witch Runes"]].filter(([k])=>k!=="face"||IN_CLAUDE).map(([k,n,e])=>`<button type="button" data-or="${k}">${ORICON[k]}<b>${n}</b><small>${e}</small></button>`).join("")}</div>
+    <div class="tiles" role="group" aria-label="占卜方法">${OR_TABS.map(([k,n,e])=>`<button type="button" data-or="${k}">${ORICON[k]}<b>${n}</b><small>${e}</small></button>`).join("")}</div>
     ${isMember()?"":`<button type="button" class="btn" id="morePk" style="margin-top:6px">購買更多占卜次數</button>`}</div>`;
-    body.querySelectorAll("[data-or]").forEach(b=>b.onclick=()=>{orTab=b.dataset.or;store("xuanjing.or",orTab);location.hash="#oracle"});
+    body.querySelectorAll("[data-or]").forEach(b=>b.onclick=()=>{orTab=b.dataset.or;store("xuanjing.or",orTab);orJump=true;location.hash="#oracle"});
     const mp=$("#morePk",body);if(mp)mp.onclick=()=>{location.hash="#shop"};
     return;
   }

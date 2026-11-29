@@ -2430,10 +2430,10 @@ function composeLetter(m,q,note){const P=ML2[m]||ML2.平靜;const K="soluna.lsee
   do{L={o:rnd(P.o),i:rnd(P.i),a:rnd(P.a),t:rnd(P.t)};key=[P.o.indexOf(L.o),P.i.indexOf(L.i)].join(".");tries++}while(seen.includes(key)&&tries<20);
   store(K,[...seen,key].slice(-12));
   const nm=(profile&&profile.name&&!profile.demo)?profile.name:"你";
-  return {id:"l"+Date.now(),d:ymd(new Date()),t:Date.now(),m,to:rnd(ML_TO)(nm),time:ML_TIME(new Date().getHours()),o:L.o,i:L.i,note:note?rnd(ML_NOTE):"",qi:rnd(ML_QI),q:q||null,a:L.a,act:L.t,close:(()=>{const sim=(x,y)=>{for(let i=0;i+4<=x.length;i++)if(y.includes(x.slice(i,i+4)))return true;return false};const ok=ML_CLOSE.filter(c=>!sim(c,L.a)&&!sim(c,L.t));return rnd(ok.length?ok:ML_CLOSE)})(),read:false}}
+  return {id:"l"+Date.now(),d:ymd(new Date()),t:Date.now(),m,to:rnd(ML_TO)(nm),time:ML_TIME(new Date().getHours()),o:L.o,i:L.i,note:"",qi:rnd(ML_QI),q:q||null,a:L.a,act:L.t,close:(()=>{const sim=(x,y)=>{for(let i=0;i+4<=x.length;i++)if(y.includes(x.slice(i,i+4)))return true;return false};const ok=ML_CLOSE.filter(c=>!sim(c,L.a)&&!sim(c,L.t));return rnd(ok.length?ok:ML_CLOSE)})(),read:false}}
 function letterHTML(L){if(!L)return "";
   return `<article class="mood-letter" data-lid="${esc(L.id)}"><button type="button" class="like ml-like" aria-pressed="${savedAll().some(x=>x.lid===L.id)}" aria-label="收藏呢封信">${HEART}</button>
-   <p class="ml-date">${esc(L.d.replace(/-/g,"."))}</p><p class="ml-to">${esc(L.to)}</p><p>${esc(L.time+L.o)}</p><p>${esc(L.i)}</p>${L.note?`<p>${esc(L.note)}</p>`:""}
+   <p class="ml-date">${esc(L.d.replace(/-/g,"."))}</p><p class="ml-to">${esc(L.to)}</p><p>${esc(L.time+L.o)}</p><p>${esc(L.i)}</p>
    ${L.q?`<p>${esc(L.qi)}</p><figure class="ml-q"><blockquote>${esc(L.q[0])}</blockquote>${L.q[1]?`<figcaption>— ${esc(L.q[1])}</figcaption>`:""}</figure>`:""}
    <p>${esc(L.a)}</p><p class="ml-do"><span>今日可以試吓</span>${esc(L.act)}</p>${L.m==="沉重"?`<p class="ml-do">如果呢份沉重持續好耐，記得搵信任嘅人或者專業人士傾吓。</p>`:""}<p>${esc(L.close)}</p><p class="ml-sign"><b>曜 · Soluna</b></p></article><div class="ml-tools" data-for="${esc(L.id)}"><button type="button" class="btn small" data-lt="save">${ic("dl")}儲存圖片</button><button type="button" class="btn small" data-lt="share">${ic("share")}分享</button></div>`}
 function lettersAll(){return store(LETTER_K)||[]}
@@ -2449,7 +2449,7 @@ async function letterCanvas(L){
   const c=document.createElement("canvas"),x=c.getContext("2d");x.font=`52px ${F}`;
   const blocks=[];const P=(t,o={})=>t&&blocks.push({t,size:o.size||52,lh:o.lh||1.95,color:o.color||INK,align:o.align||"left",indent:o.indent||0,gap:o.gap==null?26:o.gap,bar:o.bar,label:o.label});
   P(L.d.replace(/-/g,"."),{size:42,align:"right",color:"rgba(34,28,21,.55)"});
-  P(L.to,{size:56});P(L.time+L.o);P(L.i);P(L.note);
+  P(L.to,{size:56});P(L.time+L.o);P(L.i);
   if(L.q){P(L.qi);P(L.q[0],{size:54,lh:1.8,indent:44,bar:1,gap:6});if(L.q[1])P("— "+L.q[1],{size:42,lh:1.6,indent:44,bar:1,color:"rgba(34,28,21,.6)"})}
   P(L.a);P(L.act,{size:47,color:"rgba(34,28,21,.82)",label:"今日可以試吓："});
   if(L.m==="沉重")P("如果呢份沉重持續好耐，記得搵信任嘅人或者專業人士傾吓。",{size:47,color:"rgba(34,28,21,.82)"});

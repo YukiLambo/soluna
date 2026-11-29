@@ -3245,7 +3245,6 @@ function todayChat(c,an){
     if(T){const yi=[...new Set([...T.yi.slice(0,2),...(dn?dn[0].split("、"):[])])].filter((x,i,a)=>!a.some((y,j)=>j!==i&&y.includes(x)&&y!==x));
       const x=dn&&an.level!=="旺"?dn[1]:"",ji=[...T.ji.slice(0,2),...(x.startsWith("避免")?x.slice(2).split("、"):[])];
       q+=`如果想今日過得順啲，可以試吓${yi.join("、")}；相反，${ji.join("、")}呢啲嘢，今日最好避免。${x&&!x.startsWith("避免")?"另外，"+x+"。":""}`}
-    q+="想知每一方面背後嘅原因，可以撳上面嘅旺、煩、忌睇詳細分析。";
     P.push(q)}
   return P.join("\n\n")}
 

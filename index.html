@@ -577,6 +577,35 @@ footer.s-foot .brand{color:#b6b1a9;font-size:11.5px}
 .tiles button[aria-pressed="true"] small{color:#312e61}
 .tiles button b{font-family:"Noto Serif TC",serif;font-weight:400}
 .tiles button small{font-family:var(--f-latin);font-style:normal}
+.om-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.om-grid button{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--fg)}
+.om-grid b{font-family:"Noto Serif TC",serif;font-weight:400;font-size:16px}
+.om-grid small{font-size:11px;color:var(--mute);text-align:center;line-height:1.3}
+.om-grid button[aria-pressed="true"]{background:var(--gold2);color:var(--hi-fg)}
+.om-grid button[aria-pressed="true"] small{color:inherit;opacity:.8}
+.om-shi{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.om-shi button{position:relative;border:1px solid var(--line);border-radius:10px;background:transparent;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--fg)}
+.om-shi b{font-family:"Noto Serif TC",serif;font-weight:400;font-size:16px}
+.om-shi small{font-size:10.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.om-shi i{position:absolute;top:-8px;left:50%;transform:translateX(-50%);white-space:nowrap;line-height:1.5;font-style:normal;font-size:10px;padding:0 5px;border-radius:999px;background:var(--bg);color:var(--gold);border:1px solid var(--gold)}
+.om-shi button[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.om-card{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.om-side{display:flex;gap:8px}
+.om-side button{flex:1;border:1px solid var(--line);border-radius:999px;background:transparent;padding:7px 0;font-size:14px;color:var(--fg)}
+.om-side button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.om-h{font-family:"Noto Serif TC",serif;font-size:24px;display:flex;align-items:center;gap:10px;margin:2px 0 0}
+.om-tone{font-family:inherit;font-size:12px;border:1px solid currentColor;border-radius:999px;padding:1px 9px;color:var(--mute2)}
+.om-card[data-t="good"] .om-tone{color:var(--gold)}
+.om-card[data-t="bad"] .om-tone{color:#c97a72}
+.om-r{font-size:17px;line-height:1.7;margin:0}
+.om-t{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px}
+.om-t th,.om-t td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top;line-height:1.5}
+.om-t thead th{font-weight:400;color:var(--mute);font-size:12px}
+.om-t tbody th{font-family:"Noto Serif TC",serif;font-weight:400;white-space:nowrap;width:3.6em}
+.om-t tbody th small{display:block;font-family:var(--f-latin,inherit);font-size:10.5px;color:var(--mute)}
+.om-t td[data-t="bad"]{color:#c97a72}
+.om-t td[data-t="good"]{color:var(--fg)}
+.om-t tr.on{background:color-mix(in srgb,var(--gold) 10%,transparent)}
 .zw{border-color:var(--line)}
 .zw.ming{background:var(--gold2);color:var(--hi-fg)}
 .zw.sf,.zw.flyin{background:rgba(183,180,235,.08)}
@@ -2967,13 +2996,10 @@ function renderToday(el){
   </section>
   <section class="daily">
     ${mp?`<div class="stack"><p class="kicker">Moon phase · 今晚月相</p><h3 style="font-family:var(--f-display);font-size:22px">${mp.name}（${Math.round(mp.deg)}°）</h3><p class="mute">${esc(mp.ritual)}</p></div>`:""}
-    <div id="todayAI"></div>
   </section>
   <footer class="s-foot"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><g class="bm-sun"><line x1="27.60" y1="16.00" x2="30.00" y2="16.00"/><line x1="26.05" y1="21.80" x2="27.26" y2="22.50"/><line x1="21.80" y1="26.05" x2="23.00" y2="28.12"/><line x1="16.00" y1="27.60" x2="16.00" y2="29.00"/><line x1="10.20" y1="26.05" x2="9.00" y2="28.12"/><line x1="5.95" y1="21.80" x2="4.74" y2="22.50"/><line x1="4.40" y1="16.00" x2="2.00" y2="16.00"/><line x1="5.95" y1="10.20" x2="4.74" y2="9.50"/><line x1="10.20" y1="5.95" x2="9.00" y2="3.88"/><line x1="16.00" y1="4.40" x2="16.00" y2="3.00"/><line x1="21.80" y1="5.95" x2="23.00" y2="3.88"/><line x1="26.05" y1="10.20" x2="27.26" y2="9.50"/><circle cx="16" cy="16" r="9.6"/></g><path class="bm-moon" d="M19.4 10.4a6.3 6.3 0 1 0 2.9 9.1a5.2 5.2 0 1 1-2.9-9.1Z"/><circle class="bm-star" cx="22.6" cy="11.2" r=".9"/></svg></span><span>SOLUNA</span><span class="zh">曜</span></div><p>寫畀正在成長嘅你嘅星象。</p><span>Made under the same sky</span></footer>`;
-  const aiB=aiBlock("生成今日完整運勢",()=>prompt(`寫一篇今天（${ymd(now)}）的個人運勢。今日流日干支 ${di.gz}，對日主是${di.tg}（地支藏${di.tgz}）；今日月亮在${moonSign!=null?SIGNS[moonSign]:"?"}座，月相${mp?mp.name:""}；今日幸運色 ${lc.best[0]}、${lc.second[0]}，少用${lc.avoid[0]}（${lc.why.join("；")}）${di.clash?"；日支相沖":""}${di.he?"；日支六合":""}${mood?`；使用者自己記錄今日心情是「${mood}」，請用貼合這種心情的語氣`:""}。${an?` 已計算嘅真實行運：${an.transits.slice(0,8).map(t=>`${t.tp}${t.asp}本命${t.np}（${t.orb.toFixed(1)}°，${t.span}）`).join("；")}。行星落宮：${Object.entries(an.tpos).map(([n,v])=>`${n}第${v.house}宮`).join("、")}。紫微：${an.zw?[an.zw.daily,an.zw.monthly,an.zw.yearly,an.zw.decadal].map(huaSentence).join(" "):"未有出生時間"}。八字：${an.bz?an.bz.layers.map(L=>`${L.label}${L.g}=${L.tg}${L.fav>0?"(喜)":L.fav<0?"(忌)":""}`).join("、")+(an.bz.dayClash?"、日支相沖":"")+(an.bz.dayHe?"、日支六合":""):""}。紫微格局：${an.pats.map(p=>p.n).join("、")||"無特別"}。旺：${an.power.map(a=>a.n).join("、")}；煩：${an.pressure.map(a=>a.n).join("、")}；忌：${an.trouble.map(a=>a.n).join("、")}。`:""} 請寫一篇詳細、具體嘅解讀，必須引用上面嘅行運同紫微四化做根據。分「總覽」「感情」「事業與財運」「身心」「紫微今日四化」「幸運色與穿搭建議」「今日一句提醒」七部分，結合東西方觀點。`,chart),{local:()=>localToday(chart)});
-  $("#todayAI",el).appendChild(aiB);
   el.querySelectorAll(".insight-tabs button").forEach(b=>b.onclick=()=>{insightTab=b.dataset.k;renderToday(el)});
-  $("#insAI",el).onclick=()=>{$("#todayAI",el).scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});$("button",aiB).click()};
+  $("#insAI",el).onclick=()=>{if(an)openArea(chart,an,{essence:"self",connection:"love",becoming:"work"}[insightTab]);else location.hash="#forecast"};
   el.querySelectorAll(".day-strip button").forEach(b=>b.onclick=()=>{viewOffset=Number(b.dataset.o);const y=scrollY;renderToday(el);scrollTo(0,y)});
   el.querySelectorAll(".six-row").forEach(b=>b.onclick=()=>openArea(chart,an,b.dataset.ar));
   el.querySelectorAll(".ar-link").forEach(b=>b.onclick=()=>openArea(chart,an,b.dataset.ar));
@@ -3172,11 +3198,11 @@ function ziweiGrid(z,o){
 const ORICON={"tarot": "<svg viewBox=\"0 0 40 40\"><rect x=\"9\" y=\"5\" width=\"16\" height=\"27\" rx=\"1\" transform=\"rotate(-10 17 18)\"/><rect x=\"15\" y=\"8\" width=\"16\" height=\"27\" rx=\"1\"/><path d=\"M23 15 L25 20 L23 25 L21 20Z\" class=\"f\"/></svg>", "shin": "<svg viewBox=\"0 0 40 40\"><path d=\"M20 6 V10 M13 24 C13 14 27 14 27 24 L29 28 H11 Z\"/><circle cx=\"20\" cy=\"31\" r=\"2\" class=\"f\"/><ellipse cx=\"9\" cy=\"35\" rx=\"1.6\" ry=\".8\" class=\"f\"/><ellipse cx=\"31\" cy=\"34\" rx=\"1.6\" ry=\".8\" class=\"f\"/><ellipse cx=\"25\" cy=\"37\" rx=\"1.6\" ry=\".8\" class=\"f\"/></svg>", "dream": "<svg viewBox=\"0 0 40 40\"><path d=\"M25 6 A14 14 0 1 0 34 26 A11 11 0 1 1 25 6Z\"/><path d=\"M30 9 L31 11 L33 12 L31 13 L30 15 L29 13 L27 12 L29 11Z\" class=\"f\"/></svg>", "face": "<svg viewBox=\"0 0 40 40\"><path d=\"M13 30 C9 22 10 8 20 8 C30 8 31 22 27 30 C24 34 16 34 13 30Z\"/><path d=\"M15 18 H18 M22 18 H25 M20 19 V24 H18 M17 28 C19 29 21 29 23 28\"/></svg>", "ifa": "<svg viewBox=\"0 0 40 40\"><path d=\"M8 8 C14 12 14 30 8 34 M32 8 C26 12 26 30 32 34 M8 8 Q20 2 32 8\"/><ellipse cx=\"12\" cy=\"14\" rx=\"2.4\" ry=\"3.4\"/><ellipse cx=\"12\" cy=\"24\" rx=\"2.4\" ry=\"3.4\" class=\"f\"/><ellipse cx=\"28\" cy=\"14\" rx=\"2.4\" ry=\"3.4\" class=\"f\"/><ellipse cx=\"28\" cy=\"24\" rx=\"2.4\" ry=\"3.4\"/></svg>", "runes": "<svg viewBox=\"0 0 40 40\"><path d=\"M10 34 V14 C10 6 30 6 30 14 V34 Z\"/><path d=\"M20 12 V30 M20 16 L26 12 M20 22 L26 18\"/></svg>"};
 let orTab=store("xuanjing.or")||"tarot";if(orTab==="dream")orTab="tarot";
 function renderOracle(el){
-  const tabs=[["tarot","塔羅","Tarot · 타로"],["meihua","梅花易數","Plum Blossom I Ching"],["shin","神占","Mudang · 신점"],["face","面相手相","Face & Palm"],["ifa","Ifá 占卜","Yorùbá Opele"],["runes","盧恩符文","Witch Runes"],["horary","卜卦占星","Horary"],["elect","擇日","Electional"]];
+  const tabs=[["tarot","塔羅","Tarot · 타로"],["meihua","梅花易數","Plum Blossom I Ching"],["shin","神占","Mudang · 신점"],["face","面相手相","Face & Palm"],["ifa","Ifá 占卜","Yorùbá Opele"],["runes","盧恩符文","Witch Runes"],["horary","卜卦占星","Horary"],["elect","擇日","Electional"],["omen","身體預兆","Body Omens"]];
   el.innerHTML=`<a class="back-link" href="#me">${ic("arrow")} 返回我的</a><div class="stack"><span class="eyebrow">占卜</span><h1>問一個問題<span class="lat">ask, then listen</span></h1></div>
   <div class="tiles" role="group" aria-label="占卜方法">${tabs.map(([k,n,e])=>`<button type="button" data-k="${k}" aria-pressed="${orTab===k}">${ORICON[k]}<b>${n}</b><small>${e}</small></button>`).join("")}</div><div id="orBody" class="stack" style="gap:22px"></div>`;
   el.querySelectorAll(".tiles button").forEach(b=>b.onclick=()=>{orTab=b.dataset.k;store("xuanjing.or",orTab);renderOracle(el)});
-  (({tarot:orTarot,meihua:orMeihua,shin:orShin,face:orFace,ifa:orIfa,runes:orRunes,horary:orHorary,elect:orElect})[orTab]||orTarot)($("#orBody",el));
+  (({tarot:orTarot,meihua:orMeihua,shin:orShin,face:orFace,ifa:orIfa,runes:orRunes,horary:orHorary,elect:orElect,omen:orOmen})[orTab]||orTarot)($("#orBody",el));
 }
 
 /* ===== 梅花易數（先天數起卦、體用生剋） ===== */
@@ -3996,6 +4022,48 @@ function electReport(E,tz,all){const L=[];const list=all?E.top:E.top.slice(0,1);
     L.push("## 點樣用");L.push("- 先避開壞時間，再揀好時間。喺揀好嘅時間做第一個正式動作，例如簽名、交訂金、開門營業、出門。");
     L.push("- 時辰係按你所在城市計，前後半個鐘都可以。如果配合埋你嘅本命盤（已經計入八字日支同本命火土），效果更好。")}
   return L.join("\n")}
+
+/* ---------- 身體預兆（眼跳、耳鳴等十二時辰法） ---------- */
+ORICON.omen='<svg viewBox="0 0 40 40"><path d="M5 20c4-7 9.5-10.5 15-10.5S31 13 35 20c-4 7-9.5 10.5-15 10.5S9 27 5 20z"/><circle cx="20" cy="20" r="5.2"/><circle cx="20" cy="20" r="2" class="f"/><path d="M11 7l1.5 3M20 4.5v3.5M29 7l-1.5 3"/></svg>';
+const OM_SHI=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+// lr：左右分開；mf：男女分開
+const OMENS=[
+ {k:"eye",n:"眼跳",lr:1,d:["左有貴人；右有飲食","左有憂心；右有人思","左遠人來；右喜事至","左貴客來；右平安吉","左遠客來；右主損害","左有飲食；右主凶惡","左主飲食；右有凶事","左主吉昌；右有小喜","左有損財；右有女思","左有客來；右遠客至","左有客至；右主聚會","左主客至；右主官非"]},
+ {k:"ear",n:"耳鳴",lr:1,d:["左主女思；右主失財","左主口舌；右主爭訟","左主失財；右主心急","左主飲食；右主客至","左主遠行；右主客至","左主凶事；右主大吉","左主遠信；右有親來","左主飲食；右遠人來","左主行人；右主喜事","左主失財；右主大吉","左主飲食；右主客至","左主大吉；右主飲食"]},
+ {k:"face",n:"面熱",d:["主有喜事，得財","主有煩惱，憂愁之事","主有遠客，來聚會吉","主有飲食，及友人來","主有遠客，喜相逢吉","主有要事，人相見吉","主姻親來，相見大吉","主有爭訟，口舌是非","主有貴人，會道相見","主有遠人，來相會吉","主有爭訟，口舌之事","主有官非，訴訟之事"]},
+ {k:"earhot",n:"耳熱",d:["主有僧道，來商量事","主有喜事，臨身大吉","主有飲食，相會大吉","主有遠人，來相見吉","主有喜財，大通達吉","主失財物，諸事不利","主有飲食，喜事來吉","主有客至，相求之事","主有喜事，酒食宴樂","主有人來，言婚姻事","主有酒食，自送來事","主有官非，口舌之事"]},
+ {k:"flesh",n:"肉顫",d:["主有尊長，人來大吉","主有財吉，自身喜慶","主有凶事，速解除吉","主有得財，諸事大吉","主有災惡，臨身大凶","主有客來，相見大吉","主有憂疑，事占身吉","主有財，喜事臨身吉","主有口舌，解之大吉","主失財物，禍事大因","主有遠行，人事大吉","主有大吉，喜慶之事"]},
+ {k:"heart",n:"心驚",d:["主有女子，思喜事至","主有惡事，臨門大凶","主有客來，飲食大吉","主有飲食，及外人來","主有成合，喜事大吉","主有女思，及喜事至","主有飲食，自然而來","主有女人，思念大吉","主有大喜，諸事至吉","主有人送喜信，吉","主有貴人，即至大吉","主有喪服，及惡夢凶"]},
+ {k:"sneeze",n:"噴嚏",d:["主有飲食，相會宴樂","有女人思，客來求事","主女人相會，飲食事","主有財喜，人來問事","主終日有飲食，大吉","主有吉人，來求財利","主有貴客，遠人宴會","主有飲食，吉利之事","夜夢驚恐，飲食不利","主女人來，求請問事","主女人思，會和合事","主有虛驚，反得吉利"]},
+ {k:"cloth",n:"衣留",d:["男主飲食；女主親事","主有憂疑，破財之事","主親人憂，至不成凶","主交友相會，飲食吉","主有身破財憂病事","主女人有外思之事","主有遠人至，得財吉","主血光之災，事無防","主有外財，出入大吉","主有人至，破財大凶","主訴訟得財帛，大吉","主見棺材，得大吉利"]}];
+const OM_HELP={eye:"眼皮跳",ear:"耳仔突然有聲",face:"塊面無端發熱",earhot:"耳仔發熱",flesh:"身上肌肉跳動",heart:"心口突然驚跳",sneeze:"突然打乞嗤",cloth:"衫褲被勾住"};
+function omTone(t){const g=/(大吉|吉|喜|財(?!物)|貴|宴|飲食|酒食|和合|成合)/.test(t),b=/(凶|損|失財|失財物|破財|官非|訟|口舌|憂|災|喪|血光|惡|不利|心急|驚恐|虛驚)/.test(t);
+  if(/反得吉利|解之大吉|速解除吉|至不成凶|得大吉利|訴訟得財帛/.test(t))return "mix";return g&&!b?"good":b&&!g?"bad":b&&g?"mix":"calm"}
+const OM_TL={good:"吉",bad:"留意",mix:"先憂後喜",calm:"平"};
+function omSplit(o,i){const t=o.d[i];if(o.lr){const [l,r]=t.split("；");return [["左",l.replace(/^左/,"")],["右",r.replace(/^右/,"")]]}if(o.k==="cloth"&&i===0){const [m,f]=t.split("；");return [["男",m.replace(/^男/,"")],["女",f.replace(/^女/,"")]]}return [["",t]]}
+const omNice=s=>s.replace(/^主有?/,"").replace(/，/g,"，");
+let omK="eye",omSide="左";
+function orOmen(el){const now=new Date(),cur=Math.floor(((now.getHours()+1)%24)/2);let shi=cur;
+  el.innerHTML=`<p class="mute" style="font-size:13.5px">民間流傳嘅身體預兆：眼跳、耳鳴、面熱、打乞嗤⋯⋯唔同時辰發生，有唔同意思。揀返發生咗咩、喺邊個時辰，就查到傳統點講。</p>
+  <div class="om-grid" role="group" aria-label="預兆">${OMENS.map(o=>`<button type="button" data-o="${o.k}" aria-pressed="${o.k===omK}"><b>${o.n}</b><small>${OM_HELP[o.k]}</small></button>`).join("")}</div>
+  <div class="om-shi" role="group" aria-label="時辰">${OM_SHI.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===shi}"><b>${s}</b><small>${String((i*2+23)%24).padStart(2,"0")}–${String((i*2+1)%24).padStart(2,"0")}</small>${i===cur?"<i>而家</i>":""}</button>`).join("")}</div>
+  <div id="omOut"></div>
+  <details class="om-all"><summary class="mute" style="font-size:13.5px;cursor:pointer">睇全日十二時辰</summary><div id="omTab"></div></details>
+  <p class="mute" style="font-size:12.5px">呢啲係民間傳統說法，當作生活小趣味參考就好。如果眼跳、耳鳴或者心跳不適持續幾日，請睇醫生。</p>`;
+  const draw=()=>{const o=OMENS.find(x=>x.k===omK),parts=omSplit(o,shi);
+    if(parts.length>1&&!parts.some(p=>p[0]===omSide))omSide=parts[0][0];
+    const pick=parts.length>1?parts.find(p=>p[0]===omSide):parts[0],tone=omTone(pick[1]);
+    $("#omOut",el).innerHTML=`<div class="om-card" data-t="${tone}">
+      <span class="eyebrow">${OM_SHI[shi]}時 · ${String((shi*2+23)%24).padStart(2,"0")}:00–${String((shi*2+1)%24).padStart(2,"0")}:00</span>
+      ${parts.length>1?`<div class="om-side" role="group" aria-label="邊邊">${parts.map(([s])=>`<button type="button" data-side="${s}" aria-pressed="${s===omSide}">${s}${o.lr?"邊":"命"}</button>`).join("")}</div>`:""}
+      <p class="om-h">${pick[0]&&o.lr?pick[0]:""}${o.n}<span class="om-tone">${OM_TL[tone]}</span></p>
+      <p class="om-r">${esc(omNice(pick[1]))}</p>
+      ${parts.length>1?`<p class="mute" style="font-size:13px">${parts.filter(p=>p!==pick).map(([s,t])=>`${s}${o.lr?"邊":"命"}：${esc(omNice(t))}`).join("　")}</p>`:""}</div>`;
+    $("#omOut",el).querySelectorAll("[data-side]").forEach(b=>b.onclick=()=>{omSide=b.dataset.side;draw()});
+    $("#omTab",el).innerHTML=`<table class="om-t"><thead><tr><th>時辰</th>${o.lr?"<th>左</th><th>右</th>":"<th>意思</th>"}</tr></thead><tbody>${o.d.map((_,i)=>{const p=omSplit(o,i);return `<tr class="${i===shi?"on":""}"><th>${OM_SHI[i]}<small>${String((i*2+23)%24).padStart(2,"0")}–${String((i*2+1)%24).padStart(2,"0")}</small></th>${o.lr?p.map(([,t])=>`<td data-t="${omTone(t)}">${esc(omNice(t))}</td>`).join(""):`<td data-t="${omTone(p.map(x=>x[1]).join(""))}">${esc(p.map(([s,t])=>(s?s+"：":"")+omNice(t)).join("；"))}</td>`}</tr>`}).join("")}</tbody></table>`};
+  el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{omK=b.dataset.o;el.querySelectorAll("[data-o]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()});
+  el.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{shi=+b.dataset.s;el.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()});
+  draw()}
 
 /* ---------- 卜卦、擇日介面 ---------- */
 ORICON.horary='<svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26"/><path d="M7 7l26 26M33 7L7 33M20 7v26M7 20h26"/><circle cx="20" cy="20" r="3.2" class="f"/></svg>';

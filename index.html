@@ -1271,6 +1271,10 @@ function getSample(){
 /* ---------- Membership & paywall ---------- */
 const ENT={member:false,tier:"",credits:0,owned:[]};
 const FREE_PER_DAY=5;
+const REVIEW_H="b9e9f953cca4eb92034622e4c32bb3c04ed754e77e5e3d2ad94eaf9b4e6afac5",REVIEW_K="soluna.review";
+const isReview=()=>{try{return localStorage.getItem(REVIEW_K)===REVIEW_H}catch(e){return false}};
+function applyReview(){if(!isReview())return;ENT.tier="sol";ENT.member=true;ENT.credits=Math.max(ENT.credits,999);try{ENT.owned=[...new Set([...ENT.owned,...PRODUCTS.map(p=>p.k)])]}catch(e){}}
+async function tryReview(code){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(code.trim()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h!==REVIEW_H)return false;try{localStorage.setItem(REVIEW_K,h)}catch(e){}applyReview();return true}
 const isMember=()=>!!ENT.tier;
 const isSol=()=>ENT.tier==="sol";
 const TIER={luna:{zh:"月曜",en:"Luna Plus",full:"Luna Plus"},sol:{zh:"日曜",en:"Sol Pro",full:"Sol Pro"}};
@@ -2061,7 +2065,7 @@ async function cloudDown(uid){
   let q={},t=0;
   window.cloudPush=(k,v)=>{if(!SYNC_KEY(k))return;q[encK(k)]=JSON.stringify(v);clearTimeout(t);t=setTimeout(()=>{const d=q;q={};F.setDoc(ref,{data:d,updated:F.serverTimestamp()},{merge:true}).catch(console.warn)},1200)};
 }
-function setEnt(d){ENT.tier=d.member===true||d.member==="sol"?"sol":d.member==="luna"?"luna":"";ENT.member=!!ENT.tier;ENT.credits=+d.credits||0;ENT.owned=Array.isArray(d.owned)?d.owned:[]}
+function setEnt(d){ENT.tier=d.member===true||d.member==="sol"?"sol":d.member==="luna"?"luna":"";ENT.member=!!ENT.tier;ENT.credits=+d.credits||0;ENT.owned=Array.isArray(d.owned)?d.owned:[];applyReview()}
 function entChanged(){if(!PAY.waiting)return;PAY.waiting=false;toastMsg("已經解鎖，多謝你嘅支持 ✦");const sh=$("#sheet");if(PAY.reopen&&sh&&!sh.hidden){const f=PAY.reopen;PAY.reopen=null;f()}else if(typeof route==="function")route()}
 /* ---- iOS: home-screen widget + daily letter reminder ---- */
 function nativeSync(){if(!IS_NATIVE||!chart)return;try{widgetSync()}catch(e){console.warn(e)}notifSync();notifListen()}
@@ -2136,7 +2140,7 @@ async function authGate(start){
   let started=false;
   FB.A.onAuthStateChanged(FB.auth,async u=>{
     fbUser=u;
-    if(!u){window.cloudPush=null;ENT.member=false;ENT.tier="";try{localStorage.removeItem("soluna.signedIn")}catch(e){}started=false;authScreen();return}
+    if(!u){window.cloudPush=null;ENT.member=false;ENT.tier="";try{localStorage.removeItem(REVIEW_K)}catch(e){}try{localStorage.removeItem("soluna.signedIn")}catch(e){}started=false;authScreen();return}
     try{localStorage.setItem("soluna.signedIn","1")}catch(e){}
     document.body.classList.remove("locked");$("#main").innerHTML=`<p class="note" style="margin-top:40px;text-align:center">同步緊你嘅命盤⋯</p>`;
     await cloudDown(u.uid);
@@ -3187,20 +3191,57 @@ function huaSentence(L){
 const DAY_OPEN={旺:["今日整體幾順","今日運氣企喺你嗰邊","今日係順風嘅一日"],平:["今日大致平平穩穩","今日冇咩大起大落","今日係普通但踏實嘅一日"],煩:["今日會有少少拉扯","今日心情可能有啲起伏","今日要多啲耐性"],忌:["今日宜守唔宜攻","今日要放慢腳步","今日唔適合衝"]};
 const DAY_AREA={self:["自信同魅力都高，啱主動爭取","容易同自己過唔去，對自己好啲"],thinking:["靈感多、腦筋快，啱諗新點子同寫嘢","諗嘢容易兜圈，重要嘅事寫低先"],spirit:["直覺準，靜落嚟會諗通好多嘢","容易胡思亂想，早啲休息"],routine:["精神好，啱開始新習慣或者做運動","身體同精神容易攰，唔好逼得太緊"],travel:["出門、轉吓環境都順，有新鮮感","行程容易有變，預多啲時間"],social:["人緣好，約朋友或者識新人都啱","人際容易有誤會，講嘢直接但溫和"],
   study:["記性好，啱溫書、學新嘢","專注力分散，揀一樣最重要嘅先做"],work:["表現容易被睇見，啱主動提案、爭取","責任同期望變重，界線要講清楚"],love:["吸引力高，啱約會、講心事","感情上容易估錯對方心意，有嘢直接問"],money:["有入財或者執到平嘢嘅機會","唔好衝動消費，買之前問自己係咪真係需要"],home:["屋企氣氛好，啱陪家人","同屋企人講嘢容易觸動舊傷口，敏感話題遲啲先傾"]};
+const TR_DEEP={
+ 太陽:{soft:"你今日會比平時更清楚自己想要乜，講嘢有份量，人哋都願意聽。",hard:"一啲小事可能會刺中你嘅自尊，令你想證明自己。其實冇人同你比賽，退一步睇，你會發現好多嘢唔使贏。",conj:"今日好似重新校準咗個指南針，你會特別想做返啲真係屬於自己嘅事。"},
+ 水星:{soft:"腦袋轉得快，諗嘢清晰，講嘢亦都講到人哋心坎裏面。拖咗好耐未覆嘅訊息，今日覆最啱。",hard:"你講嘅同人哋聽到嘅，可能唔係同一樣嘢。與其心入面估，不如直接問清楚。",conj:"念頭一個接一個咁嚟，好多靈感，但都好易分心。隨手記低，遲啲再揀。"},
+ 金星:{soft:"你今日特別容易欣賞身邊嘅人同事，亦都容易被人欣賞。對自己好啲，買束花、食餐好嘅都值得。",hard:"你可能好想有人肯定你，於是用買嘢或者討好人去填嗰個位。問吓自己：我真正想要嘅係乜？",conj:"你今日有一種自然嘅吸引力，唔使刻意，做返自己已經夠。"},
+ 火星:{soft:"今日行動力好強，諗到就做得到，拖咗好耐嘅嘢可以一鼓作氣搞掂。",hard:"火氣比平時大，好小嘅事都可能令你爆。發脾氣之前，先行開兩步、飲啖水。",conj:"能量好猛，好似要搵個出口。揀一件事全力去做，好過四圍撞。"},
+ 木星:{soft:"運氣同機會都喺你身邊，膽大少少，主動開口，往往會有意想不到嘅回報。",hard:"你可能一時興奮應承太多嘢，或者諗得太大。好嘢都要量力而為。",conj:"今日好似有一扇門打開咗，係播種嘅好時機，諗下你想將咩嘢擴大。"},
+ 土星:{soft:"你一直慢慢建立緊嘅嘢，今日開始見到成果。堅持係有用嘅。",hard:"你會感到一種壓住你嘅重量，好似責任同期望都落晒喺你身上。呢個唔係懲罰，而係要你更加成熟、更加清楚自己嘅界線。",conj:"今日有啲責任要你親自承擔。認真面對，佢會變成你嘅實力。"},
+ 天王星:{soft:"新想法、新朋友會帶你行出舊框框，今日試新嘢特別有運。",hard:"計劃可能突然有變，令你措手不及。保持彈性，唔好死守原本嘅安排。",conj:"你心入面有一股想掙脫嘅衝動，改變會來得比你想像中快。"},
+ 海王星:{soft:"你今日特別有同理心同靈感，適合創作、聽音樂、靜靜哋諗嘢。",hard:"你可能會將一個人或者一件事諗得太完美，到發現唔係嗰回事就好失望。今日唔好喺迷迷糊糊嘅時候做決定。",conj:"夢想同現實之間嗰道牆變薄咗，留意你今日相信咗啲乜。"},
+ 冥王星:{soft:"你今日有能力由根本入手，改變一件困擾你好耐嘅事。",hard:"控制同被控制嘅感覺可能會浮出嚟。放手，有時比抓緊更有力量。",conj:"有啲嘢要結束，先至有空間開始新嘅。"},
+ 月亮:{soft:"情緒順，跟住感覺走通常冇錯。",hard:"情緒來得快去得快，唔好喺最激動嗰刻做決定。",conj:"你今日特別敏感，記得留時間畀自己消化。"}};
+const AREA_FLAT={love:"感情方面平平穩穩，冇大起大落。有伴嘅，一句簡單嘅關心就夠；單身嘅，順其自然，唔使刻意。",work:"工作上按部就班就得，今日唔係大突破嘅日子，但做好手頭上嘅事，會為之後打好基礎。",money:"錢財方面平穩，冇特別嘅入財或者破財，照計劃使就得。",social:"人際關係平穩，冇咩特別嘅波動。",home:"屋企方面冇咩特別，平平靜靜。",study:"學習狀態一般，穩穩陣陣咁溫就得。"};
+const MOON_FEEL=["你會特別關注自己嘅形象同感受","你會特別在意錢同安全感","你會好想同人傾計、搵資訊","你會特別掛住屋企同熟悉嘅地方","你會想玩、想享受、想做啲開心嘅事","你會想執屋、整理生活、照顧身體","你會特別在意身邊嘅人同一對一嘅關係","你嘅情緒會比較深，諗嘢會諗得好入","你會好想出去行吓、學啲新嘢","你會將注意力放喺工作同目標上面","你會想同朋友一齊，或者諗下將來","你會想靜靜哋一個人，休息同反思"];
 function todayChat(c,an){
   const nm=(c.p.name||"").trim(),day=Math.floor(+an.date/864e5),pick=a=>a[day%a.length];
-  const t1=an.top,L=an.bz&&an.bz.layers.find(x=>x.label==="流日干");
-  let s=`${nm?nm+"，":""}${pick(DAY_OPEN[an.level]||DAY_OPEN.平)}。`;
-  if(t1&&t1.tb!=="Moon"){const pos=an.level==="旺"||an.level==="平",soft=t1.cls==="soft";s+=(pos!==soft&&t1.cls!=="conj"?"不過，":"")+TR_ADV[t1.tp][t1.cls]}
-  if(L)s+=`今日嘅主題係「${TG[L.tg].kw}」${L.fav>0?"，而且係幫到你嘅能量":L.fav<0?"，會耗你啲力，唔好逼自己":""}。`;
-  const good=an.power.slice(0,2),bad=[...an.trouble,...an.pressure].slice(0,1);
-  if(good.length)s+=`\n\n今日最順嘅係${good.map(a=>a.n).join("同")}：${DAY_AREA[good[0].k]?DAY_AREA[good[0].k][0]:"放膽去做"}。`;
-  if(bad.length)s+=`${good.length?"":"\n\n"}要留意${bad[0].n}，${DAY_AREA[bad[0].k]?DAY_AREA[bad[0].k][1]:"慢慢嚟"}。`;
-  if(!good.length&&!bad.length)s+="\n\n各方面都平穩，做好手頭上嘅事就夠。";
-  if(an.bz&&an.bz.dayClash)s+="今日同親近嘅人講嘢要溫和啲。";else if(an.bz&&an.bz.dayHe)s+="今日人緣好，啱約人見面。";
-  const t=L?TG[L.tg]:null,dn=t1&&TR_DO[t1.tp];
-  if(t){const x=dn&&an.level!=="旺"?dn[1]:"";s+=`\n\n今日可以：${t.yi[0]}${dn?"、"+dn[0]:""}。盡量避免：${t.ji[0]}${x.startsWith("避免")?"、"+x.slice(2):""}。${x&&!x.startsWith("避免")?"另外，"+x+"。":""}`}
-  return s}
+  const tp=an.tpos,t1=an.top&&an.top.tb!=="Moon"?an.top:null,t2=an.transits.find(t=>t!==t1&&t.tb!=="Moon"&&t.tp!==(t1&&t1.tp));
+  const L=an.bz&&an.bz.layers.find(x=>x.label==="流日干"),T=L?TG[L.tg]:null,A=k=>an.areas.find(a=>a.k===k);
+  const key=a=>!a?null:a.lvl==="旺"?"power":a.lvl==="忌"?"trouble":a.lvl==="煩"?"pressure":null;
+  const hua=an.zw?an.zw.daily.hua:[],hu=(h,pals)=>hua.find(x=>x.h===h&&pals.includes(x.pal));
+  const P=[];
+  /* 一、整體同心態 */
+  let p=`${nm?nm+"，":""}${pick(DAY_OPEN[an.level]||DAY_OPEN.平)}。`;
+  if(t1){const pos=an.level==="旺"||an.level==="平",soft=t1.cls==="soft";p+=(pos!==soft&&t1.cls!=="conj"?"不過，":"")+TR_DEEP[t1.tp][t1.cls]}
+  if(T)p+=`今日嘅主題係「${T.kw}」：${T.head}${L.fav>0?"呢股能量係幫你嘅，順住佢做事會特別得心應手。":L.fav<0?"呢股能量會耗你啲力，今日唔好對自己要求太高。":""}`;
+  if(t2)p+=`另外，${TR_ADV[t2.tp][t2.cls]}`;
+  P.push(p);
+  /* 二、感情同人際 */
+  {const lv=A("love"),so=A("social"),g=hu("祿",["夫妻","交友","子女"]),b=hu("忌",["夫妻","交友","子女"]);
+    let q="感情同人際方面，"+(lv&&key(lv)?SIX_ADV.love[key(lv)]:g||b||an.bz&&(an.bz.dayHe||an.bz.dayClash||an.bz.dayHai)?"":AREA_FLAT.love.replace("感情方面",""));
+    const vt=lv&&lv.trs&&lv.trs.find(t=>t.tp==="金星"||t.tp==="火星");if(vt&&(!t1||vt.tp!==t1.tp)&&(!t2||vt.tp!==t2.tp))q+=TR_ADV[vt.tp][vt.cls];
+    if(an.bz){if(an.bz.dayHe)q+="今日嘅日子同你嘅感情位相合，同伴侶或者心儀對象特別有默契，啱約出嚟見面。";else if(an.bz.dayClash)q+="今日嘅日子沖你嘅感情位，同最親近嘅人容易一言不合，講嘢慢半拍、語氣軟啲。";else if(an.bz.dayHai)q+="今日有少少暗湧，對方未必講出口，多啲留意佢嘅小動作。"}
+    if(g)q+=`今日${PAL_MEAN[g.pal]}特別有福氣，主動啲會有好回應。`;
+    if(b)q+=`${PAL_MEAN[b.pal]}容易有心結，唔好鑽牛角尖。`;
+    if(so&&key(so)&&so.k!==(lv&&lv.k))q+=SIX_ADV.social[key(so)];
+    P.push(q)}
+  /* 三、工作同錢 */
+  {const w=A("work"),m=A("money"),g=hu("祿",["官祿","財帛","田宅"]),b=hu("忌",["官祿","財帛","田宅"]);
+    let q="工作上，"+(w&&key(w)?SIX_ADV.work[key(w)]:AREA_FLAT.work.replace("工作上",""));q+="錢方面，"+(m&&key(m)?SIX_ADV.money[key(m)]:g||b?"":AREA_FLAT.money.replace("錢財方面",""));
+    if(g)q+=`今日${PAL_MEAN[g.pal]}有額外助力，有機會就把握。`;
+    if(b)q+=`${PAL_MEAN[b.pal]}容易卡住，唔好硬推，等多一兩日會順好多。`;
+    if(c.bazi&&an.bz&&an.bz.dgz[1]===MP_LU[c.bazi.dm])q+="今日剛好行到你八字嘅祿位，付出會見到實際回報，啱落實計劃。";
+    if(L&&["正財","偏財"].includes(L.tg))q+="今日帶住財氣，留意身邊嘅賺錢機會。";else if(L&&["正官","七殺"].includes(L.tg))q+="今日上司同規矩嘅影響大，跟足程序最穩陣。";
+    P.push(q)}
+  /* 四、身心同建議 */
+  {const mh=tp["月亮"].house,r=A("routine");let q=`今日${MOON_FEEL[mh-1]}。`;
+    q+=r&&key(r)?(key(r)==="power"?"身體同精神狀態都唔錯，啱做運動或者開始一個新習慣。":"身體容易攰，記得早啲瞓、飲多啲水，唔好逼自己太緊。"):"";
+    const dn=t1&&TR_DO[t1.tp];
+    if(T){const x=dn&&an.level!=="旺"?dn[1]:"";const yi=[...new Set([...T.yi.slice(0,2),...(dn?dn[0].split("、"):[])])].filter((x,i,a)=>!a.some((y,j)=>j!==i&&y.includes(x)&&y!==x));q+=`\n\n今日可以：${yi.join("、")}。盡量避免：${T.ji.slice(0,2).join("、")}${x.startsWith("避免")?"、"+x.slice(2):""}。${x&&!x.startsWith("避免")?"另外，"+x+"。":""}`}
+    P.push(q)}
+  return P.join("\n\n")}
+
 function readingParas(c,an){
   const P=[];const tp=an.tpos;
   const t1=an.top, t2=an.transits.find(t=>t!==t1&&t.tb!=="Moon");
@@ -4768,6 +4809,7 @@ const PRODUCTS=[
  {k:"soul",g:"self",n:"你的靈魂課題",en:"Your soul's lesson",price:"HK$38",blurb:"呢一世你嚟學咩、要放低咩，同埋你最深嘅力量。",secs:["你嚟呢個世界嘅原因","一直重複嘅課題","你最深嘅力量","要學識放低嘅嘢","你嘅使命"]},
  {k:"year",g:"report",n:"年度運勢報告",en:"Your year ahead",price:"HK$98",blurb:"未來十二個月逐月走勢、轉捩點同最好嘅時機。",secs:["今年嘅主題","逐月運勢（12 個月）","感情與人際","事業與財運","健康與心情","最好嘅時機同要小心嘅月份"]},
  {k:"decade",g:"report",n:"十年人生報告",en:"Your next ten years",price:"HK$128",blurb:"按你嘅大運同大限，睇清未來十年嘅人生路線。",secs:["呢十年嘅主線","逐年關鍵字","事業與財富路線","感情與家庭","人生轉捩點","給十年後嘅你"]}];
+applyReview();
 const PACKS=[{k:"p5",n:5,price:"HK$18"},{k:"p15",n:15,price:"HK$45",tag:"最受歡迎"},{k:"p40",n:40,price:"HK$98",tag:"最抵"}];
 
 const PROD_ART={
@@ -5091,7 +5133,11 @@ function renderMe(el){
   <p><b>計算型</b>：西洋星盤（太陽至冥王星、上升、天頂）、四柱八字與十神、五行、十年大運、紫微斗數十四主星與四化、每日流日與月相。</p>
   <p><b>占卜型</b>：78 張偉特塔羅（親手揀牌）、韓國神占（五方旗）、西非 Ifá Opele、北歐盧恩符文。</p><p><b>夢境</b>：解夢同夢境日記。</p>
   <p><b>運勢</b>：今日、本週、一個月、一年、十年，並可生成行動計劃。</p></details>
-  <p class="note">${BRAND.zh}的內容供娛樂和自我反思之用。重要的健康、法律及財務決定，請諮詢相關專業人士。</p>`;
+  <p class="note" id="setNote">${BRAND.zh}的內容供娛樂和自我反思之用。重要的健康、法律及財務決定，請諮詢相關專業人士。</p>
+  <div id="rvBox" class="set-row" ${isReview()?"":"hidden"}><span>審閱模式<br><small class="mute">${isReview()?"已開啟：所有付費內容已解鎖（只限呢部機）":"輸入審閱碼"}</small></span>${isReview()?`<button class="btn small" type="button" id="rvOff">關閉</button>`:`<span class="row" style="gap:8px"><input id="rvCode" type="password" autocomplete="off" style="width:9em"><button class="btn small" type="button" id="rvGo">確定</button></span>`}</div>`;
+  {let n=0;$("#setNote",body).onclick=()=>{if(++n>=7)$("#rvBox",body).hidden=false};
+    const go=$("#rvGo",body);if(go)go.onclick=async()=>{if(await tryReview($("#rvCode",body).value)){toastMsg("審閱模式已開啟，所有付費內容已解鎖");renderMe(el)}else toastMsg("審閱碼唔啱")};
+    const off=$("#rvOff",body);if(off)off.onclick=()=>{try{localStorage.removeItem(REVIEW_K)}catch(e){}location.reload()}}
   $("#goShop",body).onclick=()=>{location.hash="#shop"};
   $("#setEdit",body).onclick=openEditor;
   {const sh=$("#setHouse",body);if(sh)sh.onclick=()=>{HOUSE_SYS=HOUSE_SYS==="placidus"?"whole":"placidus";store("soluna.houses",HOUSE_SYS);chart._deep=null;toastMsg(HOUSE_SYS==="placidus"?"已轉用 Placidus 宮制":"已轉用整宮制");renderMe(el)}}

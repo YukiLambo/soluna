@@ -577,6 +577,13 @@ footer.s-foot .brand{color:#b6b1a9;font-size:11.5px}
 .tiles button[aria-pressed="true"] small{color:#312e61}
 .tiles button b{font-family:"Noto Serif TC",serif;font-weight:400}
 .tiles button small{font-family:var(--f-latin);font-style:normal}
+.q-box{border:1px solid var(--line);border-radius:16px;padding:14px 16px 10px;background:color-mix(in srgb,var(--surface) 70%,transparent);display:flex;flex-direction:column;gap:6px;transition:border-color .2s}
+.q-box:focus-within{border-color:var(--gold)}
+.q-lab{font-size:12.5px;letter-spacing:.12em;color:var(--gold)}
+.q-box textarea{border:0;background:transparent;padding:4px 0;min-height:118px;font-family:"Noto Serif TC",serif;font-size:17.5px;line-height:1.75;resize:vertical;outline:none;box-shadow:none}
+.q-box textarea::placeholder{color:var(--mute);opacity:.8}
+.q-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+.q-foot span:last-child{font-variant-numeric:tabular-nums}
 .om-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .om-grid button{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--fg)}
 .om-grid b{font-family:"Noto Serif TC",serif;font-weight:400;font-size:16px}
@@ -3198,7 +3205,7 @@ function ziweiGrid(z,o){
 const ORICON={"tarot": "<svg viewBox=\"0 0 40 40\"><rect x=\"9\" y=\"5\" width=\"16\" height=\"27\" rx=\"1\" transform=\"rotate(-10 17 18)\"/><rect x=\"15\" y=\"8\" width=\"16\" height=\"27\" rx=\"1\"/><path d=\"M23 15 L25 20 L23 25 L21 20Z\" class=\"f\"/></svg>", "shin": "<svg viewBox=\"0 0 40 40\"><path d=\"M20 6 V10 M13 24 C13 14 27 14 27 24 L29 28 H11 Z\"/><circle cx=\"20\" cy=\"31\" r=\"2\" class=\"f\"/><ellipse cx=\"9\" cy=\"35\" rx=\"1.6\" ry=\".8\" class=\"f\"/><ellipse cx=\"31\" cy=\"34\" rx=\"1.6\" ry=\".8\" class=\"f\"/><ellipse cx=\"25\" cy=\"37\" rx=\"1.6\" ry=\".8\" class=\"f\"/></svg>", "dream": "<svg viewBox=\"0 0 40 40\"><path d=\"M25 6 A14 14 0 1 0 34 26 A11 11 0 1 1 25 6Z\"/><path d=\"M30 9 L31 11 L33 12 L31 13 L30 15 L29 13 L27 12 L29 11Z\" class=\"f\"/></svg>", "face": "<svg viewBox=\"0 0 40 40\"><path d=\"M13 30 C9 22 10 8 20 8 C30 8 31 22 27 30 C24 34 16 34 13 30Z\"/><path d=\"M15 18 H18 M22 18 H25 M20 19 V24 H18 M17 28 C19 29 21 29 23 28\"/></svg>", "ifa": "<svg viewBox=\"0 0 40 40\"><path d=\"M8 8 C14 12 14 30 8 34 M32 8 C26 12 26 30 32 34 M8 8 Q20 2 32 8\"/><ellipse cx=\"12\" cy=\"14\" rx=\"2.4\" ry=\"3.4\"/><ellipse cx=\"12\" cy=\"24\" rx=\"2.4\" ry=\"3.4\" class=\"f\"/><ellipse cx=\"28\" cy=\"14\" rx=\"2.4\" ry=\"3.4\" class=\"f\"/><ellipse cx=\"28\" cy=\"24\" rx=\"2.4\" ry=\"3.4\"/></svg>", "runes": "<svg viewBox=\"0 0 40 40\"><path d=\"M10 34 V14 C10 6 30 6 30 14 V34 Z\"/><path d=\"M20 12 V30 M20 16 L26 12 M20 22 L26 18\"/></svg>"};
 let orTab=store("xuanjing.or")||"tarot";if(orTab==="dream")orTab="tarot";
 function renderOracle(el){
-  const tabs=[["tarot","塔羅","Tarot · 타로"],["meihua","梅花易數","Plum Blossom I Ching"],["shin","神占","Mudang · 신점"],["face","面相手相","Face & Palm"],["ifa","Ifá 占卜","Yorùbá Opele"],["runes","盧恩符文","Witch Runes"],["horary","卜卦占星","Horary"],["elect","擇日","Electional"],["omen","身體預兆","Body Omens"]];
+  const tabs=[["tarot","塔羅","Tarot · 타로"],["horary","卜卦占星","Horary"],["elect","擇日","Electional"],["omen","身體預兆","Body Omens"],["meihua","梅花易數","Plum Blossom I Ching"],["shin","神占","Mudang · 신점"],["face","面相手相","Face & Palm"],["ifa","Ifá 占卜","Yorùbá Opele"],["runes","盧恩符文","Witch Runes"]];
   el.innerHTML=`<a class="back-link" href="#me">${ic("arrow")} 返回我的</a><div class="stack"><span class="eyebrow">占卜</span><h1>問一個問題<span class="lat">ask, then listen</span></h1></div>
   <div class="tiles" role="group" aria-label="占卜方法">${tabs.map(([k,n,e])=>`<button type="button" data-k="${k}" aria-pressed="${orTab===k}">${ORICON[k]}<b>${n}</b><small>${e}</small></button>`).join("")}</div><div id="orBody" class="stack" style="gap:22px"></div>`;
   el.querySelectorAll(".tiles button").forEach(b=>b.onclick=()=>{orTab=b.dataset.k;store("xuanjing.or",orTab);renderOracle(el)});
@@ -4081,12 +4088,13 @@ function orHorary(el){
   el.innerHTML=`<p class="mute" style="font-size:13.5px">卜卦占星係西方傳統嘅問事方法：喺你真心想知、第一次問一件事嘅嗰一刻起盤。盤上嘅行星代表人同事，睇佢哋會唔會相遇，就知道答案、原因同時間。</p>
   <label class="f" for="hzc">問咩事<select id="hzc">${HZ_CATS.map(c=>`<option value="${c.k}">${c.n}</option>`).join("")}</select></label>
   <label class="f" for="hzw">關於邊個<select id="hzw">${HZ_WHO.map(c=>`<option value="${c.k}">${c.n}</option>`).join("")}</select></label>
-  <label class="f" for="hzq">你嘅問題<input id="hzq" maxlength="200" placeholder="例如：佢會唔會主動搵返我？"></label>
+  <div class="q-box"><label for="hzq" class="q-lab">你嘅問題</label><textarea id="hzq" maxlength="200" rows="4" placeholder="用一兩句講清楚你想知嘅事，例如：佢會唔會主動搵返我？"></textarea><div class="q-foot"><span>寫得越具體，答案越清楚</span><span id="hzqn">0 / 200</span></div></div>
   <details class="hz-more"><summary class="mute" style="font-size:13.5px;cursor:pointer">提問時間同地點</summary><div class="stack" style="gap:10px;margin-top:10px">
   <label class="f" for="hzt">提問時間（預設係而家；如果你係早前問人，可以改返嗰陣）<input id="hzt" type="datetime-local" value="${hzLocalInput(new Date())}"></label><div id="hzLoc"></div></div></details>
   <p class="mute" style="font-size:13px">按件嘢本身係咩去揀，例如鋼琴係財物（揀「錢」或者「搵失物」），唔係娛樂。只問一條你真正關心、仲未知道答案嘅問題。同一條問題唔好短時間內重複問。</p>
   <button class="btn solid" type="button" id="hzGo">起盤</button><div id="hzOut" class="stack"></div><div id="hzAI" class="stack"></div>`;
   hzLocRow($("#hzLoc",el));
+  {const q=$("#hzq",el),n=$("#hzqn",el);q.oninput=()=>{n.textContent=`${q.value.length} / 200`}}
   $("#hzGo",el).onclick=()=>{const tv=$("#hzt",el).value,t=tv?new Date(tv):new Date();if(isNaN(+t)){toastMsg("時間格式唔啱");return}
     if(!window.Astronomy){toastMsg("星曆仲載入緊，請稍等");return}
     dailyFree("horary","卜卦占星",()=>{

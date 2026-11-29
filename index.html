@@ -3204,6 +3204,7 @@ const TR_DEEP={
  月亮:{soft:"情緒順，跟住感覺走通常冇錯。",hard:"情緒來得快去得快，唔好喺最激動嗰刻做決定。",conj:"你今日特別敏感，記得留時間畀自己消化。"}};
 const AREA_FLAT={love:"感情方面平平穩穩，冇大起大落。有伴嘅，一句簡單嘅關心就夠；單身嘅，順其自然，唔使刻意。",work:"工作上按部就班就得，今日唔係大突破嘅日子，但做好手頭上嘅事，會為之後打好基礎。",money:"錢財方面平穩，冇特別嘅入財或者破財，照計劃使就得。",social:"人際關係平穩，冇咩特別嘅波動。",home:"屋企方面冇咩特別，平平靜靜。",study:"學習狀態一般，穩穩陣陣咁溫就得。"};
 const MOON_FEEL=["你會特別關注自己嘅形象同感受","你會特別在意錢同安全感","你會好想同人傾計、搵資訊","你會特別掛住屋企同熟悉嘅地方","你會想玩、想享受、想做啲開心嘅事","你會想執屋、整理生活、照顧身體","你會特別在意身邊嘅人同一對一嘅關係","你嘅情緒會比較深，諗嘢會諗得好入","你會好想出去行吓、學啲新嘢","你會將注意力放喺工作同目標上面","你會想同朋友一齊，或者諗下將來","你會想靜靜哋一個人，休息同反思"];
+const LV_WHY={旺:"整體嚟講，今日唔同系統嘅訊號大多數都向好，你做嘢會覺得比平時順手，阻力少咗。",平:"整體嚟講，今日嘅好同唔好大致抵銷，冇特別大嘅起落，係一個適合穩陣做好本份嘅日子。",煩:"整體嚟講，今日有幾股力量同時拉扯你，所以你可能會覺得心有啲亂，或者做嘢唔係咁順。呢啲唔係壞事，只係提醒你放慢少少。",忌:"整體嚟講，今日幾個系統都同時亮起警號，所以最好唔好做重大決定，亦唔好同人硬碰，守住現有嘅嘢已經係贏。"};
 function todayChat(c,an){
   const nm=(c.p.name||"").trim(),day=Math.floor(+an.date/864e5),pick=a=>a[day%a.length];
   const tp=an.tpos,t1=an.top&&an.top.tb!=="Moon"?an.top:null,t2=an.transits.find(t=>t!==t1&&t.tb!=="Moon"&&t.tp!==(t1&&t1.tp));
@@ -3212,33 +3213,39 @@ function todayChat(c,an){
   const hua=an.zw?an.zw.daily.hua:[],hu=(h,pals)=>hua.find(x=>x.h===h&&pals.includes(x.pal));
   const P=[];
   /* 一、整體同心態 */
-  let p=`${nm?nm+"，":""}${pick(DAY_OPEN[an.level]||DAY_OPEN.平)}。`;
-  if(t1){const pos=an.level==="旺"||an.level==="平",soft=t1.cls==="soft";p+=(pos!==soft&&t1.cls!=="conj"?"不過，":"")+TR_DEEP[t1.tp][t1.cls]}
-  if(T)p+=`今日嘅主題係「${T.kw}」：${T.head}${L.fav>0?"呢股能量係幫你嘅，順住佢做事會特別得心應手。":L.fav<0?"呢股能量會耗你啲力，今日唔好對自己要求太高。":""}`;
+  let p=`${nm?nm+"，":""}${pick(DAY_OPEN[an.level]||DAY_OPEN.平)}。${LV_WHY[an.level]||""}`;
+  if(t1){const pos=an.level==="旺"||an.level==="平",soft=t1.cls==="soft";p+=(t1.cls!=="conj"&&pos&&!soft?"不過要留意，":t1.cls!=="conj"&&!pos&&soft?"好消息係，":"今日最明顯嘅影響係：")+TR_DEEP[t1.tp][t1.cls]}
+  if(T)p+=`如果用八字去睇，今日嘅主題係「${T.kw}」。${T.head}${L.fav>0?"呢股能量剛好係你需要嘅，所以順住佢去做事，會特別得心應手。":L.fav<0?"呢股能量對你嚟講比較消耗，所以今日唔好對自己要求太高，做到七成已經好好。":"呢股能量對你唔算好亦唔算壞，順其自然就得。"}`;
   if(t2)p+=`另外，${TR_ADV[t2.tp][t2.cls]}`;
   P.push(p);
   /* 二、感情同人際 */
   {const lv=A("love"),so=A("social"),g=hu("祿",["夫妻","交友","子女"]),b=hu("忌",["夫妻","交友","子女"]);
-    let q="感情同人際方面，"+(lv&&key(lv)?SIX_ADV.love[key(lv)]:g||b||an.bz&&(an.bz.dayHe||an.bz.dayClash||an.bz.dayHai)?"":AREA_FLAT.love.replace("感情方面",""));
+    const bzRel=an.bz&&(an.bz.dayHe||an.bz.dayClash||an.bz.dayHai);
+    let q="講到感情同人際，"+(lv&&key(lv)?SIX_ADV.love[key(lv)]:g||b||bzRel?"今日嘅訊號有好有唔好。":AREA_FLAT.love.replace("感情方面",""));
     const vt=lv&&lv.trs&&lv.trs.find(t=>t.tp==="金星"||t.tp==="火星");if(vt&&(!t1||vt.tp!==t1.tp)&&(!t2||vt.tp!==t2.tp))q+=TR_ADV[vt.tp][vt.cls];
-    if(an.bz){if(an.bz.dayHe)q+="今日嘅日子同你嘅感情位相合，同伴侶或者心儀對象特別有默契，啱約出嚟見面。";else if(an.bz.dayClash)q+="今日嘅日子沖你嘅感情位，同最親近嘅人容易一言不合，講嘢慢半拍、語氣軟啲。";else if(an.bz.dayHai)q+="今日有少少暗湧，對方未必講出口，多啲留意佢嘅小動作。"}
-    if(g)q+=`今日${PAL_MEAN[g.pal]}特別有福氣，主動啲會有好回應。`;
-    if(b)q+=`${PAL_MEAN[b.pal]}容易有心結，唔好鑽牛角尖。`;
-    if(so&&key(so)&&so.k!==(lv&&lv.k))q+=SIX_ADV.social[key(so)];
+    if(an.bz){if(an.bz.dayHe)q+="今日嘅日子同你嘅感情位相合，你同伴侶或者心儀對象之間會特別有默契，好多嘢唔使講出口對方都明，所以好啱約出嚟見面，或者傾一啲平時唔夠時間傾嘅話題。";else if(an.bz.dayClash)q+="今日嘅日子沖你嘅感情位，即係你同最親近嘅人容易因為小事一言不合。其實大家都冇惡意，只係節奏唔同，所以講嘢慢半拍、語氣軟啲，就可以避免好多誤會。";else if(an.bz.dayHai)q+="今日有少少暗湧，對方心入面可能有啲唔開心但未必講出口，你可以多啲留意佢嘅小動作，主動問一句「你今日點呀」。"}
+    if(g)q+=`另外，今日${PAL_MEAN[g.pal]}特別有福氣，你主動踏出一步，好大機會得到好回應。`;
+    if(b)q+=`${g?"不過，":"要留意嘅係，"}${PAL_MEAN[b.pal]}容易有心結，你可能會諗多咗、放大咗某句說話，提醒自己唔好鑽牛角尖。`;
+    if(so&&key(so))q+=`至於朋友同社交圈子，${SIX_ADV.social[key(so)]}`;
     P.push(q)}
   /* 三、工作同錢 */
   {const w=A("work"),m=A("money"),g=hu("祿",["官祿","財帛","田宅"]),b=hu("忌",["官祿","財帛","田宅"]);
-    let q="工作上，"+(w&&key(w)?SIX_ADV.work[key(w)]:AREA_FLAT.work.replace("工作上",""));q+="錢方面，"+(m&&key(m)?SIX_ADV.money[key(m)]:g||b?"":AREA_FLAT.money.replace("錢財方面",""));
-    if(g)q+=`今日${PAL_MEAN[g.pal]}有額外助力，有機會就把握。`;
-    if(b)q+=`${PAL_MEAN[b.pal]}容易卡住，唔好硬推，等多一兩日會順好多。`;
-    if(c.bazi&&an.bz&&an.bz.dgz[1]===MP_LU[c.bazi.dm])q+="今日剛好行到你八字嘅祿位，付出會見到實際回報，啱落實計劃。";
-    if(L&&["正財","偏財"].includes(L.tg))q+="今日帶住財氣，留意身邊嘅賺錢機會。";else if(L&&["正官","七殺"].includes(L.tg))q+="今日上司同規矩嘅影響大，跟足程序最穩陣。";
+    let q="工作方面，"+(w&&key(w)?SIX_ADV.work[key(w)]:"今日按部就班就得。今日唔係大突破嘅日子，但做好手頭上嘅事，會為之後打好基礎。");
+    q+="至於錢，"+(m&&key(m)?SIX_ADV.money[key(m)]:g||b?"今日有啲特別嘅訊號。":"今日就平平穩穩，冇特別嘅入財或者破財，照計劃使就得。");
+    if(g)q+=`今日${PAL_MEAN[g.pal]}有額外助力，平時要好努力先拎到嘅嘢，今日可能會順利好多，有機會就要把握。`;
+    if(b)q+=`但係${PAL_MEAN[b.pal]}容易卡住，如果有啲事點推都推唔郁，唔好硬嚟，等多一兩日，時機到咗自然會順。`;
+    if(c.bazi&&an.bz&&an.bz.dgz[1]===MP_LU[c.bazi.dm])q+="今日剛好行到你八字嘅祿位，即係你嘅付出會見到實際嘅回報，好適合將一直諗緊嘅計劃落實。";
+    if(L&&["正財","偏財"].includes(L.tg))q+="今日亦帶住財氣，身邊可能會出現賺錢或者慳錢嘅機會，留意吓朋友提起嘅資訊。";else if(L&&["正官","七殺"].includes(L.tg))q+="今日上司、制度同規矩嘅影響都比較大，跟足程序做事最穩陣，唔好走捷徑。";
     P.push(q)}
   /* 四、身心同建議 */
-  {const mh=tp["月亮"].house,r=A("routine");let q=`今日${MOON_FEEL[mh-1]}。`;
-    q+=r&&key(r)?(key(r)==="power"?"身體同精神狀態都唔錯，啱做運動或者開始一個新習慣。":"身體容易攰，記得早啲瞓、飲多啲水，唔好逼自己太緊。"):"";
+  {const mh=tp["月亮"].house,r=A("routine"),sp=A("spirit");let q=`情緒上，今日${MOON_FEEL[mh-1]}，呢啲感覺係正常嘅，順住佢、俾少少時間自己就得。`;
+    if(r&&key(r))q+=key(r)==="power"?"身體同精神狀態都唔錯，好適合做運動、出去行吓，或者開始一個你諗咗好耐嘅新習慣。":"身體可能會比平時容易攰，記得早啲瞓、飲多啲水，有需要就休息一陣，唔好逼自己太緊。";
+    else if(sp&&key(sp))q+=key(sp)==="power"?"你今日嘅直覺特別準，靜落嚟諗嘢，會諗通好多之前想唔明嘅事。":"你可能會比平時多諗嘢，如果覺得心煩，寫低你嘅感受，或者聽吓音樂放鬆一下。";
     const dn=t1&&TR_DO[t1.tp];
-    if(T){const x=dn&&an.level!=="旺"?dn[1]:"";const yi=[...new Set([...T.yi.slice(0,2),...(dn?dn[0].split("、"):[])])].filter((x,i,a)=>!a.some((y,j)=>j!==i&&y.includes(x)&&y!==x));q+=`\n\n今日可以：${yi.join("、")}。盡量避免：${T.ji.slice(0,2).join("、")}${x.startsWith("避免")?"、"+x.slice(2):""}。${x&&!x.startsWith("避免")?"另外，"+x+"。":""}`}
+    if(T){const yi=[...new Set([...T.yi.slice(0,2),...(dn?dn[0].split("、"):[])])].filter((x,i,a)=>!a.some((y,j)=>j!==i&&y.includes(x)&&y!==x));
+      const x=dn&&an.level!=="旺"?dn[1]:"",ji=[...T.ji.slice(0,2),...(x.startsWith("避免")?x.slice(2).split("、"):[])];
+      q+=`如果想今日過得順啲，可以試吓${yi.join("、")}；相反，${ji.join("、")}呢啲嘢，今日最好避免。${x&&!x.startsWith("避免")?"另外，"+x+"。":""}`}
+    q+="想知每一方面背後嘅原因，可以撳上面嘅旺、煩、忌睇詳細分析。";
     P.push(q)}
   return P.join("\n\n")}
 
@@ -3358,7 +3365,6 @@ function renderToday(el){
       ${!an.power.length&&!an.pressure.length&&!an.trouble.length?`<li>${AREA_IC.pressure}<span><em class="pp-k">Steady · 平</em>今日各方面都平穩</span></li>`:""}
     </ul>
     ${paras.filter(p=>p.k==="今日").map(p=>p.t.split("\n\n").map((x,i)=>`<p class="rd-p">${i?"":`<span class="rd-k">${p.k}</span>`}${esc(x)}</p>`).join("")).join("")}
-    <div class="useful"><span>有冇用？</span><button type="button" data-u="1" aria-label="有用" aria-pressed="${store("soluna.useful."+ymd(now))===1}">${ic("thumb")}</button><button type="button" data-u="-1" aria-label="冇用" aria-pressed="${store("soluna.useful."+ymd(now))===-1}">${ic("thumbd")}</button></div>
   </section>`:"";
   const transitHTML=an?`<section class="transits"><p class="kicker">Transits · 行運</p><p class="mute" style="font-size:13px;margin-top:6px">今日真實行星位置對你本命盤形成嘅相位，按影響力排序。</p>
     ${showTr.map(([t,i])=>`<button type="button" class="tr-row" data-ti="${i}"><div><p class="tr-t">${esc(t.title)}</p><p class="tr-x">${esc(t.text)} ${esc(t.more||"")}</p><p class="tr-s">${esc(t.span)}${t.end?` · ${fmtD(t.start)}–${fmtD(t.end)}`:""}</p><span class="tr-more">詳情 ${ic("arrow")}</span></div>${miniOrbit(t)}</button>`).join("")}</section>`:"";

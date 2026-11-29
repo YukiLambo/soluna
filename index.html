@@ -2878,7 +2878,7 @@ function renderToday(el){
       ${an.trouble.length?`<li>${AREA_IC.trouble}<span><em class="pp-k">Avoid · 忌</em>${linkA(an.trouble)}</span></li>`:""}
       ${!an.power.length&&!an.pressure.length&&!an.trouble.length?`<li>${AREA_IC.pressure}<span><em class="pp-k">Steady · 平</em>今日各方面都平穩</span></li>`:""}
     </ul>
-    ${paras.map(p=>`<p class="rd-p"><span class="rd-k">${p.k}</span>${esc(p.t)}</p>`).join("")}
+    ${paras.filter(p=>p.k==="今日").map(p=>`<p class="rd-p"><span class="rd-k">${p.k}</span>${esc(p.t)}</p>`).join("")}
     <div class="useful"><span>有冇用？</span><button type="button" data-u="1" aria-label="有用" aria-pressed="${store("soluna.useful."+ymd(now))===1}">${ic("thumb")}</button><button type="button" data-u="-1" aria-label="冇用" aria-pressed="${store("soluna.useful."+ymd(now))===-1}">${ic("thumbd")}</button></div>
   </section>`:"";
   const transitHTML=an?`<section class="transits"><p class="kicker">Transits · 行運</p><p class="mute" style="font-size:13px;margin-top:6px">今日真實行星位置對你本命盤形成嘅相位，按影響力排序。</p>
@@ -2933,6 +2933,7 @@ function renderToday(el){
 let fcTab=store("xuanjing.fc")||"week";
 function renderForecast(el){
   el.innerHTML=`<div class="stack"><span class="eyebrow">運勢</span><h1>未來嘅節奏<span class="lat">as time unfolds</span></h1></div>
+  ${(()=>{try{const an=analyzeDay(chart,new Date());if(!an)return "";return `<section class="reading fc-ov">${readingParas(chart,an).filter(p=>p.k!=="今日").map(p=>`<p class="rd-p"><span class="rd-k">${p.k}</span>${esc(p.t)}</p>`).join("")}</section>`}catch(e){console.warn(e);return ""}})()}
   <div class="seg" role="group" aria-label="時間範圍">${[["week","本週"],["month","一個月"],["year","一年"],["decade","十年"]].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${fcTab===k}">${n}${k!=="week"&&!isSol()?" ✦":""}</button>`).join("")}</div>
   <div id="fcBody" class="stack" style="gap:24px"></div>`;
   el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{fcTab=b.dataset.k;store("xuanjing.fc",fcTab);renderForecast(el)});

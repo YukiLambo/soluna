@@ -1775,7 +1775,7 @@ function localChart(c){
   {const bp=blueprintNotes(c);if(bp)L.push(bp);const cb=careerBlueprint(c,true);if(cb)L.push(cb)}
   {const cn=classicalNotes(c);if(cn)L.push(cn);const ln=lillyNotes(c);if(ln)L.push(ln)}
   {const dw=deepWesternMD(c);if(dw)L.push(dw)}
-  {const cn=cuspNote(c);if(cn)L.push(`## 星座邊界\n${cn}`);try{const jn=jyNatalMD(c);if(jn)L.push(jn)}catch(e){console.warn(e)}}
+  {const cn=cuspNote(c);if(cn)L.push(`## 星座邊界\n${cn}`);try{const jn=jyNatalMD(c);if(jn)L.push(jn)}catch(e){console.warn(e)}try{const qn=qzNatalMD(c);if(qn)L.push(qn)}catch(e){console.warn(e)}}
   if(b){const mx=b.els.indexOf(Math.max(...b.els)),mn=b.els.indexOf(Math.min(...b.els));L.push(`## 八字\n日主${b.dm}（${EL[ganEl(b.dm)]}），${b.strong?"身強":"身弱"}，${b.geju}。${DM_DESC[b.dm]}\n\n月令${b.pil[1][1]}取${b.gejuTg}（${tenGod(b.dm,b.gejuTg)}）成${b.geju}：${b.gejuD}\n\n五行以${EL[mx]}最旺，${EL[mn]}最弱${b.els[mn]===0?"（缺"+EL[mn]+"）":""}，生活上可以多用${EL[mn]}嘅顏色、方位同習慣去平衡。`)}
   if(b){const qs=bzQuickScore(b);if(qs!=null){const agree=(qs>50)===!!b.strong;L.push(`## 八字身強弱快速計分\n按「月令 40、月干時干日支時支各 12、年干 8、年支 4」嘅計法，幫身嘅五行得 ${qs} 分（滿分 100，過 50 係身強）。${agree?`同詳細計算一樣，都係${b.strong?"身強":"身弱"}。`:`呢個同詳細計算（${b.strong?"身強":"身弱"}）唔同，表示你屬於中和偏${qs>50?"強":"弱"}，喜忌唔會太極端，大運流年嘅影響會比較溫和。`}`)}}
   if(b){try{const m=mangNatalMD(c);if(m)L.push(m)}catch(e){console.warn(e)}}
@@ -2859,6 +2859,36 @@ function mangYearMD(c){const b=c.bazi;if(!b||!b.pil||!b.pil[2])return"";const y=
   if(y.test)R.push(`今年流年${y.gz[1]}${mpZrel(y.gz[1],b.pil[2][1]).join("、")}夫妻宮，相處容易有磨擦，有事講清楚，唔好冷處理`);
   return R.length?`## 盲派流年\n${R.map(x=>"- "+x+"。").join("\n")}`:""}
 const MP_RULES=`盲派八字規則（請跟從，但唔好引用書名）：唔睇身強身弱，睇做功。日主、印、祿、比劫係體，財、官殺係用，食傷兩邊都得；日柱時柱係主位（自己），年月係賓位（外面）。體去拎用（合、沖、穿、刑、墓、制）就係做功：用印係智力管理型，食傷生財係技術口才銷售，食傷制殺係管理監察，比劫拎財係親力親為，財生官係受薪升職；外面嘅體為主位嘅用服務層次更高。冇做功嘅字係廢神。婚姻以日支夫妻宮為主，男睇財、女睇官殺為輔：宮星相合有情為好，夫妻宮被穿最傷、沖刑次之，被其他字合走要防外來因素，星多或者正偏混雜桃花多，比劫貼星有爭。婚期看配偶星合入夫妻宮、配偶星天干五合、沖開綁住嘅合或者庫；流年到日主祿神主實際收穫。講嘢要溫和，唔好斷定離婚或者災難。`;
+
+/* ===== 七政四餘：二十八宿黃道宿度（距星 J2000 位置 + 歲差） ===== */
+/* [宿, 七政, 距星 RA(時), Dec(度), 性質] */
+const QZ_XIU=[["角","木",13.41989,-11.1614,"開創、出頭，利起步"],["亢","金",14.21492,-10.2736,"剛直、好勝，宜收斂鋒芒"],["氐","土",14.84797,-16.0418,"根基、積累，慢慢起家"],["房","日",15.98086,-26.1142,"光明、有福，人緣好"],["心","月",16.35314,-25.5928,"敏感、聰明，心思重"],["尾","火",16.86450,-38.0475,"堅持、有後勁，做事有尾"],["箕","水",18.09681,-30.4242,"口才、流動，好動多變"],
+  ["斗","木",18.76094,-26.9908,"有志氣、肯擔當，晚運好"],["牛","金",20.35019,-14.7814,"勤勞、踏實，先苦後甜"],["女","土",20.79461,-9.4958,"細心、顧家，重感情"],["虛","日",21.52597,-5.5711,"清高、思考型，不喜熱鬧"],["危","月",22.09639,-0.3197,"冒險、敢行險路，要防急躁"],["室","火",23.07936,15.2053,"建設、置業，有家宅之福"],["壁","水",0.22061,15.1836,"文才、學問，適合研究"],
+  ["奎","木",0.78897,24.2672,"文章、藝術，有品味"],["婁","金",1.91067,20.8081,"聚財、管理，識得收藏"],["胃","土",2.72419,27.7072,"積蓄、口福，衣食無憂"],["昴","日",3.74792,24.1133,"熱鬧、社交，名氣易起"],["畢","月",4.47694,19.1806,"穩重、守信，福厚"],["觜","火",5.58556,9.9342,"口才、機警，小心是非"],["參","水",5.67931,-1.9428,"勇武、行動派，宜正途"],
+  ["井","木",6.38267,22.5136,"法度、清正，利學問同規矩"],["鬼","金",8.52658,18.0944,"靈感、玄思，宜修心"],["柳","土",8.62761,5.7039,"柔韌、手巧，宜技藝"],["星","日",9.45978,-8.6586,"光彩、領導，愛面子"],["張","月",9.85797,-14.8467,"擴張、享受，交遊廣"],["翼","火",10.99625,-18.2989,"才藝、遠行，出外有利"],["軫","水",12.26344,-17.5419,"車馬、流動，利遠方"]];
+const QZ_ZHENG={日:"太陽",月:"月亮",金:"金星",木:"木星",水:"水星",火:"火星",土:"土星"};
+const QZ_ZHENG_T={日:"有領導力，重名聲",月:"感受細膩，重家庭",金:"重義氣，有決斷",木:"仁厚，有成長力",水:"聰明靈活，善交流",火:"熱情急進，有魄力",土:"穩重守信，耐力好"};
+function qzStarts(ms){const T=(ms-946728000000)/315576e7,eps=23.4392911*Math.PI/180,pre=1.3969713*T;
+  return QZ_XIU.map(([n,,ra,de])=>{const a=ra*15*Math.PI/180,d=de*Math.PI/180;
+    const l=Math.atan2(Math.sin(a)*Math.cos(eps)+Math.tan(d)*Math.sin(eps),Math.cos(a))*180/Math.PI;return ((l+pre)%360+360)%360})}
+function qzXiu(lon,ms){const S=qzStarts(ms);let k=0,best=1e9;
+  S.forEach((s,i)=>{const d=((lon-s)%360+360)%360;if(d<best){best=d;k=i}});
+  const w=((S[(k+1)%28]-S[k])%360+360)%360;return{i:k,n:QZ_XIU[k][0],z:QZ_XIU[k][1],deg:best,w}}
+function qzBodies(c){if(!c.planets)return null;const ms=+c.utc,B=[];
+  c.planets.slice(0,7).forEach(p=>{const z=Object.keys(QZ_ZHENG).find(k=>QZ_ZHENG[k]===p.n);if(z)B.push({n:p.n,z,lon:p.lon})});
+  const D=deepPoints(c);if(D){B.push({n:"羅睺",lon:D.nn,yu:1},{n:"計都",lon:(D.nn+180)%360,yu:1},{n:"月孛",lon:D.lil,yu:1})}
+  B.forEach(b=>{b.x=qzXiu(b.lon,ms)});return B}
+function qzNatalMD(c){
+  const B=qzBodies(c);if(!B)return"";const ms=+c.utc,fx=x=>`${x.n}宿${Math.floor(x.deg)}度`,L=[];
+  const moon=B.find(b=>b.n==="月亮"),ming=c.asc&&!c.p.timeUnknown?qzXiu(c.asc.lon,ms):null,shen=moon.x;
+  let s="## 七政四餘（二十八宿）\n七政四餘係中國古代皇家星學：用日月五星同四餘，落喺天上二十八宿邊一宿、第幾度去論命。二十八宿闊窄唔一，呢度用每宿距星嘅實際位置計算（已計歲差）。\n\n";
+  const lord=(x,lab)=>{const zb=B.find(b=>b.z===x.z);const self=zb&&zb.x.z===x.z;return `落${fx(x)}（${x.n}宿闊 ${x.w.toFixed(1)} 度），${x.n}宿屬${x.z}，${QZ_XIU[x.i][4]}。${lab==="命度"?"命主":"身主"}係${QZ_ZHENG[x.z]}：${QZ_ZHENG_T[x.z]}${zb?`；${QZ_ZHENG[x.z]}落${fx(zb.x)}${self?"，入返自己五行嘅宿，得地有力":""}`:""}。`};
+  if(ming)s+=`- **命度**：${lord(ming,"命度")}\n`;else s+="- **命度**：要準確出生時間先計得到。\n";
+  s+=`- **身度**：${lord(shen,"身度")}\n`;
+  const own=B.filter(b=>b.z&&b.x.z===b.z);if(own.length)s+=`- **入垣**：${own.map(b=>`${b.n}落${b.x.n}宿`).join("、")}，星同宿五行一致，呢方面嘅能力發揮得特別好。\n`;
+  s+=`- **各星宿度**：${B.map(b=>`${b.n} ${fx(b.x)}`).join("、")}。`;
+  s+="\n- 羅睺、計都用月亮交點（羅睺為升交點），月孛用平均月亮遠地點；紫氣冇統一嘅天文定義，暫唔計。";
+  L.push(s);return L.join("\n\n")}
 
 function bzQuickScore(b){if(!b||!b.pil)return null;const dm=ganEl(b.dm),help=e=>e===dm||(e+1)%5===dm;
   const W=[[0,0,8],[1,0,12],[3,0,12],[0,1,4],[1,1,40],[2,1,12],[3,1,12]];let s=0;

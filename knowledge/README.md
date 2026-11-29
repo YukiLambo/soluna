@@ -22,6 +22,7 @@
 | [10-ziwei-zhongzhou.md](10-ziwei-zhongzhou.md) | 紫微深造：星系、輔佐、夾宮、運限喜行、疾病星系 | 中州派紫微斗數深造講義 |
 | [11-ziwei-heluo.md](11-ziwei-heluo.md) | 北派河洛：來因宮、向心離心自化；全書富貴貧賤局 | 北派河洛紫微斗數止觀錄、紫微斗數全書完整版 |
 | [12-jyotish.md](12-jyotish.md) | 印度占星：恆星黃道、Vimshottari 大運、八分法、Sade Sati；星座入門 | Jyotish Praveen II、Mehta/Dadwal Ashtakvarga、Chatterjee、Complete Guide to Your Horoscope |
+| [13-ziwei-bazi-qizheng.md](13-ziwei-bazi-qizheng.md) | 紫微轉宮、官帶；八字快速計分；七政四餘 | 紫微斗數講義、天紀筆記、九龍道長八字教程、七政四餘論命 |
 
 ## AI 解讀點樣用呢啲規則
 
@@ -45,3 +46,4 @@ Yuki 上載嘅原書只留喺專案私人上載區，唔放入呢個公開 repo�
 - 2026-11-29：加入北派河洛（來因宮、向心／離心自化、大限行來因宮）同全書定富局、定貴局、定貧賤局 18 個格局。
 - 2026-11-29：加入印度占星（Vimshottari 大運、八分法 BAV/SAV 同 Kakshya、Sade Sati、Yogakaraka）同星座邊界提示。
 - 2026-11-29：加入雷諾曼（36 張、組合讀法、三張／五張／九宮格）同塔羅補充。
+- 2026-11-29：加入紫微轉宮（財庫、股東位、藏福）、天紀官帶分類、八字快速計分，同七政四餘簡介。

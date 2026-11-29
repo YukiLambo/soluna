@@ -1688,7 +1688,7 @@ function localZiwei(c){
   L.push(`## 身宮\n身宮落${S.name}，代表你中年之後嘅重心會轉向「${pm(S.name)}」。`);
   L.push("## 生年四化",HUA.map((h,i)=>{const p=zwStarPal(z,z.sihua[i]);return p?`- ${z.sihua[i]}化${h}入${p.name}：${HUA_MEAN[h]}落喺「${pm(p.name)}」。`:""}).filter(Boolean).join("\n"));
   L.push("## 來因同自化",zwHeluoNotes(z).map(([t,b])=>`- **${t}**：${b}`).join("\n")||"- 未能定來因宮。");
-  L.push("## 星系重點",zwDeepNotes(z).map(([t,b])=>`- **${t}**：${b}`).join("\n")||"- 命宮星系平穩，冇特別嘅夾宮或者朝拱。");{const bd=zwBodyNote(z);if(bd)L.push("## 體質傾向",bd)}
+  L.push("## 星系重點",zwDeepNotes(z).map(([t,b])=>`- **${t}**：${b}`).join("\n")||"- 命宮星系平穩，冇特別嘅夾宮或者朝拱。");{const tn=zwTurnNotes(z);if(tn.length)L.push("## 轉宮看財庫同合夥",tn.map(([t,b])=>`- **${t}**：${b}`).join("\n"))}{const ct=zwCareerType(z);if(ct)L.push("## 事業類型（官帶）",ct)}{const bd=zwBodyNote(z);if(bd)L.push("## 體質傾向",bd)}
   L.push("## 飛星重點",[...zwFlyBook(z),...zwFlyNotes(z).filter(([t])=>!["命宮化祿","命宮化忌","生年化忌"].includes(t))].map(([t,b])=>`- **${t}**：${b}`).join("\n"));
   const ps=c._pats||zwPatterns(z);if(ps.length)L.push("## 格局",ps.map(p=>`- **${p.n}**（${p.good>0?"吉":"要留意"}）：${p.d}`).join("\n"));
   L.push("## 各宮",["夫妻","財帛","官祿","福德","疾厄"].map(n=>`- ${zwPalText(z,n)}`).join("\n"));
@@ -1760,6 +1760,7 @@ function localChart(c){
   {const dw=deepWesternMD(c);if(dw)L.push(dw)}
   {const cn=cuspNote(c);if(cn)L.push(`## 星座邊界\n${cn}`);try{const jn=jyNatalMD(c);if(jn)L.push(jn)}catch(e){console.warn(e)}}
   if(b){const mx=b.els.indexOf(Math.max(...b.els)),mn=b.els.indexOf(Math.min(...b.els));L.push(`## 八字\n日主${b.dm}（${EL[ganEl(b.dm)]}），${b.strong?"身強":"身弱"}，${b.geju}。${DM_DESC[b.dm]}\n\n月令${b.pil[1][1]}取${b.gejuTg}（${tenGod(b.dm,b.gejuTg)}）成${b.geju}：${b.gejuD}\n\n五行以${EL[mx]}最旺，${EL[mn]}最弱${b.els[mn]===0?"（缺"+EL[mn]+"）":""}，生活上可以多用${EL[mn]}嘅顏色、方位同習慣去平衡。`)}
+  if(b){const qs=bzQuickScore(b);if(qs!=null){const agree=(qs>50)===!!b.strong;L.push(`## 八字身強弱快速計分\n按「月令 40、月干時干日支時支各 12、年干 8、年支 4」嘅計法，幫身嘅五行得 ${qs} 分（滿分 100，過 50 係身強）。${agree?`同詳細計算一樣，都係${b.strong?"身強":"身弱"}。`:`呢個同詳細計算（${b.strong?"身強":"身弱"}）唔同，表示你屬於中和偏${qs>50?"強":"弱"}，喜忌唔會太極端，大運流年嘅影響會比較溫和。`}`)}}
   if(c.ziwei)L.push(localZiwei(c));
   const agree=[];if(c.planets&&b){const fire=["白羊","獅子","射手"].includes(c.planets[0].sign);if(fire&&ganEl(b.dm)===1)agree.push("星盤太陽火象同八字日主屬火互相印證：熱情主動係你嘅核心");}
   L.push("## 三個系統點樣互相印證",agree.length?agree.join("。")+"。":"三個系統從唔同角度睇你：星盤講心理同性格，八字講五行能量同時運，紫微講人生各範疇嘅結構。重複出現嘅特質，就係你最核心嘅部分。");
@@ -1978,7 +1979,7 @@ function ebertinMonth(c,days){days=days||30;if(!c.planets||!window.Astronomy)ret
   if(par.length)L.push(`- **赤緯平行**：${par.join("；")}。平行嘅作用好似合相，會加強呢段時間嘅感受。`);
   return L.join("\n")}
 const EB_RULES="宇宙生物學原則：先睇本命盤，行運只係觸發本身已有嘅潛能；行運影響集中喺行運星推移約 1 度嘅期間；重視上升同天頂呢兩個個人點、中點同 45 度倍數嘅角度、赤緯平行；評估要分正面同負面傾向，唔好單憑相位名斷吉凶。印度占星（恆星黃道）：Vimshottari 大運定大方向；木星土星過境要睇八分法，該星座喺該行星 BAV 有 5 分以上有力、4 分中性、0 至 3 分弱，總分 28 以上底子好；Sade Sati 係成長期唔好嚇人。";
-const ZW_RULES="紫微解盤原則：先明格局，次看眾星；先睇原局，再睇大限流年。飛星：生年祿係天生福份，生年忌（同被沖嘅對宮）係一生課題；命宮宮干四化代表個性（命祿＝主動善意，命忌＝最執著）；某宮忌入對宮即沖；祿轉忌、三宮交祿；任何宮忌入遷移沖命對我不利，忌入父母主冇面子或文書麻煩；自化代表氣化唔出去。大限流年宮干飛化重現本命祿忌就係相應，大限力量大過流年；吉星匯聚再被吉化沖起主吉，煞多再被化忌沖起主凶。星系：紫微要百官朝拱（府相、左右、魁鉞、昌曲、祿馬），冇就係在野孤君；輔曜（魁鉞左右）係他力，佐曜（昌曲祿馬）係自力；羊陀夾招怨，火鈴夾勞碌。運限要睇本命命宮主星同大限流年命宮主星配唔配（例如天府喜行太陰、太陽喜行天機太陰）。疾厄只講體質傾向，唔講病名，提醒睇醫生。北派河洛：來因宮（宮干同生年干相同）係一生起因，同生年四化落宮合看成兩宮交易；體宮實、用宮虛；離心自化屬自力向外散，向心自化（對宮干化入）屬他力由外入；大限行到來因宮係轉捩點。";
+const ZW_RULES="紫微解盤原則：先明格局，次看眾星；先睇原局，再睇大限流年。飛星：生年祿係天生福份，生年忌（同被沖嘅對宮）係一生課題；命宮宮干四化代表個性（命祿＝主動善意，命忌＝最執著）；某宮忌入對宮即沖；祿轉忌、三宮交祿；任何宮忌入遷移沖命對我不利，忌入父母主冇面子或文書麻煩；自化代表氣化唔出去。大限流年宮干飛化重現本命祿忌就係相應，大限力量大過流年；吉星匯聚再被吉化沖起主吉，煞多再被化忌沖起主凶。星系：紫微要百官朝拱（府相、左右、魁鉞、昌曲、祿馬），冇就係在野孤君；輔曜（魁鉞左右）係他力，佐曜（昌曲祿馬）係自力；羊陀夾招怨，火鈴夾勞碌。運限要睇本命命宮主星同大限流年命宮主星配唔配（例如天府喜行太陰、太陽喜行天機太陰）。疾厄只講體質傾向，唔講病名，提醒睇醫生。北派河洛：來因宮（宮干同生年干相同）係一生起因，同生年四化落宮合看成兩宮交易；體宮實、用宮虛；離心自化屬自力向外散，向心自化（對宮干化入）屬他力由外入；大限行到來因宮係轉捩點。轉宮：兄弟宮係財庫、子女宮係股東位、交友宮係藏福之所、疾厄宮係工作場所；官帶分文官（機府陰梁）、武官（陽武廉殺破貪）、佐才（天相），有科無權主專業顧問。";
 const CAREER_RULES="事業分析公式：先睇天頂同第十宮，再睇第十宮主落邊宮（追求目標嘅資源），然後睇十宮內行星（特別天賦）同佢哋主管嘅宮（額外資產）；成功亦包括第二宮（錢）同第六宮（日常工作）；用元素同相位微調，第十宮主同十宮內行星有和諧相位代表較順，六合要配合主動努力。";
 
 const fcxInsert=(txt,before,extra)=>{const i=txt.indexOf("\n\n## "+before);const add=extra.filter(Boolean).join("\n\n");if(!add)return txt;return i<0?txt+"\n\n"+add:txt.slice(0,i)+"\n\n"+add+txt.slice(i)};
@@ -2689,6 +2690,29 @@ function zwFlowFly(z,base,label){if(!base)return [];const L=[];const M=base,name
   return L}
 
 
+
+/* ===== 紫微轉宮（財庫、合夥、藏福）、官帶類型；八字快速計分 ===== */
+function zwTurnNotes(z){const out=[],has=(p,s)=>p&&(p.stars.includes(s)||p.minor.includes(s)),[lu,,,ji]=z.sihua;
+  const xd=zwPal(z,"兄弟"),zn=zwPal(z,"子女"),jy=zwPal(z,"交友"),td=zwPal(z,"田宅");
+  if(xd){const good=has(xd,lu)||has(xd,"祿存"),bad=has(xd,ji),kong=has(xd,"地空")||has(xd,"地劫");
+    if(good||bad||kong)out.push(["財庫（兄弟宮）",`兄弟宮係財帛宮嘅田宅，即係你嘅「錢箱」。${good?"呢度見祿，儲到錢、手頭有現金。":""}${bad?"生年忌落呢度，錢箱有漏，借錢或者夾錢要特別小心。":""}${kong?"見地空地劫，錢易入唔易守，宜用定期儲蓄。":""}`])}
+  if(td&&(has(td,lu)||has(td,"祿存")))out.push(["財庫（田宅宮）","田宅宮見祿，守財同置業有福，資產容易累積。"]);
+  if(zn){if(has(zn,ji))out.push(["合夥（子女宮）","子女宮係官祿宮嘅交友，即係股東位。生年忌喺度，同人合夥做生意要寫清楚條款，宜獨資或者佔主導。"]);
+    else if(has(zn,lu))out.push(["合夥（子女宮）","子女宮係股東位，見祿，合夥、搵投資者或者帶學生都有利。"])}
+  if(jy&&(has(jy,ji)||["擎羊","陀羅","地空","地劫"].filter(s=>has(jy,s)).length>=2))out.push(["藏福（交友宮）","交友宮係福德宮嘅田宅，係「藏福」嘅地方，唔宜破。呢度見忌或者多煞，揀朋友同合作夥伴要謹慎，人情債唔好欠太多。"]);
+  return out}
+const ZW_GUAN={文:["天機","天府","太陰","天梁"],武:["太陽","武曲","廉貞","七殺","破軍","貪狼"],佐:["天相"]};
+function zwCareerType(z){const M=z.palaces[z.ming],G=zwPal(z,"官祿");const st=[...zwMain(M),...zwMain(G)];if(!st.length)return "";
+  const c={文:0,武:0,佐:0};st.forEach(s=>{for(const k in ZW_GUAN)if(ZW_GUAN[k].includes(s))c[k]++});
+  const k=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];if(!c[k])return "";
+  const [lu,quan,ke]=z.sihua,sf=zwSF(z,M),hasK=sf.some(p=>zwHas(p,ke)),hasQ=sf.some(p=>zwHas(p,quan));
+  const T={文:"文官型：適合公職、教育、金融、研究、行政，靠專業同制度穩步上升。",武:"武官型：適合紀律部隊、法律、外交、銷售、創業，靠魄力同行動爭取。",佐:"輔佐型：適合秘書、參謀、助理、顧問、項目統籌，喺強人身邊最發揮。"}[k];
+  return `${T}${hasK&&!hasQ?"命宮三方見化科而冇化權，屬「有科無權」：技術專長係你嘅本錢，做專家、顧問比做老闆更順。":""}${hasQ&&!hasK?"三方見化權，有管理同話事嘅能力。":""}`}
+// 八字快速計分：年干 8、月干 12、時干 12、年支 4、月令 40、日支 12、時支 12；幫身（同我、生我）加分，過 50 分係身強
+function bzQuickScore(b){if(!b||!b.pil)return null;const dm=ganEl(b.dm),help=e=>e===dm||(e+1)%5===dm;
+  const W=[[0,0,8],[1,0,12],[3,0,12],[0,1,4],[1,1,40],[2,1,12],[3,1,12]];let s=0;
+  for(const [i,j,w] of W){const ch=b.pil[i]&&b.pil[i][j];if(!ch)continue;const e=j===0?ganEl(ch):ZHI_EL[ZHI.indexOf(ch)];if(help(e))s+=w}
+  return s}
 
 /* ===== 北派河洛：來因宮、向心／離心自化、元神位 ===== */
 const ZW_BODY6=["命宮","夫妻","疾厄","田宅","福德","父母"];

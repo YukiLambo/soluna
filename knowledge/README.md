@@ -21,6 +21,7 @@
 | [09-voice.md](09-voice.md) | 寫解讀嘅語氣同規矩 | Yuki 嘅指示 |
 | [10-ziwei-zhongzhou.md](10-ziwei-zhongzhou.md) | 紫微深造：星系、輔佐、夾宮、運限喜行、疾病星系 | 中州派紫微斗數深造講義 |
 | [11-ziwei-heluo.md](11-ziwei-heluo.md) | 北派河洛：來因宮、向心離心自化；全書富貴貧賤局 | 北派河洛紫微斗數止觀錄、紫微斗數全書完整版 |
+| [12-jyotish.md](12-jyotish.md) | 印度占星：恆星黃道、Vimshottari 大運、八分法、Sade Sati；星座入門 | Jyotish Praveen II、Mehta/Dadwal Ashtakvarga、Chatterjee、Complete Guide to Your Horoscope |
 
 ## AI 解讀點樣用呢啲規則
 
@@ -42,3 +43,4 @@ Yuki 上載嘅原書只留喺專案私人上載區，唔放入呢個公開 repo�
 - 2026-11-28：加入令東來《紫微斗數命理學》推算原則、紫微白娘子飛星四化（生年祿忌、命祿忌、祿轉忌、三宮交祿、忌沖、相應）、擇日講義（消散月、錯失月亮相位、恆星上軸、行星時用法、起點同地點原則）。
 - 2026-11-29：加入中州派深造講義（百官朝拱、在野孤君、夾宮、輔佐他力自力、運限喜行、疾病星系），同埋身體預兆十二時辰表。
 - 2026-11-29：加入北派河洛（來因宮、向心／離心自化、大限行來因宮）同全書定富局、定貴局、定貧賤局 18 個格局。
+- 2026-11-29：加入印度占星（Vimshottari 大運、八分法 BAV/SAV 同 Kakshya、Sade Sati、Yogakaraka）同星座邊界提示。

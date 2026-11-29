@@ -1743,12 +1743,75 @@ function localChart(c){
   {const bp=blueprintNotes(c);if(bp)L.push(bp);const cb=careerBlueprint(c,true);if(cb)L.push(cb)}
   {const cn=classicalNotes(c);if(cn)L.push(cn);const ln=lillyNotes(c);if(ln)L.push(ln)}
   {const dw=deepWesternMD(c);if(dw)L.push(dw)}
+  {const cn=cuspNote(c);if(cn)L.push(`## 星座邊界\n${cn}`);try{const jn=jyNatalMD(c);if(jn)L.push(jn)}catch(e){console.warn(e)}}
   if(b){const mx=b.els.indexOf(Math.max(...b.els)),mn=b.els.indexOf(Math.min(...b.els));L.push(`## 八字\n日主${b.dm}（${EL[ganEl(b.dm)]}），${b.strong?"身強":"身弱"}，${b.geju}。${DM_DESC[b.dm]}\n\n月令${b.pil[1][1]}取${b.gejuTg}（${tenGod(b.dm,b.gejuTg)}）成${b.geju}：${b.gejuD}\n\n五行以${EL[mx]}最旺，${EL[mn]}最弱${b.els[mn]===0?"（缺"+EL[mn]+"）":""}，生活上可以多用${EL[mn]}嘅顏色、方位同習慣去平衡。`)}
   if(c.ziwei)L.push(localZiwei(c));
   const agree=[];if(c.planets&&b){const fire=["白羊","獅子","射手"].includes(c.planets[0].sign);if(fire&&ganEl(b.dm)===1)agree.push("星盤太陽火象同八字日主屬火互相印證：熱情主動係你嘅核心");}
   L.push("## 三個系統點樣互相印證",agree.length?agree.join("。")+"。":"三個系統從唔同角度睇你：星盤講心理同性格，八字講五行能量同時運，紫微講人生各範疇嘅結構。重複出現嘅特質，就係你最核心嘅部分。");
   return L.join("\n\n");
 }
+
+/* ===== 印度占星（Jyotish）：恆星黃道、Vimshottari 大運、八分法（Ashtakavarga）、Sade Sati ===== */
+const JY_P=["太陽","月亮","火星","水星","木星","金星","土星"];
+// Lahiri 歲差（近似）
+const jyAyan=d=>23.853+((d-Date.UTC(2000,0,1))/31557600000)*0.013969;
+const jySid=(lon,d)=>((lon-jyAyan(+d))%360+360)%360;
+// 八分法：每粒行星嘅 BAV，由各貢獻者數起有分嘅宮（太陽、月亮、火星、水星、木星、金星、土星、上升）
+const JY_BAV={
+ 太陽:[[1,2,4,7,8,9,10,11],[3,6,10,11],[1,2,4,7,8,9,10,11],[3,5,6,9,10,11,12],[5,6,9,11],[6,7,12],[1,2,4,7,8,9,10,11],[3,4,6,10,11,12]],
+ 月亮:[[3,6,7,8,10,11],[1,3,6,7,10,11],[2,3,5,6,9,10,11],[1,3,4,5,7,8,10,11],[1,4,7,8,10,11,12],[3,4,5,7,9,10,11],[3,5,6,11],[3,6,10,11]],
+ 火星:[[3,5,6,10,11],[3,6,11],[1,2,4,7,8,10,11],[3,5,6,11],[6,10,11,12],[6,8,11,12],[1,4,7,8,9,10,11],[1,3,6,10,11]],
+ 水星:[[5,6,9,11,12],[2,4,6,8,10,11],[1,2,4,7,8,9,10,11],[1,3,5,6,9,10,11,12],[6,8,11,12],[1,2,3,4,5,8,9,11],[1,2,4,7,8,9,10,11],[1,2,4,6,8,10,11]],
+ 木星:[[1,2,3,4,7,8,9,10,11],[2,5,7,9,11],[1,2,4,7,8,10,11],[1,2,4,5,6,9,10,11],[1,2,3,4,7,8,10,11],[2,5,6,9,10,11],[3,5,6,12],[1,2,4,5,6,7,9,10,11]],
+ 金星:[[8,11,12],[1,2,3,4,5,8,9,11,12],[3,5,6,9,11,12],[3,5,6,9,11],[5,8,9,10,11],[1,2,3,4,5,8,9,10,11],[3,4,5,8,9,10,11],[1,2,3,4,5,8,9,11]],
+ 土星:[[1,2,4,7,8,10,11],[3,6,11],[3,5,6,10,11,12],[6,8,9,10,11,12],[5,6,11,12],[6,11,12],[3,5,6,11],[1,3,4,6,10,11]]};
+const JY_DASA=[["計都",7],["金星",20],["太陽",6],["月亮",10],["火星",7],["羅睺",18],["木星",16],["土星",19],["水星",17]];
+const JY_DTAG={計都:"內省",金星:"感情同享受",太陽:"地位同認可",月亮:"情緒同家庭",火星:"行動同競爭",羅睺:"突破同變化",木星:"學習同貴人",土星:"責任同紀律",水星:"溝通同生意"};
+const JY_DMEAN={計都:"內省、放下同靈性嘅時期，適合減法，唔好急於擴張",金星:"感情、享受、美感同財富嘅時期，人際同生活質素提升",太陽:"地位、自信同父親／上司嘅課題，適合爭取認可",月亮:"情緒、家庭同公眾緣嘅時期，心情決定運勢",火星:"行動、競爭同置業嘅時期，衝勁大但要防衝動",羅睺:"野心、突破同海外嘅時期，變化快，機會同誘惑都多",木星:"學習、成長同貴人嘅時期，宜進修、結婚、生子同擴展",土星:"責任、紀律同慢慢建立嘅時期，付出耐性會有長久成果",水星:"學習、溝通、生意同寫作嘅時期，靈活多變"};
+// 上升星座嘅 Yogakaraka（同時管角宮同三方宮嘅吉星）
+const JY_YK={1:"金星",6:"土星",3:"火星",4:"火星",9:"金星",10:"金星"};
+function jyBase(c){if(!c.planets||!c.utc)return null;if(c._jy)return c._jy;const d=c.utc;
+  const sg=JY_P.map(n=>{const p=c.planets.find(x=>x.n===n);return p?Math.floor(jySid(p.lon,d)/30):null});
+  const lag=c.asc?Math.floor(jySid(c.asc.lon,d)/30):null;
+  const bav={};for(const P of JY_P){const row=Array(12).fill(0);JY_BAV[P].forEach((hs,ci)=>{const from=ci<7?sg[ci]:lag;if(from==null)return;hs.forEach(h=>{row[(from+h-1)%12]++})});bav[P]=row}
+  const sav=Array(12).fill(0);for(const P of JY_P)bav[P].forEach((v,i)=>sav[i]+=v);
+  const mlon=jySid(c.planets[1].lon,d),nak=Math.floor(mlon/(360/27)),frac=(mlon%(360/27))/(360/27);
+  return c._jy={sg,lag,bav,sav,moonSign:Math.floor(mlon/30),nak,frac}}
+function jyDasha(c,when){const J=jyBase(c);if(!J)return null;let i=J.nak%9,t=+c.utc;const Y=365.2425*864e5;
+  t-=JY_DASA[i][1]*J.frac*Y;// 出生時已行咗嘅部分
+  const list=[];for(let k=0;k<12;k++){const [n,y]=JY_DASA[(i+k)%9];list.push({n,s:new Date(t),e:new Date(t+y*Y),y});t+=y*Y}
+  const md=list.find(x=>when>=x.s&&when<x.e);if(!md)return {list};
+  const st=JY_DASA.findIndex(x=>x[0]===md.n);let u=+md.s,ad=null;for(let k=0;k<9;k++){const [n,y]=JY_DASA[(st+k)%9],len=md.y*y/120*Y;if(when>=u&&when<u+len){ad={n,s:new Date(u),e:new Date(u+len)};break}u+=len}
+  return {list,md,ad}}
+const jyYM=d=>`${d.getFullYear()}/${d.getMonth()+1}`;
+function jySadeSati(c,when){const J=jyBase(c);if(!J||!window.Astronomy)return null;const s=Math.floor(jySid(lonOf("Saturn",when),when)/30),r=(s-J.moonSign+12)%12;
+  return r===11?"first":r===0?"peak":r===1?"last":r===3||r===7?(r===3?"kantaka":"ashtama"):null}
+function jyTransit(c,when,body,name){const J=jyBase(c);if(!J||!window.Astronomy)return null;const lon=jySid(lonOf(body,when),when),s=Math.floor(lon/30);
+  const b=J.bav[name][s],sv=J.sav[s],kk=Math.floor((lon%30)/3.75),KL=["土星","木星","火星","太陽","金星","水星","月亮","上升"],kl=KL[kk];
+  const ci=kl==="上升"?7:JY_P.indexOf(kl);const from=ci<7?J.sg[ci]:J.lag;const kOk=from!=null&&JY_BAV[name][ci].includes(((s-from+12)%12)+1);
+  return {s,b,sv,kl,kOk,fromMoon:((s-J.moonSign+12)%12)+1,fromLag:J.lag!=null?((s-J.lag+12)%12)+1:null}}
+function jyNatalMD(c){const J=jyBase(c);if(!J)return "";const L=[];
+  const hs=J.lag!=null?J.sav.map((v,i)=>({v,h:((i-J.lag+12)%12)+1})):null;
+  L.push(`印度占星用恆星黃道，同西洋占星差大約 24 度，所以星座可能同你熟悉嘅唔一樣，兩個系統各有用途，唔係計錯。你嘅印度月亮星座係${SIGNS[J.moonSign]}座。`);
+  if(hs){const top=[...hs].sort((a,b)=>b.v-a.v).slice(0,2),low=[...hs].sort((a,b)=>a.v-b.v).slice(0,2);
+    L.push(`八分法總分（平均 28 分）：最強係第 ${top.map(x=>`${x.h} 宮（${x.v} 分，${HOUSE_THEME[x.h-1]}）`).join("、第 ")}，呢啲範疇天生有底子，行星經過時特別順；最弱係第 ${low.map(x=>`${x.h} 宮（${x.v} 分，${HOUSE_THEME[x.h-1]}）`).join("、第 ")}，要多啲耐性經營。`);
+    const yk=JY_YK[J.lag];if(yk)L.push(`你嘅印度上升係${SIGNS[J.lag]}座，${yk}係你嘅「Yogakaraka」，即係最幫到你嘅行星。佢主事嘅時期同佢經過嘅地方，通常係你發展嘅好時機。`)}
+  return `## 印度占星（Jyotish）\n${L.join("\n\n")}`}
+function jyYearMD(c){const now=new Date(),J=jyBase(c);if(!J||!window.Astronomy)return "";const L=[];
+  const D=jyDasha(c,now);if(D&&D.md)L.push(`- **大運（Vimshottari）**：你而家行緊${D.md.n}大運（${jyYM(D.md.s)}–${jyYM(D.md.e)}），${JY_DMEAN[D.md.n]}。${D.ad?`入面嘅小運係${D.ad.n}（到 ${jyYM(D.ad.e)}），「${JY_DTAG[D.ad.n]}」嘅色彩會加重。`:""}`);
+  const ss=jySadeSati(c,now);
+  if(ss==="first"||ss==="peak"||ss==="last"){const moonSat=J.sg[1]===J.sg[6];L.push(`- **Sade Sati**：土星而家行經你月亮星座${ss==="first"?"前一個星座（第一段）":ss==="peak"?"本身（最核心嗰段）":"後一個星座（最後一段）"}。呢七年半係土星教你成長嘅時期，壓力同責任會多啲，但亦係打穩根基嘅時候。${moonSat?"你本命月亮同土星同座，對呢種壓力早有準備，感受會輕好多。":"保持規律作息、唔好同時開太多戰線，就會順利過渡。"}`)}
+  else if(ss==="ashtama")L.push("- **土星第八**：土星行經你月亮星座數起第八個星座，留意健康同壓力，大決定穩陣啲。");
+  else if(ss==="kantaka")L.push("- **土星第四**：土星行經你月亮星座數起第四個星座，家庭同心境要多照顧。");
+  for(const [b,n] of [["Jupiter","木星"],["Saturn","土星"]]){const t=jyTransit(c,now,b,n);if(!t)continue;
+    const q=t.b>=5?"有力，帶嚟好結果":t.b===4?"中性":"力量弱，效果打折扣";
+    L.push(`- **${n}過境**：${n}喺印度${SIGNS[t.s]}座${t.fromLag?`（你上升數起第 ${t.fromLag} 宮，${HOUSE_THEME[t.fromLag-1]}）`:""}。佢喺呢度有 ${t.b} 分（滿分 8），${q}；呢個星座總分 ${t.sv}${t.sv>=28?"，底子好":"，底子一般"}。細分落去，佢而家行緊${t.kl}管嘅一段（${n==="土星"?"大約幾個月":"大約一個月"}），${t.kOk?"呢段時間會順啲":"呢段時間宜低調啲"}。`)}
+  return L.length?`## 印度占星（Jyotish）\n${L.join("\n")}`:""}
+function jyDecadeMD(c){const now=new Date(),D=jyDasha(c,now);if(!D||!D.md)return "";const i=D.list.indexOf(D.md),nx=D.list.slice(i,i+3);
+  return `## 印度大運（Vimshottari）\n${nx.map(x=>`- **${jyYM(x.s)}–${jyYM(x.e)} · ${x.n}大運**：${JY_DMEAN[x.n]}。`).join("\n")}`}
+// 太陽喺星座邊界（cusp）
+function cuspNote(c){if(!c.planets)return "";const s=c.planets[0],d=s.lon%30;if(d>=1.5&&d<=28.5)return "";const i=Math.floor(s.lon/30),o=d<1.5?(i+11)%12:(i+1)%12;
+  return `你出生時太陽喺${SIGNS[i]}座 ${d.toFixed(1)}°，好近${SIGNS[o]}座嘅邊界。按出生時間精確計，你係${SIGNS[i]}座；不過兩邊嘅特質你可能都有，所以有時會覺得${SIGNS[o]}座嘅描述都幾似你。`}
 /* ---- 運勢報告 ---- */
 function avgAreas(list){const k={};const n={};for(const an of list){if(!an)continue;for(const a of an.areas){k[a.k]=(k[a.k]||0)+a.net;n[a.k]=(n[a.k]||0)+1}}const o={};for(const x in k)o[x]=k[x]/n[x];return o}
 const AREA2CAT={love:"love",work:"career",money:"money",routine:"health",home:"family",study:"study",travel:"travel"};
@@ -1824,12 +1887,14 @@ function fcxYear(c){const now=new Date(),L=[];const pf=profection(c,now);
   const L0=Solar.fromYmd(now.getFullYear(),now.getMonth()+1,now.getDate()).getLunar(),f=baziFlows(c,now),cl=bzClash(c,L0.getYearInGanZhiByLiChun(),"流年");
   const fl=[];if(f){if(f.taisui)fl.push("今年犯太歲（流年地支同你年支相沖或者相同），宜低調、多留意健康同人際");if(f.yearTKDC)fl.push("流年同日柱天剋地沖，大決定要三思");if(f.suiYun)fl.push("歲運並臨（流年同大運干支一樣），今年嘅事份量特別重")}
   if(cl||fl.length)L.push(`## 八字刑沖合\n${cl}${fl.length?fl.join("；")+"。":""}`);
+  try{const jy=jyYearMD(c);if(jy)L.push(jy)}catch(e){console.warn(e)}
   return L}
 function fcxDecade(c){const b=c.bazi,now=new Date().getFullYear(),cur=b.yun.find(x=>now>=x.startYear&&now<=x.endYear)||b.yun[0],L=[];
   const z=c.ziwei;if(z){const age=now-z.by+1,dp=z.palaces.find(p=>p&&age>=p.dx[0]&&age<=p.dx[1]);
     if(dp)L.push(`## 紫微大限命宮\n${z.by+dp.dx[0]-1} 至 ${z.by+dp.dx[1]-1} 年（${dp.dx[0]}–${dp.dx[1]} 歲），大限命宮行到${zwPalBrief(z,dp)}，呢十年嘅人生主軸係「${pm(dp.name)}」。${zwStarsKw(dp,z)?`坐守星曜：${zwStarsKw(dp,z)}。`:""}\n\n三方四正會${zwSanfang(z,dp).map(p=>zwPalBrief(z,p)).join("、")}，即係呢十年${zwSanfang(z,dp).map(p=>pm(p.name)).slice(0,2).join("同")}都會牽動住你。${(()=>{const nx=z.palaces.find(p=>p&&p.dx[0]===dp.dx[1]+1);return nx&&dp.dx[1]-age<5?`\n\n${z.by+nx.dx[0]-1} 年起轉入下一個大限，命宮行到${zwPalBrief(z,nx)}，主軸會轉去「${pm(nx.name)}」。${zwStarsKw(nx,z)?zwStarsKw(nx,z)+"。":""}`:""})()}`)}
   if(z){const age=now-z.by+1,dp=z.palaces.find(p=>p&&age>=p.dx[0]&&age<=p.dx[1]);const f=[...zwLaiyinFlow(z,dp,"大限"),...zwXingNote(z,dp,"大限"),...zwFlowFly(z,dp,"大限")];if(f.length)L.push("## 大限飛星相應\n"+f.map(x=>"- "+x).join("\n"))}
   const y0=now,y1=now+9;
+  try{const jd=jyDecadeMD(c);if(jd)L.push(jd)}catch(e){console.warn(e)}
   const ev=cycleEvents(c,y0,y1);if(ev.length)L.push(`## 西洋人生週期\n${ev.map(e=>`- **${e.y} 年 · ${e.n}**：${e.t}`).join("\n")}`);
   const pmv=progMoonPath(c,y0,y1);if(pmv.length)L.push(`## 推運月亮\n按「一日當一年」推運，推運月亮大約兩年半換一個星座，代表情感焦點嘅轉移：\n${pmv.map(x=>`- **${x.y} 年起**：${x.sg}座${x.h?`（第${x.h}宮，${HOUSE_THEME[x.h-1]}）`:""}，${SIGN_KW[x.sg].split("、").slice(0,2).join("、")}`).join("\n")}`);
   if(c.utc){const age=now-c.utc.getFullYear(),ar=AGE_RULER.find(x=>age<x[0]);if(ar)L.push(`## 人生階段\n你而家 ${age} 歲，${ar[2]}`)}

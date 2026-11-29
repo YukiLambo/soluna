@@ -1634,6 +1634,7 @@ function localZiwei(c){
   const bri=M.q.majorStars.map(s=>s.brightness?`${s.name}${s.brightness}`:"").filter(Boolean);if(bri.length)L.push(`主星亮度：${bri.join("、")}。${M.q.majorStars.some(s=>["廟","旺"].includes(s.brightness))?"主星廟旺，本質嘅優點容易發揮。":M.q.majorStars.some(s=>s.brightness==="陷")?"主星落陷，要靠後天修養同吉曜扶持。":""}`);
   L.push(`## 身宮\n身宮落${S.name}，代表你中年之後嘅重心會轉向「${pm(S.name)}」。`);
   L.push("## 生年四化",HUA.map((h,i)=>{const p=zwStarPal(z,z.sihua[i]);return p?`- ${z.sihua[i]}化${h}入${p.name}：${HUA_MEAN[h]}落喺「${pm(p.name)}」。`:""}).filter(Boolean).join("\n"));
+  L.push("## 星系重點",zwDeepNotes(z).map(([t,b])=>`- **${t}**：${b}`).join("\n")||"- 命宮星系平穩，冇特別嘅夾宮或者朝拱。");{const bd=zwBodyNote(z);if(bd)L.push("## 體質傾向",bd)}
   L.push("## 飛星重點",[...zwFlyBook(z),...zwFlyNotes(z).filter(([t])=>!["命宮化祿","命宮化忌","生年化忌"].includes(t))].map(([t,b])=>`- **${t}**：${b}`).join("\n"));
   const ps=c._pats||zwPatterns(z);if(ps.length)L.push("## 格局",ps.map(p=>`- **${p.n}**（${p.good>0?"吉":"要留意"}）：${p.d}`).join("\n"));
   L.push("## 各宮",["夫妻","財帛","官祿","福德","疾厄"].map(n=>`- ${zwPalText(z,n)}`).join("\n"));
@@ -1780,7 +1781,7 @@ function fcxYear(c){const now=new Date(),L=[];const pf=profection(c,now);
   const z=c.ziwei;if(z){const yp=zwFlowPal(c,now,"yearly"),ap=zwFlowPal(c,now,"age");const parts=[];
     if(yp)parts.push(`流年命宮落${zwPalBrief(z,yp)}：今年人生焦點喺「${pm(yp.name)}」。${zwStarsKw(yp,z)?zwStarsKw(yp,z)+"。":""}三方會${zwSanfang(z,yp).map(p=>zwPalBrief(z,p)).join("、")}。`);
     if(ap)parts.push(`小限落${zwPalBrief(z,ap)}：今年做事嘅方式同際遇，帶有「${pm(ap.name)}」嘅色彩。`);
-    if(parts.length)L.push(`## 紫微流年命宮同小限\n${parts.join("\n\n")}`);{const f=zwFlowFly(z,yp,"流年");if(f.length)L.push("## 流年飛星相應\n"+f.map(x=>"- "+x).join("\n"))}}
+    if(parts.length)L.push(`## 紫微流年命宮同小限\n${parts.join("\n\n")}`);{const f=[...zwXingNote(z,yp,"流年"),...zwFlowFly(z,yp,"流年")];if(f.length)L.push("## 流年飛星相應\n"+f.map(x=>"- "+x).join("\n"))}}
   const L0=Solar.fromYmd(now.getFullYear(),now.getMonth()+1,now.getDate()).getLunar(),f=baziFlows(c,now),cl=bzClash(c,L0.getYearInGanZhiByLiChun(),"流年");
   const fl=[];if(f){if(f.taisui)fl.push("今年犯太歲（流年地支同你年支相沖或者相同），宜低調、多留意健康同人際");if(f.yearTKDC)fl.push("流年同日柱天剋地沖，大決定要三思");if(f.suiYun)fl.push("歲運並臨（流年同大運干支一樣），今年嘅事份量特別重")}
   if(cl||fl.length)L.push(`## 八字刑沖合\n${cl}${fl.length?fl.join("；")+"。":""}`);
@@ -1788,7 +1789,7 @@ function fcxYear(c){const now=new Date(),L=[];const pf=profection(c,now);
 function fcxDecade(c){const b=c.bazi,now=new Date().getFullYear(),cur=b.yun.find(x=>now>=x.startYear&&now<=x.endYear)||b.yun[0],L=[];
   const z=c.ziwei;if(z){const age=now-z.by+1,dp=z.palaces.find(p=>p&&age>=p.dx[0]&&age<=p.dx[1]);
     if(dp)L.push(`## 紫微大限命宮\n${z.by+dp.dx[0]-1} 至 ${z.by+dp.dx[1]-1} 年（${dp.dx[0]}–${dp.dx[1]} 歲），大限命宮行到${zwPalBrief(z,dp)}，呢十年嘅人生主軸係「${pm(dp.name)}」。${zwStarsKw(dp,z)?`坐守星曜：${zwStarsKw(dp,z)}。`:""}\n\n三方四正會${zwSanfang(z,dp).map(p=>zwPalBrief(z,p)).join("、")}，即係呢十年${zwSanfang(z,dp).map(p=>pm(p.name)).slice(0,2).join("同")}都會牽動住你。${(()=>{const nx=z.palaces.find(p=>p&&p.dx[0]===dp.dx[1]+1);return nx&&dp.dx[1]-age<5?`\n\n${z.by+nx.dx[0]-1} 年起轉入下一個大限，命宮行到${zwPalBrief(z,nx)}，主軸會轉去「${pm(nx.name)}」。${zwStarsKw(nx,z)?zwStarsKw(nx,z)+"。":""}`:""})()}`)}
-  if(z){const age=now-z.by+1,dp=z.palaces.find(p=>p&&age>=p.dx[0]&&age<=p.dx[1]);const f=zwFlowFly(z,dp,"大限");if(f.length)L.push("## 大限飛星相應\n"+f.map(x=>"- "+x).join("\n"))}
+  if(z){const age=now-z.by+1,dp=z.palaces.find(p=>p&&age>=p.dx[0]&&age<=p.dx[1]);const f=[...zwXingNote(z,dp,"大限"),...zwFlowFly(z,dp,"大限")];if(f.length)L.push("## 大限飛星相應\n"+f.map(x=>"- "+x).join("\n"))}
   const y0=now,y1=now+9;
   const ev=cycleEvents(c,y0,y1);if(ev.length)L.push(`## 西洋人生週期\n${ev.map(e=>`- **${e.y} 年 · ${e.n}**：${e.t}`).join("\n")}`);
   const pmv=progMoonPath(c,y0,y1);if(pmv.length)L.push(`## 推運月亮\n按「一日當一年」推運，推運月亮大約兩年半換一個星座，代表情感焦點嘅轉移：\n${pmv.map(x=>`- **${x.y} 年起**：${x.sg}座${x.h?`（第${x.h}宮，${HOUSE_THEME[x.h-1]}）`:""}，${SIGN_KW[x.sg].split("、").slice(0,2).join("、")}`).join("\n")}`);
@@ -2566,6 +2567,59 @@ function zwFlowFly(z,base,label){if(!base)return [];const L=[];const M=base,name
   const sj=zwStarPal(z,z.sihua[3]);if(sj&&M.b===sj.b)L.push(`${label}命宮正好踏正生年忌嘅${sj.name}：本命嘅課題會喺呢段時間浮面，力量特別大。`);
   return L}
 
+
+/* ===== 紫微深化：百官朝拱、夾宮、輔佐、運限喜行、疾厄體質 ===== */
+const ZW_FU=["天魁","天鉞","左輔","右弼"],ZW_ZUO=["文昌","文曲","祿存","天馬"],ZW_SHA4=["擎羊","陀羅","火星","鈴星"];
+const zwHas=(p,s)=>!!p&&(p.stars.includes(s)||p.minor.includes(s));
+const zwSF=(z,p)=>[p,...zwSanfang(z,p)];
+const zwCnt=(ps,list)=>list.filter(s=>ps.some(p=>zwHas(p,s)));
+const zwMain=p=>p?(p.stars.length?p.stars:[]):[];
+const zwBri=(p,s)=>{const m=p&&p.q&&p.q.majorStars&&p.q.majorStars.find(x=>x.name===s);return m?m.brightness:""};
+function zwDeepNotes(z){const out=[],M=z.palaces[z.ming],sf=zwSF(z,M);
+  const fu=zwCnt(sf,ZW_FU),zuo=zwCnt(sf,ZW_ZUO),sha=zwCnt(sf,ZW_SHA4);
+  if(M.stars.includes("紫微")){const fx=zwCnt(sf,["天府","天相"]).length,help=fu.length+zuo.length;
+    if(fx&&help>=3)out.push(["百官朝拱","紫微坐命，三方有府相同多粒輔佐吉星會合：好似一國之君有人有財，適合帶團隊、做話事人。"]);
+    else if(!fx&&help<=1)out.push(["在野孤君","紫微坐命但身邊少吉星扶持：有主見有理想，不過容易單打獨鬥。學識借力、建立自己嘅團隊，成就會大好多。"]);
+    if(sha.length>=3)out.push(["紫微見煞","紫微會合多粒煞星：個性強、要求高，處事宜寬厚啲，避免令人覺得專橫。"])}
+  const a=z.palaces[(z.ming+1)%12],b=z.palaces[(z.ming+11)%12],jia=(x,y)=>(zwHas(a,x)&&zwHas(b,y))||(zwHas(a,y)&&zwHas(b,x));
+  if(jia("擎羊","陀羅"))out.push(["羊陀夾命","命宮被擎羊、陀羅夾住：做事容易受兩邊壓力，或者惹人妒忌。凡事留餘地，唔好同人硬碰。"]);
+  if(jia("火星","鈴星"))out.push(["火鈴夾命","命宮被火星、鈴星夾住：一生比較勞碌，成就靠自己辛苦換返嚟，記得休息。"]);
+  if(jia("左輔","右弼"))out.push(["左右夾命","命宮得左輔、右弼相夾：身邊多人肯幫手，好適合合作同帶團隊。"]);
+  if(jia("文昌","文曲"))out.push(["昌曲夾命","命宮得文昌、文曲相夾：讀書、文筆同考試運好，有才華亦有名聲。"]);
+  if(jia("天魁","天鉞"))out.push(["魁鉞夾命","命宮得天魁、天鉞相夾：一生多遇貴人，關鍵時刻有人提攜。"]);
+  if(fu.length+zuo.length>=2){const t=fu.length-zuo.length;out.push(["他力定自力",t>0?`命宮三方以輔曜（${fu.join("、")}）為主：成功多靠外力，貴人、上司同合作夥伴係你嘅資源，要主動去接觸人。`:t<0?`命宮三方以佐曜（${zuo.join("、")}）為主：成功多靠自己，才華同努力係本錢，要自己落手做先會有收穫。`:`命宮三方輔佐並見（${[...fu,...zuo].join("、")}）：既有人幫，自己亦有本事，兩樣都要用。`])}
+  if(M.stars.includes("太陽")){const br=zwBri(M,"太陽"),h=z.hourB;const caiS=zwCnt(sf,["太陰","祿存"]).length||z.sihua[0]&&sf.some(p=>zwHas(p,z.sihua[0]));
+    out.push(["太陽坐命",`太陽主貴多過主富${caiS?"，三方見財星，名同利都有機會兼得":"，三方少財星，名聲同地位會先嚟，錢要慢慢儲"}。${br==="陷"?"太陽落陷，付出多、回報慢，宜做幕後或者專業，唔好太早用盡力。":""}`])}
+  if(M.stars.includes("天機")){const t=zwCnt(sf,["文昌","文曲","天魁","天鉞"]);if(t.length)out.push(["天機得輔",`天機遇${t.join("、")}：思考力強、適合做策劃、顧問或者專業，一生近貴人。`])}
+  const fq=zwPal(z,"夫妻");if(fq&&fq.stars.includes("武曲"))out.push(["武曲在夫妻","武曲個性剛直，落夫妻宮容易同伴侶硬碰。溝通時講多句體諒，或者遲啲結婚會穩陣啲。"]);
+  return out}
+// 身體傾向（只講體質傾向，唔係診斷）
+const ZW_BODY={天機:"神經同肝膽，容易緊張、失眠",太陰:"神經同內分泌，情緒容易影響身體",天同:"神經同泌尿系統，亦要注意水分代謝",天府:"腸胃偏寒，飲食宜暖",巨門:"腸胃同口腔，飲食要定時",太陽:"血液循環同眼睛，血壓要留意",天相:"循環同皮膚，泌尿系統亦要照顧",武曲:"呼吸系統同肺，換季要小心",廉貞:"血液同生殖系統",貪狼:"肝腎同內分泌，作息唔好太夜",天梁:"腸胃同慢性小毛病，要早發現早處理",七殺:"呼吸同筋骨，運動要循序漸進",破軍:"筋骨同腎氣，避免透支",紫微:"腸胃同消化，壓力大時特別明顯"};
+function zwBodyNote(z){const j=zwPal(z,"疾厄");if(!j)return "";let st=zwMain(j),borrow=false;if(!st.length){st=zwMain(z.palaces[(j.b+6)%12]);borrow=true}
+  const t=st.map(s=>ZW_BODY[s]).filter(Boolean);if(!t.length)return "";
+  return `疾厄宮${borrow?"無主星，借對宮":""}${st.join("、")}：體質上要多照顧${t.join("；")}。${zwCnt([j],ZW_SHA4).length?"疾厄見煞，壓力大時身體反應會比較明顯。":""}呢個只係傳統命理上嘅體質傾向，唔係醫學診斷，有唔舒服請睇醫生。`}
+// 運限喜行：本命命宮主星 × 大限／流年命宮主星
+const ZW_XING=[
+ [["天府"],["太陰"],1,"天府命行太陰嘅運，財庫有水注入，宜積蓄同置業。"],
+ [["天機"],["天相"],1,"天機命行天相守垣嘅運，有人賞識你嘅計劃，容易得到位置發揮。"],
+ [["貪狼"],["巨門"],1,"貪狼命行巨門運，肯捱肯堅持就會有成果，係打穩根基嘅時候。"],
+ [["太陽"],["天機","太陰"],1,"太陽命行天機太陰嘅運，無論大限定流年都係得財獲利嘅時期。"],
+ [["太陽"],["紫微"],1,"太陽命行紫微嘅運，好似開運咁，地位同機會一齊上升。"],
+ [["太陽"],["天府"],1,"太陽命行天府嘅運，名之外亦開始有利，宜把握機會建立財庫。"],
+ [["太陽"],["天梁"],1,"太陽命行天梁嘅運，得長輩貴人照應，事業容易上一級。"],
+ [["紫微","天相"],["武曲","天府"],1,"紫相命行武府嘅運，有實權亦有財，係一生較好嘅一段。"],
+ [["武曲"],["貪狼"],1,"武曲命行貪狼嘅年份，積極爭取會有收穫，尤其財運。"],
+ [["天同"],["破軍"],1,"天同命行破軍嘅運，見祿就係發展嘅起點，敢變先有得著。"],
+ [["廉貞","七殺"],["天同"],1,"廉殺命行天同嘅運，剛中帶柔，係發家嘅好時機。"],
+ [["廉貞","七殺"],["武曲","破軍"],1,"廉殺命行武破嘅運，往往係一生之中最有衝勁、最有成績嘅一段。"],
+ [["太陰"],["巨門"],1,"太陰命行巨門嘅運，靠專業同口才出頭，宜多學多講。"],
+ [["天梁"],["紫微","貪狼"],0,"天梁命行紫貪嘅運，要保持原則，唔好俾享樂同人情拖低。"],
+ [["太陰"],["太陽"],-1,"太陰命行太陽嘅運，日月相對，作息同情緒容易失衡，凡事唔好太急。"]];
+function zwXingNote(z,P,label){if(!P)return [];const N=zwMain(z.palaces[z.ming]).length?zwMain(z.palaces[z.ming]):zwMain(z.palaces[(z.ming+6)%12]);
+  const S=zwMain(P).length?zwMain(P):zwMain(z.palaces[(P.b+6)%12]);const out=[];
+  for(const [a,b,g,t] of ZW_XING){if(a.every(s=>N.includes(s))&&b.every(s=>S.includes(s))&&(b.length>1||S.length===1||a.length>1||true))out.push(`${label}命宮主星${S.join("、")}：${t.replace(/嘅運|嘅年份/,label==="流年"?"嘅年份":"$&")}`)}
+  if(label==="流年"&&!z.male&&N.includes("紫微")&&N.includes("貪狼")){const fq=zwRel(z,P,2);if(fq&&fq.stars.includes("太陽"))out.push("流年夫妻宮見太陽：紫貪女命呢年揀對象要睇清楚，唔好太快決定。")}
+  return out}
 /* 紫微星曜亮度係數 */
 const ZW_BRIGHT={廟:1.25,旺:1.15,得:1.05,利:1,平:.9,不:.85,陷:.75};
 function zwBright(z,star){if(!z)return 1;for(const p of z.palaces){if(!p)continue;const s=[...p.q.majorStars,...p.q.minorStars].find(t=>t.name===star);if(s)return ZW_BRIGHT[s.brightness]||1}return 1}
@@ -2933,11 +2987,11 @@ function renderToday(el){
 let fcTab=store("xuanjing.fc")||"week";
 function renderForecast(el){
   el.innerHTML=`<div class="stack"><span class="eyebrow">運勢</span><h1>未來嘅節奏<span class="lat">as time unfolds</span></h1></div>
-  ${(()=>{try{const an=analyzeDay(chart,new Date());if(!an)return "";return `<section class="reading fc-ov">${readingParas(chart,an).filter(p=>p.k!=="今日").map(p=>`<p class="rd-p"><span class="rd-k">${p.k}</span>${esc(p.t)}</p>`).join("")}</section>`}catch(e){console.warn(e);return ""}})()}
   <div class="seg" role="group" aria-label="時間範圍">${[["week","本週"],["month","一個月"],["year","一年"],["decade","十年"]].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${fcTab===k}">${n}${k!=="week"&&!isSol()?" ✦":""}</button>`).join("")}</div>
   <div id="fcBody" class="stack" style="gap:24px"></div>`;
   el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{fcTab=b.dataset.k;store("xuanjing.fc",fcTab);renderForecast(el)});
   const body=$("#fcBody",el);({week:fcWeek,month:fcMonth,year:fcYear,decade:fcDecade})[fcTab](body);
+  const ovK={month:"今個月",decade:"呢段人生"}[fcTab];if(ovK){try{const an=analyzeDay(chart,new Date()),p=an&&readingParas(chart,an).find(x=>x.k===ovK);if(p){const s=document.createElement("section");s.className="reading fc-ov";const tx=isSol()?p.t:p.t.split("。")[0]+"。⋯";s.innerHTML=`<p class="rd-p"><span class="rd-k">${p.k}</span>${esc(tx)}</p>`;body.prepend(s)}}catch(e){console.warn(e)}}
   if(fcTab!=="week")lockPreview(body,{month:"你未來一個月嘅運勢",year:"你未來一年嘅運勢",decade:"你未來十年嘅人生走勢"}[fcTab]);
 }
 function fcWeek(el){

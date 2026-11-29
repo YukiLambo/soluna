@@ -3184,6 +3184,23 @@ function huaSentence(L){
   if(b)s+=`${b.star}化忌入${b.pal}：${PAL_MEAN[b.pal]}容易${b.pal===g?.pal?"得失交織":"卡住或者令你執著"}，要多啲耐性。`;
   return s;
 }
+const DAY_OPEN={旺:["今日整體幾順","今日運氣企喺你嗰邊","今日係順風嘅一日"],平:["今日大致平平穩穩","今日冇咩大起大落","今日係普通但踏實嘅一日"],煩:["今日會有少少拉扯","今日心情可能有啲起伏","今日要多啲耐性"],忌:["今日宜守唔宜攻","今日要放慢腳步","今日唔適合衝"]};
+const DAY_AREA={self:["自信同魅力都高，啱主動爭取","容易同自己過唔去，對自己好啲"],thinking:["靈感多、腦筋快，啱諗新點子同寫嘢","諗嘢容易兜圈，重要嘅事寫低先"],spirit:["直覺準，靜落嚟會諗通好多嘢","容易胡思亂想，早啲休息"],routine:["精神好，啱開始新習慣或者做運動","身體同精神容易攰，唔好逼得太緊"],travel:["出門、轉吓環境都順，有新鮮感","行程容易有變，預多啲時間"],social:["人緣好，約朋友或者識新人都啱","人際容易有誤會，講嘢直接但溫和"],
+  study:["記性好，啱溫書、學新嘢","專注力分散，揀一樣最重要嘅先做"],work:["表現容易被睇見，啱主動提案、爭取","責任同期望變重，界線要講清楚"],love:["吸引力高，啱約會、講心事","感情上容易估錯對方心意，有嘢直接問"],money:["有入財或者執到平嘢嘅機會","唔好衝動消費，買之前問自己係咪真係需要"],home:["屋企氣氛好，啱陪家人","同屋企人講嘢容易觸動舊傷口，敏感話題遲啲先傾"]};
+function todayChat(c,an){
+  const nm=(c.p.name||"").trim(),day=Math.floor(+an.date/864e5),pick=a=>a[day%a.length];
+  const t1=an.top,L=an.bz&&an.bz.layers.find(x=>x.label==="流日干");
+  let s=`${nm?nm+"，":""}${pick(DAY_OPEN[an.level]||DAY_OPEN.平)}。`;
+  if(t1&&t1.tb!=="Moon"){const pos=an.level==="旺"||an.level==="平",soft=t1.cls==="soft";s+=(pos!==soft&&t1.cls!=="conj"?"不過，":"")+TR_ADV[t1.tp][t1.cls]}
+  if(L)s+=`今日嘅主題係「${TG[L.tg].kw}」${L.fav>0?"，而且係幫到你嘅能量":L.fav<0?"，會耗你啲力，唔好逼自己":""}。`;
+  const good=an.power.slice(0,2),bad=[...an.trouble,...an.pressure].slice(0,1);
+  if(good.length)s+=`\n\n今日最順嘅係${good.map(a=>a.n).join("同")}：${DAY_AREA[good[0].k]?DAY_AREA[good[0].k][0]:"放膽去做"}。`;
+  if(bad.length)s+=`${good.length?"":"\n\n"}要留意${bad[0].n}，${DAY_AREA[bad[0].k]?DAY_AREA[bad[0].k][1]:"慢慢嚟"}。`;
+  if(!good.length&&!bad.length)s+="\n\n各方面都平穩，做好手頭上嘅事就夠。";
+  if(an.bz&&an.bz.dayClash)s+="今日同親近嘅人講嘢要溫和啲。";else if(an.bz&&an.bz.dayHe)s+="今日人緣好，啱約人見面。";
+  const t=L?TG[L.tg]:null,dn=t1&&TR_DO[t1.tp];
+  if(t){const x=dn&&an.level!=="旺"?dn[1]:"";s+=`\n\n今日可以：${t.yi[0]}${dn?"、"+dn[0]:""}。盡量避免：${t.ji[0]}${x.startsWith("避免")?"、"+x.slice(2):""}。${x&&!x.startsWith("避免")?"另外，"+x+"。":""}`}
+  return s}
 function readingParas(c,an){
   const P=[];const tp=an.tpos;
   const t1=an.top, t2=an.transits.find(t=>t!==t1&&t.tb!=="Moon");
@@ -3192,8 +3209,7 @@ function readingParas(c,an){
   today+=` 月亮今日喺${tp["月亮"].sign}座，行經你第${tp["月亮"].house}宮（${HOUSE_THEME[tp["月亮"].house-1]}）。`;
   if(an.zw)today+=" "+huaSentence(an.zw.daily);
   if(an.bz){today+=` 八字方面，今日${an.bz.dgz}日：天干${bzSentence(an.bz,"流日干")}`;if(an.bz.dayClash)today+=`今日地支沖你日支，同親近嘅人講嘢要溫和啲。`;if(an.bz.dayHe)today+=`今日地支同你日支六合，人緣同感情都順。`}
-  const nm=(c.p.name||"").trim();if(nm)today=`${nm}，`+today;
-  P.push({k:"今日",t:today});
+  P.push({k:"今日",t:todayChat(c,an)});P.push({k:"今日星象",t:today});
   let month=`呢個月太陽行經你第${tp["太陽"].house}宮，主題係「${HOUSE_THEME[tp["太陽"].house-1]}」；金星喺你第${tp["金星"].house}宮，火星喺第${tp["火星"].house}宮，${HOUSE_THEME[tp["火星"].house-1]}係你最想發力嘅地方。`;
   if(an.zw)month+=" "+huaSentence(an.zw.monthly);
   if(an.bz)month+=` 八字流月${an.bz.mgz}：${bzSentence(an.bz,"流月")}${TG[an.bz.layers.find(x=>x.label==="流月").tg].life}`;
@@ -3300,7 +3316,7 @@ function renderToday(el){
       ${an.trouble.length?`<li>${AREA_IC.trouble}<span><em class="pp-k">Avoid · 忌</em>${linkA(an.trouble)}</span></li>`:""}
       ${!an.power.length&&!an.pressure.length&&!an.trouble.length?`<li>${AREA_IC.pressure}<span><em class="pp-k">Steady · 平</em>今日各方面都平穩</span></li>`:""}
     </ul>
-    ${paras.filter(p=>p.k==="今日").map(p=>`<p class="rd-p"><span class="rd-k">${p.k}</span>${esc(p.t)}</p>`).join("")}
+    ${paras.filter(p=>p.k==="今日").map(p=>p.t.split("\n\n").map((x,i)=>`<p class="rd-p">${i?"":`<span class="rd-k">${p.k}</span>`}${esc(x)}</p>`).join("")).join("")}
     <div class="useful"><span>有冇用？</span><button type="button" data-u="1" aria-label="有用" aria-pressed="${store("soluna.useful."+ymd(now))===1}">${ic("thumb")}</button><button type="button" data-u="-1" aria-label="冇用" aria-pressed="${store("soluna.useful."+ymd(now))===-1}">${ic("thumbd")}</button></div>
   </section>`:"";
   const transitHTML=an?`<section class="transits"><p class="kicker">Transits · 行運</p><p class="mute" style="font-size:13px;margin-top:6px">今日真實行星位置對你本命盤形成嘅相位，按影響力排序。</p>

@@ -512,6 +512,8 @@ nav.tabs a[aria-current="page"]::before{top:0;width:28px;height:1px;border-radiu
 .constellation circle{fill:#c8c5f7;filter:drop-shadow(0 0 6px #adaaee)}
 .orb-core{position:relative;z-index:2;width:123px;height:123px;border:1px solid rgba(197,194,246,.42);background:rgba(14,14,16,.74);backdrop-filter:blur(8px);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#a8a29a;font-size:10.5px;letter-spacing:.1em;box-shadow:0 0 55px rgba(152,149,226,.12)}
 .orb-sign{color:#c5c3f6;font-size:25px;letter-spacing:.08em;font-family:"Noto Serif TC",serif;line-height:1}
+.orb-kick{font-size:9.5px;letter-spacing:.24em;color:var(--mute);margin-bottom:2px}
+.orb-note{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:3;margin:0;white-space:nowrap;font-size:12.5px;letter-spacing:.06em;color:var(--mute2);padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
 .orbit-label{position:absolute;font-size:9.5px;letter-spacing:.18em;color:#817e78;text-transform:uppercase}
 .label-dm{top:8%;left:6%}.label-sun{top:16%;right:4%}.label-rise{bottom:16%;left:2%}.label-moon{bottom:14%;right:2%}
 .cosmic-weather{display:inline-flex;gap:13px;align-items:center;padding:12px 18px;background:rgba(18,19,22,.65);border:1px solid rgba(255,255,255,.1);border-radius:12px;backdrop-filter:blur(12px);text-align:left}
@@ -2213,15 +2215,16 @@ function startOrb(){
 function particleOrb(c){
   const now=todaySunSign(new Date());
   const sun=c.planets?c.planets[0].sign:"",moon=c.planets?c.planets[1].sign:"";
-  const own=SIGNS.indexOf(sun),ts=own>=0?own:now, K=SKY[ts];
+  const ts=now, K=SKY[ts];let sh="";
+  try{if(window.Astronomy&&c.planets){const sl=Astronomy.Ecliptic(Astronomy.GeoVector("Sun",new Date(),true)).elon;const h=houseOf(c,sl);if(h)sh=`照亮你第 ${h} 宮 · ${HOUSE_THEME[h-1]}`}}catch(e){}
   const stars=K.S.map(([x,y,m],i)=>{const r=Math.max(.55,(6-m/10)*.8);return `<circle class="${i%5===0?"tw":""}" cx="${x}" cy="${y}" r="${r.toFixed(2)}" style="opacity:${Math.min(1,.35+(6-m/10)*.17).toFixed(2)}${i%5===0?`;animation-delay:${(-(i%13)*.31).toFixed(2)}s`:""}"/>`}).join("");
   const lines=K.L.map(pl=>`M${pl.map(p=>p.join(" ")).join("L")}`).join("");
   const verts=[...new Set(K.L.flat().map(p=>p.join(",")))].map(v=>v.split(",").map(Number));
-  return `<div class="orb-wrap" aria-label="你嘅太陽星座${SIGNS[ts]}座嘅真實星圖"><div class="orb-aura"></div>
+  return `<div class="orb-wrap" aria-label="今日太陽行經${SIGNS[ts]}座嘅真實星圖"><div class="orb-aura"></div>
   <svg class="realsky" viewBox="0 0 400 400" aria-hidden="true"><g class="field">${stars}</g><path class="cl" d="${lines}"/>${verts.map(([x,y])=>`<circle class="cv" cx="${x}" cy="${y}" r="2.6"/>`).join("")}${K.b?`<circle class="cb" cx="${K.b[0]}" cy="${K.b[1]}" r="4.6"/><text x="${K.b[0]+8}" y="${K.b[1]-8}">${esc(K.b[2])}</text>`:""}</svg>
   <canvas class="fold-shell" id="orbShell" aria-hidden="true"></canvas>
-  <div class="orb-core"><span class="orb-sign">${SIGNS[ts]}</span><span>${own>=0?"你嘅太陽星座":"今日太陽星座"}</span><span class="mono" style="font-size:9.5px;color:#77777b">${SIGN_DATES[ts]}</span></div>
-  <span class="orbit-label label-dm">日主 · ${c.bazi.dm}${EL[ganEl(c.bazi.dm)]}</span><span class="orbit-label label-sun">今日太陽 · 行經${SIGNS[now]}</span>${c.asc?`<span class="orbit-label label-rise">上升 · ${c.asc.sign}</span>`:""}<span class="orbit-label label-moon">月亮 · ${moon}</span></div>`;
+  <div class="orb-core"><span class="orb-kick">今日天象</span><span class="orb-sign">${SIGNS[ts]}季</span><span>太陽行經${SIGNS[ts]}座</span><span class="mono" style="font-size:9.5px;color:#77777b">${SIGN_DATES[ts]}</span></div>${sh?`<p class="orb-note">${esc(sh)}</p>`:""}
+  <span class="orbit-label label-dm">日主 · ${c.bazi.dm}${EL[ganEl(c.bazi.dm)]}</span><span class="orbit-label label-sun">你嘅太陽 · ${sun}</span>${c.asc?`<span class="orbit-label label-rise">上升 · ${c.asc.sign}</span>`:""}<span class="orbit-label label-moon">月亮 · ${moon}</span></div>`;
 }
 const MOODS=["開心", "興奮", "被愛", "滿足", "平靜", "溫柔", "有希望", "開放", "感恩", "疲倦", "不安", "壓力大", "沉重", "失落", "委屈", "孤單", "嬲", "迷惘"];
 const HAND_FONT=(document.fonts&&document.fonts.load)?document.fonts.load('19px "Soluna Hand"',"曜").catch(()=>{}):Promise.resolve();

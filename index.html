@@ -1672,6 +1672,7 @@ function localZiwei(c){
   const bri=M.q.majorStars.map(s=>s.brightness?`${s.name}${s.brightness}`:"").filter(Boolean);if(bri.length)L.push(`主星亮度：${bri.join("、")}。${M.q.majorStars.some(s=>["廟","旺"].includes(s.brightness))?"主星廟旺，本質嘅優點容易發揮。":M.q.majorStars.some(s=>s.brightness==="陷")?"主星落陷，要靠後天修養同吉曜扶持。":""}`);
   L.push(`## 身宮\n身宮落${S.name}，代表你中年之後嘅重心會轉向「${pm(S.name)}」。`);
   L.push("## 生年四化",HUA.map((h,i)=>{const p=zwStarPal(z,z.sihua[i]);return p?`- ${z.sihua[i]}化${h}入${p.name}：${HUA_MEAN[h]}落喺「${pm(p.name)}」。`:""}).filter(Boolean).join("\n"));
+  L.push("## 來因同自化",zwHeluoNotes(z).map(([t,b])=>`- **${t}**：${b}`).join("\n")||"- 未能定來因宮。");
   L.push("## 星系重點",zwDeepNotes(z).map(([t,b])=>`- **${t}**：${b}`).join("\n")||"- 命宮星系平穩，冇特別嘅夾宮或者朝拱。");{const bd=zwBodyNote(z);if(bd)L.push("## 體質傾向",bd)}
   L.push("## 飛星重點",[...zwFlyBook(z),...zwFlyNotes(z).filter(([t])=>!["命宮化祿","命宮化忌","生年化忌"].includes(t))].map(([t,b])=>`- **${t}**：${b}`).join("\n"));
   const ps=c._pats||zwPatterns(z);if(ps.length)L.push("## 格局",ps.map(p=>`- **${p.n}**（${p.good>0?"吉":"要留意"}）：${p.d}`).join("\n"));
@@ -1827,7 +1828,7 @@ function fcxYear(c){const now=new Date(),L=[];const pf=profection(c,now);
 function fcxDecade(c){const b=c.bazi,now=new Date().getFullYear(),cur=b.yun.find(x=>now>=x.startYear&&now<=x.endYear)||b.yun[0],L=[];
   const z=c.ziwei;if(z){const age=now-z.by+1,dp=z.palaces.find(p=>p&&age>=p.dx[0]&&age<=p.dx[1]);
     if(dp)L.push(`## 紫微大限命宮\n${z.by+dp.dx[0]-1} 至 ${z.by+dp.dx[1]-1} 年（${dp.dx[0]}–${dp.dx[1]} 歲），大限命宮行到${zwPalBrief(z,dp)}，呢十年嘅人生主軸係「${pm(dp.name)}」。${zwStarsKw(dp,z)?`坐守星曜：${zwStarsKw(dp,z)}。`:""}\n\n三方四正會${zwSanfang(z,dp).map(p=>zwPalBrief(z,p)).join("、")}，即係呢十年${zwSanfang(z,dp).map(p=>pm(p.name)).slice(0,2).join("同")}都會牽動住你。${(()=>{const nx=z.palaces.find(p=>p&&p.dx[0]===dp.dx[1]+1);return nx&&dp.dx[1]-age<5?`\n\n${z.by+nx.dx[0]-1} 年起轉入下一個大限，命宮行到${zwPalBrief(z,nx)}，主軸會轉去「${pm(nx.name)}」。${zwStarsKw(nx,z)?zwStarsKw(nx,z)+"。":""}`:""})()}`)}
-  if(z){const age=now-z.by+1,dp=z.palaces.find(p=>p&&age>=p.dx[0]&&age<=p.dx[1]);const f=[...zwXingNote(z,dp,"大限"),...zwFlowFly(z,dp,"大限")];if(f.length)L.push("## 大限飛星相應\n"+f.map(x=>"- "+x).join("\n"))}
+  if(z){const age=now-z.by+1,dp=z.palaces.find(p=>p&&age>=p.dx[0]&&age<=p.dx[1]);const f=[...zwLaiyinFlow(z,dp,"大限"),...zwXingNote(z,dp,"大限"),...zwFlowFly(z,dp,"大限")];if(f.length)L.push("## 大限飛星相應\n"+f.map(x=>"- "+x).join("\n"))}
   const y0=now,y1=now+9;
   const ev=cycleEvents(c,y0,y1);if(ev.length)L.push(`## 西洋人生週期\n${ev.map(e=>`- **${e.y} 年 · ${e.n}**：${e.t}`).join("\n")}`);
   const pmv=progMoonPath(c,y0,y1);if(pmv.length)L.push(`## 推運月亮\n按「一日當一年」推運，推運月亮大約兩年半換一個星座，代表情感焦點嘅轉移：\n${pmv.map(x=>`- **${x.y} 年起**：${x.sg}座${x.h?`（第${x.h}宮，${HOUSE_THEME[x.h-1]}）`:""}，${SIGN_KW[x.sg].split("、").slice(0,2).join("、")}`).join("\n")}`);
@@ -1897,7 +1898,7 @@ function ebertinMonth(c,days){days=days||30;if(!c.planets||!window.Astronomy)ret
   if(par.length)L.push(`- **赤緯平行**：${par.join("；")}。平行嘅作用好似合相，會加強呢段時間嘅感受。`);
   return L.join("\n")}
 const EB_RULES="宇宙生物學原則：先睇本命盤，行運只係觸發本身已有嘅潛能；行運影響集中喺行運星推移約 1 度嘅期間；重視上升同天頂呢兩個個人點、中點同 45 度倍數嘅角度、赤緯平行；評估要分正面同負面傾向，唔好單憑相位名斷吉凶。";
-const ZW_RULES="紫微解盤原則：先明格局，次看眾星；先睇原局，再睇大限流年。飛星：生年祿係天生福份，生年忌（同被沖嘅對宮）係一生課題；命宮宮干四化代表個性（命祿＝主動善意，命忌＝最執著）；某宮忌入對宮即沖；祿轉忌、三宮交祿；任何宮忌入遷移沖命對我不利，忌入父母主冇面子或文書麻煩；自化代表氣化唔出去。大限流年宮干飛化重現本命祿忌就係相應，大限力量大過流年；吉星匯聚再被吉化沖起主吉，煞多再被化忌沖起主凶。星系：紫微要百官朝拱（府相、左右、魁鉞、昌曲、祿馬），冇就係在野孤君；輔曜（魁鉞左右）係他力，佐曜（昌曲祿馬）係自力；羊陀夾招怨，火鈴夾勞碌。運限要睇本命命宮主星同大限流年命宮主星配唔配（例如天府喜行太陰、太陽喜行天機太陰）。疾厄只講體質傾向，唔講病名，提醒睇醫生。";
+const ZW_RULES="紫微解盤原則：先明格局，次看眾星；先睇原局，再睇大限流年。飛星：生年祿係天生福份，生年忌（同被沖嘅對宮）係一生課題；命宮宮干四化代表個性（命祿＝主動善意，命忌＝最執著）；某宮忌入對宮即沖；祿轉忌、三宮交祿；任何宮忌入遷移沖命對我不利，忌入父母主冇面子或文書麻煩；自化代表氣化唔出去。大限流年宮干飛化重現本命祿忌就係相應，大限力量大過流年；吉星匯聚再被吉化沖起主吉，煞多再被化忌沖起主凶。星系：紫微要百官朝拱（府相、左右、魁鉞、昌曲、祿馬），冇就係在野孤君；輔曜（魁鉞左右）係他力，佐曜（昌曲祿馬）係自力；羊陀夾招怨，火鈴夾勞碌。運限要睇本命命宮主星同大限流年命宮主星配唔配（例如天府喜行太陰、太陽喜行天機太陰）。疾厄只講體質傾向，唔講病名，提醒睇醫生。北派河洛：來因宮（宮干同生年干相同）係一生起因，同生年四化落宮合看成兩宮交易；體宮實、用宮虛；離心自化屬自力向外散，向心自化（對宮干化入）屬他力由外入；大限行到來因宮係轉捩點。";
 const CAREER_RULES="事業分析公式：先睇天頂同第十宮，再睇第十宮主落邊宮（追求目標嘅資源），然後睇十宮內行星（特別天賦）同佢哋主管嘅宮（額外資產）；成功亦包括第二宮（錢）同第六宮（日常工作）；用元素同相位微調，第十宮主同十宮內行星有和諧相位代表較順，六合要配合主動努力。";
 
 const fcxInsert=(txt,before,extra)=>{const i=txt.indexOf("\n\n## "+before);const add=extra.filter(Boolean).join("\n\n");if(!add)return txt;return i<0?txt+"\n\n"+add:txt.slice(0,i)+"\n\n"+add+txt.slice(i)};
@@ -2608,6 +2609,29 @@ function zwFlowFly(z,base,label){if(!base)return [];const L=[];const M=base,name
   return L}
 
 
+
+/* ===== 北派河洛：來因宮、向心／離心自化、元神位 ===== */
+const ZW_BODY6=["命宮","夫妻","疾厄","田宅","福德","父母"];
+function zwYearStem(z){return Object.keys(SIHUA_T).find(k=>SIHUA_T[k].join()===z.sihua.join())||""}
+// 來因宮：宮干同出生年干相同嘅宮（子丑兩宮唔取）
+function zwLaiyin(z){const g=zwYearStem(z);if(!g)return null;return z.palaces.find(p=>p&&p.b>=2&&p.stem===g)||null}
+const ZW_LY={命宮:"你自己就係一切嘅起點：性格同選擇決定人生大方向，凡事要靠自己行出第一步。",兄弟:"人生嘅起點同兄弟朋友、合作同現金流有關，身邊嘅人同手頭資源會推動你。",夫妻:"感情同伴侶係你人生嘅重要起因，揀咗邊個人，好大程度影響之後嘅路。",子女:"子女、創作、合作同外出係你人生嘅推動力，向外發展會帶嚟轉變。",財帛:"賺錢嘅方式同對錢嘅態度，係你一生運勢嘅起點；理財觀念決定好多事。",疾厄:"身體同工作環境係你嘅根本，照顧好自己先有本錢做其他事。",遷移:"出外、變動同外面嘅世界係你人生嘅起因，離開熟悉環境反而會開路。",交友:"人脈同朋友係你一生嘅起點，遇到乜嘢人好大程度決定你行乜嘢路。",官祿:"事業同工作係你人生嘅主軸，好多決定都會圍繞工作出發。",田宅:"家庭、屋企同置業係你嘅根，家穩人先穩，亦係你守財嘅地方。",福德:"思想、興趣同精神世界係你嘅起點，心態點樣，人生就點樣。",父母:"父母長輩、讀書同文書係你人生嘅起因，學歷同上司對你影響大。"};
+function zwHeluoNotes(z){const out=[],ly=zwLaiyin(z);if(!ly)return out;const lyN=zwPn(ly);
+  out.push(["來因宮",`你嘅來因宮喺${ly.name}（${ly.stem}干，同出生年干一樣）：${ZW_LY[lyN]||""}`]);
+  const sl=zwStarPal(z,z.sihua[0]),sj=zwStarPal(z,z.sihua[3]),real=ZW_BODY6.includes(lyN);
+  if(sl&&sl!==ly)out.push(["來因生祿",`來因${ly.name}化出生年祿入${sl.name}：「${pm(ly.name)}」嘅努力，會喺「${pm(sl.name)}」開花結果。${real?"來因喺體宮，呢份福氣比較實在、睇得見。":"來因喺用宮，呢份福氣多數係機會同感覺，要自己捉緊先變成實際。"}`]);
+  if(sj&&sj!==ly)out.push(["來因生忌",`來因化出生年忌入${sj.name}：「${pm(ly.name)}」同「${pm(sj.name)}」連成一線，係你一生要用心經營、亦最放唔低嘅課題。`]);
+  // 向心／離心自化（只講祿忌）
+  const cen=[],out2=[];z.palaces.forEach(p=>{if(!p)return;const op=z.palaces[(p.b+6)%12];const all=[...p.stars,...p.minor];
+    [0,3].forEach(k=>{const s=SIHUA_T[p.stem][k];if(all.includes(s))out2.push([p,k]);const t=SIHUA_T[op.stem][k];if(all.includes(t)&&op!==p)cen.push([p,k,op])})});
+  const lc=cen.filter(([,k])=>k===0).slice(0,2),jc=cen.filter(([,k])=>k===3).slice(0,2),lo=out2.filter(([,k])=>k===0).slice(0,2),jo=out2.filter(([,k])=>k===3).slice(0,2);
+  if(lc.length)out.push(["向心祿",lc.map(([p,,op])=>`${op.name}化祿入${p.name}`).join("、")+`：外面嘅人同環境主動送好處埋嚟，「${lc.map(([p])=>pm(p.name)).join("」、「")}」方面多得他力。`]);
+  if(jc.length)out.push(["向心忌",jc.map(([p,,op])=>`${op.name}化忌入${p.name}`).join("、")+`：「${jc.map(([p])=>pm(p.name)).join("」、「")}」方面嘅壓力多數由外面帶嚟，唔使全部攬上身。`]);
+  if(lo.length)out.push(["離心祿",lo.map(([p])=>`${p.name}自化祿`).join("、")+`：呢方面你好大方、肯俾，但好嘢容易流走，記得留返啲俾自己。`]);
+  if(jo.length)out.push(["離心忌",jo.map(([p])=>`${p.name}自化忌`).join("、")+`：呢方面容易自己放手或者半途而廢，有緣無份嘅感覺；開頭就要諗清楚想唔想要。`]);
+  return out}
+function zwLaiyinFlow(z,P,label){const ly=zwLaiyin(z);if(!ly||!P||P!==ly)return [];return [`${label}命宮行到來因宮${ly.name}：先天嘅課題喺呢段時間再次啟動，好嘅會更好，弱嘅地方亦會更明顯，係人生嘅轉捩點。`]}
+
 /* ===== 紫微深化：百官朝拱、夾宮、輔佐、運限喜行、疾厄體質 ===== */
 const ZW_FU=["天魁","天鉞","左輔","右弼"],ZW_ZUO=["文昌","文曲","祿存","天馬"],ZW_SHA4=["擎羊","陀羅","火星","鈴星"];
 const zwHas=(p,s)=>!!p&&(p.stars.includes(s)||p.minor.includes(s));
@@ -2763,6 +2787,25 @@ function zwPatterns(z){
   if(has(P(m-1),"地空")&&has(P(m+1),"地劫")||has(P(m+1),"地空")&&has(P(m-1),"地劫"))add("空劫夾命",-1,"地空地劫夾命，想法天馬行空，理財同計劃要特別踏實。",["money","self"]);
   if(has(M,ji))add("化忌入命",-1,`生年${ji}化忌坐命，對自己要求高、容易執著，學識放過自己。`,["self"]);
   if(has(M,"擎羊")&&mz==="午")add("馬頭帶箭",0,"擎羊喺午宮守命，早年波折多，但磨練之後有大成就。",["self","work"]);
+  const T=zwPal(z,"田宅"),lowB=(p,s)=>{const x=p&&p.q.majorStars.find(t=>t.name===s);return x&&x.brightness==="陷"},jia2=(a,b)=>(has(P(m-1),a)&&has(P(m+1),b))||(has(P(m+1),a)&&has(P(m-1),b));
+  if(has(M,"天相")&&jia2("天梁","武曲"))add("財蔭夾印",1,"天相坐命，得武曲（財）同天梁（蔭）相夾：有人有財撐住，信用好，容易得到重用。",["money","work"]);
+  if(has(M,"武曲")&&jia2("太陽","太陰"))add("日月夾財",1,"武曲坐命，日月相夾：賺錢能力強，又得光明正面嘅助力，財運穩健。",["money"]);
+  if(has(M,"天馬")&&(jia2("武曲","祿存")||jia2("武曲",lu)))add("財祿夾馬",1,"天馬坐命，財星同祿星相夾：越走動越有錢，適合跑業務、外地發展。",["money","travel"]);
+  if(T&&has(T,"太陽")&&has(T,"太陰"))add("日月照璧",1,"太陽太陰同坐田宅宮：家宅光明，置業同守財運好。",["home","money"]);
+  if(!has(M,"地空")&&!has(M,"地劫")&&jia2("太陽","太陰")&&!has(M,"紫微"))add("日月夾命",1,"命宮得太陽太陰相夾，又冇空劫：一生多得光明正面嘅助力，貴人運好。",["self","social"]);
+  if(has(M,"紫微")&&jia2("太陽","太陰"))add("金輿扶駕",1,"紫微坐命，前後有日月相夾：好似帝王出巡有人扶持，地位同名聲容易提升。",["work","self"]);
+  if(T&&has(T,"太陰")&&ZHI[T.b]==="子")add("月生滄海",1,"太陰喺子宮守田宅：家運同財庫穩定，有樓運。",["home","money"]);
+  if(has(M,"紫微")&&!has(M,"左輔")&&jia2("左輔","右弼"))add("輔弼拱主",1,"紫微坐命，左輔右弼前後相夾：身邊多得力助手，適合做主導。",["work","social"]);
+  if(has(M,"祿存")&&jia2("天梁","天相"))add("財印夾祿",1,"祿存坐命，天梁天相相夾：財源穩定，又有長輩同制度保障。",["money"]);
+  if((has(M,"天魁")&&has(P(m+6),"天鉞"))||(has(M,"天鉞")&&has(P(m+6),"天魁")))add("坐貴向貴",1,"天魁天鉞一個坐命、一個喺對宮：出入都遇貴人，關鍵時刻有人提點。",["social","work"]);
+  if(has(M,"武曲")&&mz==="卯"&&M.stars.length===1)add("武曲守垣",1,"武曲喺卯宮守命：果斷務實，喺財經同管理方面有表現。",["money","work"]);
+  if(has(M,"擎羊")&&["辰","戌","丑","未"].includes(mz)&&["左輔","右弼","天魁","天鉞","文昌","文曲"].some(inSF))add("擎羊入廟",1,"擎羊喺辰戌丑未守命又見吉星：有魄力、敢競爭，壓力反而變動力。",["work","self"]);
+  if(has(M,"廉貞")&&(has(M,"地空")||has(M,"地劫")))add("生不逢時",-1,"廉貞同空劫同坐命宮：理想同現實有落差，做事要腳踏實地，唔好急於求成。",["self","work"]);
+  if(has(M,"巨門")&&lowB(z.palaces.find(p=>p&&p.stars.includes("太陽")),"太陽")&&lowB(z.palaces.find(p=>p&&p.stars.includes("太陰")),"太陰"))add("日月藏輝",-1,"日月都落陷，命宮又坐巨門：容易被誤解或者吃力不討好，宜做專業、多寫低少講多做。",["self","social"]);
+  if(has(M,"破軍")&&lowB(M,"破軍"))add("破軍陷地",-1,"破軍喺陷地守命：一生變動多，要防衝動散財，穩定一份事業好重要。",["money","self"]);
+  if(["擎羊","陀羅","火星","鈴星"].filter(s=>has(M,s)).length>=2&&M.q.majorStars.some(t=>t.brightness==="陷"))add("君子在野",-1,"命宮主星落陷又見多粒煞星：有才華但懷才不遇嘅感覺較強，揀啱環境先發揮到。",["work","self"]);
+  if(has(M,"祿存")&&has(M,lu)&&(has(M,"地空")||has(M,"地劫")))add("兩重華蓋",-1,"祿存化祿同坐命宮卻遇空劫：錢財來得快去得快，興趣偏向精神同宗教，宜儲蓄。",["money","spirit"]);
+  sf.forEach(b=>{const p=P(b);if(has(p,"天馬")&&(has(p,"地空")||has(p,"地劫")))add("馬落空亡",-1,`天馬喺${p.name}遇空劫：奔波多、收穫少，外出前要計劃清楚。`,["travel","money"])});
   if(["鈴星","文昌","陀羅","武曲"].every(inSF))add("鈴昌陀武",-1,"鈴星、文昌、陀羅、武曲會合，投資同大決定要特別審慎。",["money"]);
   return out;
 }

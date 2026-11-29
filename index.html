@@ -2211,16 +2211,17 @@ function startOrb(){
   shellRAF=requestAnimationFrame(draw);
 }
 function particleOrb(c){
-  const ts=todaySunSign(new Date()), K=SKY[ts];
+  const now=todaySunSign(new Date());
   const sun=c.planets?c.planets[0].sign:"",moon=c.planets?c.planets[1].sign:"";
+  const own=SIGNS.indexOf(sun),ts=own>=0?own:now, K=SKY[ts];
   const stars=K.S.map(([x,y,m],i)=>{const r=Math.max(.55,(6-m/10)*.8);return `<circle class="${i%5===0?"tw":""}" cx="${x}" cy="${y}" r="${r.toFixed(2)}" style="opacity:${Math.min(1,.35+(6-m/10)*.17).toFixed(2)}${i%5===0?`;animation-delay:${(-(i%13)*.31).toFixed(2)}s`:""}"/>`}).join("");
   const lines=K.L.map(pl=>`M${pl.map(p=>p.join(" ")).join("L")}`).join("");
   const verts=[...new Set(K.L.flat().map(p=>p.join(",")))].map(v=>v.split(",").map(Number));
-  return `<div class="orb-wrap" aria-label="今日太陽星座${SIGNS[ts]}座嘅真實星圖"><div class="orb-aura"></div>
+  return `<div class="orb-wrap" aria-label="你嘅太陽星座${SIGNS[ts]}座嘅真實星圖"><div class="orb-aura"></div>
   <svg class="realsky" viewBox="0 0 400 400" aria-hidden="true"><g class="field">${stars}</g><path class="cl" d="${lines}"/>${verts.map(([x,y])=>`<circle class="cv" cx="${x}" cy="${y}" r="2.6"/>`).join("")}${K.b?`<circle class="cb" cx="${K.b[0]}" cy="${K.b[1]}" r="4.6"/><text x="${K.b[0]+8}" y="${K.b[1]-8}">${esc(K.b[2])}</text>`:""}</svg>
   <canvas class="fold-shell" id="orbShell" aria-hidden="true"></canvas>
-  <div class="orb-core"><span class="orb-sign">${SIGNS[ts]}</span><span>今日太陽星座</span><span class="mono" style="font-size:9.5px;color:#77777b">${SIGN_DATES[ts]}</span></div>
-  <span class="orbit-label label-dm">日主 · ${c.bazi.dm}${EL[ganEl(c.bazi.dm)]}</span><span class="orbit-label label-sun">太陽 · ${sun}</span>${c.asc?`<span class="orbit-label label-rise">上升 · ${c.asc.sign}</span>`:""}<span class="orbit-label label-moon">月亮 · ${moon}</span></div>`;
+  <div class="orb-core"><span class="orb-sign">${SIGNS[ts]}</span><span>${own>=0?"你嘅太陽星座":"今日太陽星座"}</span><span class="mono" style="font-size:9.5px;color:#77777b">${SIGN_DATES[ts]}</span></div>
+  <span class="orbit-label label-dm">日主 · ${c.bazi.dm}${EL[ganEl(c.bazi.dm)]}</span><span class="orbit-label label-sun">今日太陽 · 行經${SIGNS[now]}</span>${c.asc?`<span class="orbit-label label-rise">上升 · ${c.asc.sign}</span>`:""}<span class="orbit-label label-moon">月亮 · ${moon}</span></div>`;
 }
 const MOODS=["開心", "興奮", "被愛", "滿足", "平靜", "溫柔", "有希望", "開放", "感恩", "疲倦", "不安", "壓力大", "沉重", "失落", "委屈", "孤單", "嬲", "迷惘"];
 const HAND_FONT=(document.fonts&&document.fonts.load)?document.fonts.load('19px "Soluna Hand"',"曜").catch(()=>{}):Promise.resolve();

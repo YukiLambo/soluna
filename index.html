@@ -2345,6 +2345,7 @@ function particleOrb(c){
 }
 const MOODS=["開心", "興奮", "被愛", "滿足", "平靜", "溫柔", "有希望", "開放", "感恩", "疲倦", "不安", "壓力大", "沉重", "失落", "委屈", "孤單", "嬲", "迷惘"];
 const HAND_FONT=(document.fonts&&document.fonts.load)?document.fonts.load('19px "Soluna Hand"',"曜").catch(()=>{}):Promise.resolve();
+const handLoad=t=>(document.fonts&&document.fonts.load)?Promise.all([HAND_FONT,document.fonts.load('19px "Soluna Hand"',(t||"曜").replace(/\s+/g,"").slice(0,4000)||"曜")]).catch(()=>{}):Promise.resolve();
 const PG={Sun:"☉",Moon:"☽",Mercury:"☿",Venus:"♀",Mars:"♂",Jupiter:"♃",Saturn:"♄",Uranus:"♅",Neptune:"♆",Pluto:"♇"};
 const ZG=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
 function natalWheel(c){
@@ -2470,7 +2471,7 @@ function openMood(after,day){
      sh.innerHTML=`<section class="panel ml-stage" role="dialog" aria-modal="true" aria-label="寫畀你嘅信"><div class="row" style="justify-content:flex-end"><button class="btn small" type="button" id="mclose2" aria-label="關閉">${ic("close")}</button></div>
        <button type="button" class="env venv" id="envOpen" aria-label="打開你嘅信"><span class="ve"><span class="ve-back"></span><span class="ve-card"></span><span class="ve-front"></span><span class="ve-flap"></span><span class="ve-seal"></span></span><span class="kicker">A letter for you · 你有一封信</span><span class="mute env-tap">輕輕撳一下打開</span></button>
        <div class="ml-reveal" hidden>${letterHTML(L)}<button class="btn solid" type="button" id="mdone" style="border-radius:0;padding:14px;width:100%;margin-top:12px">收入信箱</button></div></section>`;
-     $("#envOpen",sh).onclick=()=>{const e=$("#envOpen",sh);e.classList.add("opening");Promise.all([new Promise(k=>setTimeout(k,RM?0:1450)),Promise.race([HAND_FONT,new Promise(k=>setTimeout(k,3000))])]).then(()=>{e.hidden=true;const r=$(".ml-reveal",sh);r.hidden=false;r.classList.add("show")})};
+     $("#envOpen",sh).onclick=()=>{const e=$("#envOpen",sh);e.classList.add("opening");Promise.all([new Promise(k=>setTimeout(k,RM?0:1450)),Promise.race([handLoad(($(".ml-reveal",sh)||{}).textContent||""),new Promise(k=>setTimeout(k,4000))])]).then(()=>{e.hidden=true;const r=$(".ml-reveal",sh);r.hidden=false;r.classList.add("show")})};
      bindLetter(sh);updInboxDot();const fin=()=>{sh.hidden=true;after&&after()};$("#mclose2").onclick=fin;$("#mdone").onclick=fin;sh.onclick=e=>{if(e.target===sh)fin()}};};
   draw();sh.hidden=false;sh.onclick=e=>{if(e.target===sh)sh.hidden=true};
 }

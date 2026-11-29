@@ -1343,7 +1343,7 @@ function prompt(task,c){
 
 今天日期：${ymd(new Date())}
 ${c?"使用者資料：\n"+profileContext(c)+"\n":""}
-${/運勢|計劃|規劃|行運/.test(task)?EB_RULES+"\n":""}${/事業|天賦|天職|工作/.test(task)?CAREER_RULES+"\n":""}${/紫微|大限|流年|命盤/.test(task)?ZW_RULES+"\n":""}任務：${task}`;
+${/運勢|計劃|規劃|行運/.test(task)?EB_RULES+"\n":""}${/事業|天賦|天職|工作/.test(task)?CAREER_RULES+"\n":""}${/紫微|大限|流年|命盤/.test(task)?ZW_RULES+"\n":""}${/八字|事業|感情|婚|命盤|天賦|工作|財/.test(task)&&c&&c.bazi?MP_RULES+"\n":""}任務：${task}`;
 }
 const SAVED_K="soluna.saved";
 const savedAll=()=>store(SAVED_K)||[];
@@ -1778,6 +1778,7 @@ function localChart(c){
   {const cn=cuspNote(c);if(cn)L.push(`## 星座邊界\n${cn}`);try{const jn=jyNatalMD(c);if(jn)L.push(jn)}catch(e){console.warn(e)}}
   if(b){const mx=b.els.indexOf(Math.max(...b.els)),mn=b.els.indexOf(Math.min(...b.els));L.push(`## 八字\n日主${b.dm}（${EL[ganEl(b.dm)]}），${b.strong?"身強":"身弱"}，${b.geju}。${DM_DESC[b.dm]}\n\n月令${b.pil[1][1]}取${b.gejuTg}（${tenGod(b.dm,b.gejuTg)}）成${b.geju}：${b.gejuD}\n\n五行以${EL[mx]}最旺，${EL[mn]}最弱${b.els[mn]===0?"（缺"+EL[mn]+"）":""}，生活上可以多用${EL[mn]}嘅顏色、方位同習慣去平衡。`)}
   if(b){const qs=bzQuickScore(b);if(qs!=null){const agree=(qs>50)===!!b.strong;L.push(`## 八字身強弱快速計分\n按「月令 40、月干時干日支時支各 12、年干 8、年支 4」嘅計法，幫身嘅五行得 ${qs} 分（滿分 100，過 50 係身強）。${agree?`同詳細計算一樣，都係${b.strong?"身強":"身弱"}。`:`呢個同詳細計算（${b.strong?"身強":"身弱"}）唔同，表示你屬於中和偏${qs>50?"強":"弱"}，喜忌唔會太極端，大運流年嘅影響會比較溫和。`}`)}}
+  if(b){try{const m=mangNatalMD(c);if(m)L.push(m)}catch(e){console.warn(e)}}
   if(c.ziwei)L.push(localZiwei(c));
   const agree=[];if(c.planets&&b){const fire=["白羊","獅子","射手"].includes(c.planets[0].sign);if(fire&&ganEl(b.dm)===1)agree.push("星盤太陽火象同八字日主屬火互相印證：熱情主動係你嘅核心");}
   L.push("## 三個系統點樣互相印證",agree.length?agree.join("。")+"。":"三個系統從唔同角度睇你：星盤講心理同性格，八字講五行能量同時運，紫微講人生各範疇嘅結構。重複出現嘅特質，就係你最核心嘅部分。");
@@ -1921,6 +1922,7 @@ function fcxYear(c){const now=new Date(),L=[];const pf=profection(c,now);
   const fl=[];if(f){if(f.taisui)fl.push("今年犯太歲（流年地支同你年支相沖或者相同），宜低調、多留意健康同人際");if(f.yearTKDC)fl.push("流年同日柱天剋地沖，大決定要三思");if(f.suiYun)fl.push("歲運並臨（流年同大運干支一樣），今年嘅事份量特別重")}
   if(cl||fl.length)L.push(`## 八字刑沖合\n${cl}${fl.length?fl.join("；")+"。":""}`);
   try{const jy=jyYearMD(c);if(jy)L.push(jy)}catch(e){console.warn(e)}
+  try{const m=mangYearMD(c);if(m)L.push(m)}catch(e){console.warn(e)}
   return L}
 function fcxDecade(c){const b=c.bazi,now=new Date().getFullYear(),cur=b.yun.find(x=>now>=x.startYear&&now<=x.endYear)||b.yun[0],L=[];
   const z=c.ziwei;if(z){const age=now-z.by+1,dp=z.palaces.find(p=>p&&age>=p.dx[0]&&age<=p.dx[1]);
@@ -2726,6 +2728,138 @@ function zwCareerType(z){const M=z.palaces[z.ming],G=zwPal(z,"官祿");const st=
   const T={文:"文官型：適合公職、教育、金融、研究、行政，靠專業同制度穩步上升。",武:"武官型：適合紀律部隊、法律、外交、銷售、創業，靠魄力同行動爭取。",佐:"輔佐型：適合秘書、參謀、助理、顧問、項目統籌，喺強人身邊最發揮。"}[k];
   return `${T}${hasK&&!hasQ?"命宮三方見化科而冇化權，屬「有科無權」：技術專長係你嘅本錢，做專家、顧問比做老闆更順。":""}${hasQ&&!hasK?"三方見化權，有管理同話事嘅能力。":""}`}
 // 八字快速計分：年干 8、月干 12、時干 12、年支 4、月令 40、日支 12、時支 12；幫身（同我、生我）加分，過 50 分係身強
+/* ===== 盲派八字：體用、賓主、做功、婚姻宮星、應期 ===== */
+const MP_HE5={甲:"己",己:"甲",乙:"庚",庚:"乙",丙:"辛",辛:"丙",丁:"壬",壬:"丁",戊:"癸",癸:"戊"};
+const MP_LIU={子:"丑",丑:"子",寅:"亥",亥:"寅",卯:"戌",戌:"卯",辰:"酉",酉:"辰",巳:"申",申:"巳",午:"未",未:"午"};
+const MP_CHUAN={子:"未",未:"子",丑:"午",午:"丑",寅:"巳",巳:"寅",卯:"辰",辰:"卯",申:"亥",亥:"申",酉:"戌",戌:"酉"};
+const MP_SANHE=["申子辰","亥卯未","寅午戌","巳酉丑"];
+const MP_MU={4:"辰",1:"戌",2:"戌",3:"丑",0:"未"};
+const MP_LU={甲:"寅",乙:"卯",丙:"巳",丁:"午",戊:"巳",己:"午",庚:"申",辛:"酉",壬:"亥",癸:"子"};
+const MP_XING=[["子","卯"],["寅","巳"],["巳","申"],["寅","申"],["丑","戌"],["戌","未"],["丑","未"]];
+const MP_CAT={比肩:"比",劫財:"比",食神:"食",傷官:"食",偏財:"財",正財:"財",七殺:"官",正官:"官",偏印:"印",正印:"印"};
+const MP_POS=["年","月","日","時"];
+function mpZrel(a,b){const r=[];if(!a||!b||a===b)return r;
+  if(MP_LIU[a]===b)r.push("合");
+  if(MP_SANHE.some(s=>s.includes(a)&&s.includes(b)))r.push("半合");
+  if(Math.abs(ZHI.indexOf(a)-ZHI.indexOf(b))===6)r.push("沖");
+  if(MP_CHUAN[a]===b)r.push("穿");
+  if(MP_XING.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a)))r.push("刑");
+  return r}
+function mpItems(b){
+  const dm=b.dm,P=b.pil,it=[];
+  P.forEach((x,i)=>{if(!x)return;
+    if(i!==2)it.push({k:"g",i,ch:x[0],cat:MP_CAT[tenGod(dm,x[0])],tg:tenGod(dm,x[0]),el:ganEl(x[0])});
+    const h=ZHI_HIDE[ZHI.indexOf(x[1])][0];let cat=MP_CAT[tenGod(dm,h)];if(x[1]===MP_LU[dm])cat="祿";
+    it.push({k:"z",i,ch:x[1],cat,tg:x[1]===MP_LU[dm]?"祿":tenGod(dm,h),el:ZHI_EL[ZHI.indexOf(x[1])]})});
+  return it}
+const MP_BODY=c=>c==="印"||c==="比"||c==="祿";
+const MP_USE=c=>c==="財"||c==="官";
+/* 做功：兩個字發生合、沖、穿、刑、墓或相鄰克制，而且至少一個喺主位（日、時） */
+function mpWork(b){
+  const it=mpItems(b),dmE=ganEl(b.dm),W=[];
+  const add=(a,c,how)=>{const main=a.i>=2||c.i>=2;if(!main)return;
+    const cs=[a.cat,c.cat].sort().join("");const T={
+      "印財":["財印相制","印"],"官印":["官印相生","印"],"印祿":["印祿相隨","印"],
+      "官食":["食傷制殺","食"],"財食":["食傷生財","食"],"比財":["劫財見財","比"],"祿財":["祿神制財","比"],
+      "官比":["官殺制刃","官"],"官祿":["官殺制祿","官"],"官財":["財生官","財"],"印食":["印制食傷","印"]}[cs];
+    if(!T)return;
+    const fwd=(a.i>=2&&MP_BODY(a.cat)&&c.i<2&&MP_USE(c.cat))||(c.i>=2&&MP_BODY(c.cat)&&a.i<2&&MP_USE(a.cat));
+    const rev=(a.i>=2&&MP_USE(a.cat)&&c.i<2&&MP_BODY(c.cat))||(c.i>=2&&MP_USE(c.cat)&&a.i<2&&MP_BODY(a.cat));
+    W.push({t:T[0],g:T[1],how,a,c,dir:rev?"反":fwd?"正":"",use:MP_USE(a.cat)?a:MP_USE(c.cat)?c:null})};
+  const G=it.filter(x=>x.k==="g"),Z=it.filter(x=>x.k==="z");
+  /* 日干本身係體：同其他天干五合 */
+  G.forEach(g=>{if(MP_HE5[b.dm]===g.ch)add({k:"g",i:2,ch:b.dm,cat:"比",tg:"日主",el:dmE},g,"合")});
+  for(let x=0;x<G.length;x++)for(let y=x+1;y<G.length;y++){const a=G[x],c=G[y];
+    if(MP_HE5[a.ch]===c.ch)add(a,c,"合");
+    else if(Math.abs(a.i-c.i)===1&&((a.el+2)%5===c.el||(c.el+2)%5===a.el))add(a,c,"克")}
+  for(let x=0;x<Z.length;x++)for(let y=x+1;y<Z.length;y++){const a=Z[x],c=Z[y];
+    mpZrel(a.ch,c.ch).forEach(r=>add(a,c,r));
+    if(MP_MU[a.el]===c.ch&&c.i>=2&&MP_USE(a.cat))add(a,c,"入墓");else if(MP_MU[c.el]===a.ch&&a.i>=2&&MP_USE(c.cat))add(c,a,"入墓")}
+  /* 天干坐支或相鄰生扶：官生印、財生官、食生財 */
+  G.forEach(g=>Z.forEach(z=>{if(Math.abs(g.i-z.i)>1)return;
+    const gen=(g.el+1)%5===z.el||(z.el+1)%5===g.el;if(!gen)return;
+    const cs=[g.cat,z.cat].sort().join("");if(["官印","財食","官財","印祿"].includes(cs)){if((z.el+1)%5===g.el)add(z,g,"生");else add(g,z,"生")}}));
+  const seen=new Set();return W.filter(w=>{const k=w.t;if(seen.has(k))return false;seen.add(k);return true});
+}
+const MP_WAY={
+  印:{lv:"智力同管理",t:"靠腦、靠資歷同信用去拎資源。有層次嘅會做領導、公職或者大機構管理；自己做嘅話係話事嘅老闆"},
+  食:{lv:"技術同口才",t:"靠技術、口才、創意、中介、銷售或者服務去賺錢"},
+  比:{lv:"親力親為",t:"靠自己落手落腳、肯捱肯爭去拎，越做得多越有，亦適合同人合夥或者競爭性強嘅行業"},
+  官:{lv:"權責同紀律",t:"喺有規矩、有權責嘅地方發揮，例如紀律部隊、執法、監管、項目負責人"},
+  財:{lv:"穩定受薪",t:"靠一份穩定收入同升職路線，打好份工、慢慢累積"}};
+const MP_WORK_T={財印相制:"財同印互動",官印相生:"官生印、印扶身",印祿相隨:"印同祿神一齊喺身邊",食傷制殺:"用食傷去制住七殺",食傷生財:"食傷生財",劫財見財:"比劫去拎財",祿神制財:"祿神同財互動",官殺制刃:"官殺同比劫互動",官殺制祿:"官殺同祿神互動",財生官:"財生官",印制食傷:"印去管住食傷"};
+const MP_IND={0:"教育、出版、設計、園藝、醫藥、服裝",1:"文化傳媒、教育、電子科技、餐飲、美容、能源",2:"地產、建築、農業、倉儲、保險、顧問",3:"金融、法律、機械汽車、五金、科技硬件、管理",4:"物流貿易、旅遊、資訊、水務、飲品、流動性高嘅生意"};
+function mpClimate(b){const m=b.pil[1][1],e=b.els,tot=e.reduce((a,x)=>a+x,0)||1;
+  if("亥子丑".includes(m)&&e[1]/tot<.15)return{k:"寒",need:1,t:"生喺冬天而火少，成個盤偏寒，要用火去暖"};
+  if("巳午未".includes(m)&&e[4]/tot<.15)return{k:"燥",need:4,t:"生喺夏天而水少，成個盤偏燥，要用水去潤"};return null}
+function mpSpouse(b,male){
+  const it=mpItems(b),want=male?"財":"官",alt=male?"食":"印";
+  let star=it.filter(x=>x.cat===want);const useAlt=!star.length;if(useAlt)star=it.filter(x=>x.cat===alt);
+  const dz=b.pil[2][1],dzCat=it.find(x=>x.k==="z"&&x.i===2).cat,starCat=useAlt?alt:want;
+  const others=it.filter(x=>x.k==="z"&&x.i!==2),N=[];let good=0,bad=0;
+  const hurts=[];others.forEach(o=>mpZrel(o.ch,dz).forEach(r=>{if(r==="沖"||r==="穿"||r==="刑")hurts.push([o,r]);}));
+  const heIn=others.filter(o=>(MP_LIU[o.ch]===dz||MP_SANHE.some(s=>s.includes(o.ch)&&s.includes(dz)))&&o.cat===starCat);
+  const heOut=others.filter(o=>MP_LIU[o.ch]===dz&&o.cat!==starCat&&!MP_BODY(o.cat));
+  if(dzCat===starCat){N.push(`日支（夫妻宮）${dz}本身就係${male?"妻":"夫"}星，伴侶同你好親近`);good++}
+  if(heIn.length){N.push(`${heIn.map(o=>MP_POS[o.i]+"支"+o.ch).join("、")}嘅${male?"妻":"夫"}星合入夫妻宮，代表對方真心向住你，係穩定嘅組合`);good+=2}
+  if(MP_BODY(dzCat)&&!heIn.length&&dzCat!==starCat)N.push(`夫妻宮坐${dzCat==="祿"?"祿神":dzCat==="印"?"印星":"比劫"}，你喺關係入面好有自己主見，伴侶要識得尊重你嘅空間`);
+  const chuanStar=hurts.filter(([o,r])=>r==="穿"&&o.cat===starCat);
+  if(chuanStar.length){N.push(`夫妻宮同${male?"妻":"夫"}星相穿（${chuanStar.map(([o])=>MP_POS[o.i]+"支"+o.ch).join("、")}），傳統睇法係關係最易受損嘅組合，要特別多溝通、少冷戰`);bad+=3}
+  else if(hurts.length){N.push(`夫妻宮受${hurts.map(([o,r])=>`${MP_POS[o.i]}支${o.ch}${r}`).join("、")}，相處會有磨擦或者聚少離多，受損唔算重就係「有拗撬但行得落去」`);bad+=hurts.length}
+  if(heOut.length){N.push(`夫妻宮同${heOut.map(o=>MP_POS[o.i]+"支"+o.ch).join("、")}合（唔係${male?"妻":"夫"}星），容易有外來因素拉開大家注意力`);bad++}
+  const stemStars=it.filter(x=>x.k==="g"&&x.cat===starCat),bothKinds=new Set(stemStars.map(x=>x.tg)).size>1;
+  if(star.length>=3||bothKinds){N.push(`${male?"妻":"夫"}星${bothKinds?"正偏混雜":"出現多次"}，桃花同選擇都多，揀定一個之後要守得住`);bad++}
+  const riv=stemStars.some(s=>it.some(x=>x.k==="g"&&x.cat==="比"&&Math.abs(x.i-s.i)===1));
+  if(riv){N.push(`比劫貼住${male?"妻":"夫"}星，有「爭」嘅象：可能對方受歡迎、有前度牽連，或者要同人競爭先得到`);bad++}
+  if(MP_MU[star[0]?star[0].el:-1]===dz){N.push(`夫妻宮係${male?"妻":"夫"}星嘅庫，緣份收埋咗，多數要遇到刑沖開庫嘅年份先會定落嚟，偏向遲婚`)}
+  const early=star.some(x=>x.i<=1),late=!early||(male?it.filter(x=>x.i<=1&&x.cat==="比").length>=2:it.filter(x=>x.i<=1&&x.cat==="食").length>=2);
+  N.push(early&&!late?`${male?"妻":"夫"}星喺年月，緣份來得早`:`${male?"妻":"夫"}星${early?"雖然喺年月，但年月":"喺日時"}${early?(male?"比劫重":"食傷重"):""}，偏向晚婚，三十前唔使心急`);
+  if(useAlt)N.unshift(`原局冇${male?"財星":"官殺"}，${male?"以食傷":"以印星"}同夫妻宮代表伴侶`);
+  return{N,good,bad,starCat,dz,star,useAlt}}
+function mpYears(c,span){
+  const b=c.bazi,male=c.p.gender==="M",S=mpSpouse(b,male),now=new Date().getFullYear(),by=+String(c.p.date).slice(0,4),out=[];
+  const dz=b.pil[2][1],stems=b.pil.filter(Boolean).map(x=>x[0]);
+  const heBound=b.pil.some((x,i)=>x&&i!==2&&MP_LIU[x[1]]===dz);
+  const muZ=S.star[0]?MP_MU[S.star[0].el]:null,muIn=muZ&&b.pil.some(x=>x&&x[1]===muZ);
+  for(let y=now;y<=now+(span||12);y++){const age=y-by;if(age<18||age>65)continue;
+    const gz=Solar.fromYmd(y,7,1).getLunar().getYearInGanZhiExact(),g=gz[0],z=gz[1],R=[];
+    const zc=MP_CAT[tenGod(b.dm,ZHI_HIDE[ZHI.indexOf(z)][0])],gc=MP_CAT[tenGod(b.dm,g)];
+    if(zc===S.starCat&&(MP_LIU[z]===dz||(MP_SANHE.some(s=>s.includes(z)&&s.includes(dz))&&z!==dz)))R.push([3,`${male?"妻":"夫"}星${z}合入夫妻宮`]);
+    if(gc===S.starCat&&stems.some(s=>MP_HE5[g]===s))R.push([2,`${male?"妻":"夫"}星${g}透出同命中天干相合`]);
+    if(heBound&&Math.abs(ZHI.indexOf(z)-ZHI.indexOf(dz))===6)R.push([2,"沖開綁住夫妻宮嘅合"]);
+    if(muIn&&Math.abs(ZHI.indexOf(z)-ZHI.indexOf(muZ))===6)R.push([2,`沖開${male?"妻":"夫"}星嘅庫`]);
+    const lu=z===MP_LU[b.dm];
+    out.push({y,age,gz,love:R,lu,test:mpZrel(z,dz).some(r=>r==="穿"||r==="沖")&&!R.length})}
+  return out}
+function mpStudy(b,W){const it=mpItems(b),e=b.els;const ok=W.some(w=>["印","官","食"].includes(w.g)&&!["劫財見財"].includes(w.t));
+  const sci=e[3]+e[4],art=e[0]+e[1];return `${ok?"印、官殺或者食神有做功，讀書考試有底，適合靠學歷同證書加分":"讀書唔係最主要嘅出路，實戰同經驗對你更有用"}；五行${sci>art+1?"金水重，傾向理科、數字、邏輯":art>sci+1?"木火重，傾向文科、語言、創作":"文理平均"}。`}
+function mangNatalMD(c){
+  const b=c.bazi;if(!b||!b.pil||!b.pil[2])return"";const male=c.p.gender==="M";
+  const W=mpWork(b),cl=mpClimate(b),L=[];
+  const main=W.slice().sort((x,y)=>(y.dir==="反")-(x.dir==="反")||(["印","食","官","比","財"].indexOf(x.g)-["印","食","官","比","財"].indexOf(y.g)));
+  let s="## 盲派：你點樣攞到財同權\n盲派唔睇身強身弱，而係睇「做功」：日主、印、祿、比劫係你本身（體），財同官係你要追求嘅嘢（用），日柱時柱係自己（主位），年月係外面（賓位）。體點樣去拎用，就係你一生做事嘅方式。\n\n";
+  if(main.length){const top=main[0],w=MP_WAY[top.g];
+    const nm=x=>`${MP_POS[x.i]}${x.k==="g"?"干":"支"}${x.ch}（${x.tg}）`;
+    s+=`- **主要做功**：${MP_WORK_T[top.t]}，${nm(top.a)}${top.how}${nm(top.c)}。屬於「${w.lv}」型：${w.t}。${top.dir==="反"?"而且係外面嘅體反過嚟為你主位嘅用服務，層次比一般高。":""}\n`;
+    main.slice(1,3).forEach(x=>{s+=`- **另外**：${MP_WORK_T[x.t]}，${nm(x.a)}${x.how}${nm(x.c)}，${MP_WAY[x.g].t.split("，")[0]}。\n`});
+    const u=main.find(x=>x.use);if(u)s+=`- **行業方向**：你追求嘅${u.use.tg}屬${EL[u.use.el]}，可以留意${MP_IND[u.use.el]}。\n`;
+    if(main.some(x=>x.t==="劫財見財")&&main.some(x=>x.g!=="比"))s+="- 有劫財見財夾埋其他做功：賺錢唔可以淨靠一招，要技術同體力一齊落。\n";
+  }else s+="- 原局做功唔明顯，好多嘢要靠大運帶動，所以人生方向會比較多變，每步大運都可以試新嘢。\n";
+  if(cl)s+=`- **寒燥**：${cl.t}，做${MP_IND[cl.need].split("、").slice(0,3).join("、")}一類行業特別有利。\n`;
+  s+=`- **讀書**：${mpStudy(b,W)}`;L.push(s);
+  const S=mpSpouse(b,male);L.push(`## 盲派：夫妻宮同${male?"妻":"夫"}星\n以日支${S.dz}做夫妻宮為主，${male?"財星":"官殺"}做${male?"妻":"夫"}星為輔。\n${S.N.map(x=>"- "+x+"。").join("\n")}\n- 總括：${S.good>S.bad?"宮星有情，婚姻底子好":S.bad>S.good+1?"宮星有損，感情要用心經營，揀對象寧遲莫亂":"有好有唔好，關係要靠兩個人磨合"}。`);
+  const Y=mpYears(c,12),love=Y.filter(x=>x.love.length).sort((a,b)=>b.love.reduce((s,r)=>s+r[0],0)-a.love.reduce((s,r)=>s+r[0],0)).slice(0,4).sort((a,b)=>a.y-b.y),lu=Y.filter(x=>x.lu).slice(0,2);
+  let t="## 盲派應期：感情同收穫年份\n";
+  t+=love.length?love.map(x=>`- **${x.y}（${x.gz}年，${x.age} 歲）**：${x.love.map(r=>r[1]).join("、")}，係拍拖、定落嚟或者結婚嘅好時機。`).join("\n"):"- 未來十二年冇明顯嘅合婚流年，感情順其自然，唔使逼自己。";
+  if(lu.length)t+="\n"+lu.map(x=>`- **${x.y}（${x.gz}年，${x.age} 歲）**：流年行到日主嘅祿神，工作同收入有實際收穫，係落實計劃嘅一年。`).join("\n");
+  L.push(t);return L.join("\n\n")}
+function mangYearMD(c){const b=c.bazi;if(!b||!b.pil||!b.pil[2])return"";const y=mpYears(c,0)[0];if(!y)return"";const R=[];
+  if(y.love.length)R.push(`今年${y.gz}：${y.love.map(r=>r[1]).join("、")}，感情容易有實質進展，單身嘅有機會遇到認真嘅對象，有伴嘅可以傾下一步`);
+  if(y.lu)R.push(`今年行到日主祿神，做嘢有回報，適合落實計劃`);
+  if(y.test)R.push(`今年流年${y.gz[1]}${mpZrel(y.gz[1],b.pil[2][1]).join("、")}夫妻宮，相處容易有磨擦，有事講清楚，唔好冷處理`);
+  return R.length?`## 盲派流年\n${R.map(x=>"- "+x+"。").join("\n")}`:""}
+const MP_RULES=`盲派八字規則（請跟從，但唔好引用書名）：唔睇身強身弱，睇做功。日主、印、祿、比劫係體，財、官殺係用，食傷兩邊都得；日柱時柱係主位（自己），年月係賓位（外面）。體去拎用（合、沖、穿、刑、墓、制）就係做功：用印係智力管理型，食傷生財係技術口才銷售，食傷制殺係管理監察，比劫拎財係親力親為，財生官係受薪升職；外面嘅體為主位嘅用服務層次更高。冇做功嘅字係廢神。婚姻以日支夫妻宮為主，男睇財、女睇官殺為輔：宮星相合有情為好，夫妻宮被穿最傷、沖刑次之，被其他字合走要防外來因素，星多或者正偏混雜桃花多，比劫貼星有爭。婚期看配偶星合入夫妻宮、配偶星天干五合、沖開綁住嘅合或者庫；流年到日主祿神主實際收穫。講嘢要溫和，唔好斷定離婚或者災難。`;
+
 function bzQuickScore(b){if(!b||!b.pil)return null;const dm=ganEl(b.dm),help=e=>e===dm||(e+1)%5===dm;
   const W=[[0,0,8],[1,0,12],[3,0,12],[0,1,4],[1,1,40],[2,1,12],[3,1,12]];let s=0;
   for(const [i,j,w] of W){const ch=b.pil[i]&&b.pil[i][j];if(!ch)continue;const e=j===0?ganEl(ch):ZHI_EL[ZHI.indexOf(ch)];if(help(e))s+=w}
@@ -3417,16 +3551,18 @@ function guaSVG(lines,mv,label,name){return `<figure class="gua"><svg viewBox="0
 let mhMode="time";
 function orMeihua(el){
   el.innerHTML=`<p class="mute" style="font-size:13.5px">梅花易數係宋代邵雍嘅占法：以時間或者數字起卦，得出本卦、互卦、變卦，再睇「體」（代表你）同「用」（代表事情）嘅五行生剋嚟斷吉凶。</p>
-  <div class="seg" role="group" aria-label="起卦方法"><button type="button" data-m="time" aria-pressed="${mhMode==="time"}">時間起卦</button><button type="button" data-m="num" aria-pressed="${mhMode==="num"}">數字起卦</button></div>
+  <div class="seg" role="group" aria-label="起卦方法"><button type="button" data-m="time" aria-pressed="${mhMode==="time"}">時間起卦</button><button type="button" data-m="num" aria-pressed="${mhMode==="num"}">數字起卦</button><button type="button" data-m="tel" aria-pressed="${mhMode==="tel"}">號碼起卦</button></div>
   <label class="f" for="mhc">問咩範疇<select id="mhc">${MH_CAT.map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select></label>
   <label class="f" for="mhq">你嘅問題<input id="mhq" maxlength="200" placeholder="例如：呢份工應唔應該接？"></label>
   ${mhMode==="num"?`<p class="mute" style="font-size:13px">心誠默念問題，第一時間諗到嘅兩個數字（1–999）。</p><div class="grid2"><label class="f" for="mha">第一個數字<input id="mha" type="number" min="1" max="999" inputmode="numeric"></label><label class="f" for="mhb">第二個數字<input id="mhb" type="number" min="1" max="999" inputmode="numeric"></label></div>`:`<p class="mute" style="font-size:13px">用而家嘅農曆年、月、日、時起卦。心中有問題嗰一刻起卦最準。</p>`}
+  ${mhMode==="tel"?`<p class="mute" style="font-size:13px">輸入電話、車牌、門牌或者任何號碼，睇吓呢組數字嘅卦象。前半段數字加埋起上卦，後半段起下卦（單數位時前少後多）。</p><label class="f" for="mht">號碼<input id="mht" inputmode="numeric" maxlength="20" placeholder="例如 98764321"></label>`:""}
   <button class="btn solid" type="button" id="mhGo">起卦</button><div id="mhOut" class="stack"></div><div id="mhAI"></div>`;
   el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mhMode=b.dataset.m;orMeihua(el)});
   $("#mhGo",el).onclick=()=>{
-    let a=0,b=0;if(mhMode==="num"){a=parseInt($("#mha",el).value,10);b=parseInt($("#mhb",el).value,10);if(!(a>0&&b>0)){toastMsg("請輸入兩個數字");return}}
+    let a=0,b=0;if(mhMode==="tel"){const d=($("#mht",el).value||"").replace(/\D/g,"");if(d.length<2){toastMsg("請輸入至少兩位數字");return}const h=Math.floor(d.length/2),sm=x=>[...x].reduce((t,c)=>t+(+c),0);a=sm(d.slice(0,h))||8;b=sm(d.slice(h))||8}
+    if(mhMode==="num"){a=parseInt($("#mha",el).value,10);b=parseInt($("#mhb",el).value,10);if(!(a>0&&b>0)){toastMsg("請輸入兩個數字");return}}
     dailyFree("meihua","梅花易數",()=>{
-      const r=castMeihua(mhMode,a,b),cat=$("#mhc",el).value,q=$("#mhq",el).value.trim();
+      const r=castMeihua(mhMode==="tel"?"num":mhMode,a,b),cat=$("#mhc",el).value,q=$("#mhq",el).value.trim();
       const main=String(r.up)+r.lo,hu=String(r.hu[1])+r.hu[0],bi=String(r.bian[1])+r.bian[0];
       const T=TIYONG[r.key],good=["大吉","吉","小吉"].includes(T[0]);const endGood=["比和","被生","克"].includes(r.end);
       const tiG=BAGUA[r.ti],yG=BAGUA[r.yong];

@@ -380,7 +380,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mu
 .dropzone img{max-height:220px;width:auto;max-width:100%}
 .tcat{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.tcat .mute{font-size:12.5px;margin-right:4px;width:100%}.tcat button{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--mute2);cursor:pointer}.tcat button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .tread{margin-top:22px;display:flex;flex-direction:column;gap:6px}.tread .md h4{font-size:17px;margin:18px 0 6px;font-weight:500}.tread .md p{line-height:1.85;margin:0 0 8px}
-#main,#sheet>.panel,.toast{zoom:var(--fz,1)}html[data-fz="lg"] #main,html[data-fz="xl"] #main{overflow-x:clip}
+#main,#sheet>.panel,#dsheet>.panel,.toast{zoom:var(--fz,1)}html[data-fz="lg"] #main,html[data-fz="xl"] #main{overflow-x:clip}
 .fp-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.fp-btns .btn{display:inline-flex;align-items:center;gap:8px}.fp-btns .ic{width:18px;height:18px}
 .fp-live{margin-top:14px}.fp-view{position:relative;overflow:hidden;border-radius:14px;background:#000;aspect-ratio:3/4;max-height:70vh;margin:0 auto}
 .fp-view video{width:100%;height:100%;object-fit:cover;display:block}.fp-view video.mirror{transform:scaleX(-1)}
@@ -694,6 +694,68 @@ footer.s-foot .brand{color:#b6b1a9;font-size:11.5px}
 .pp-k{font-style:normal;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-right:10px}
 .ar-link{background:none;border:0;padding:0;font:inherit;color:var(--fg);text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
 .ar-link:hover{text-decoration-color:var(--fg)}
+/* 關鍵字摘要 + 詳細頁 */
+.kp{color:var(--fg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--fg) 50%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kp:hover,.kp:focus-visible{text-decoration-color:var(--gold);color:var(--gold3);outline:none}
+.kd{display:flex;flex-direction:column;gap:14px}
+.kd-p{font-size:15.5px;line-height:1.85;color:var(--mute2);margin:0}
+.kd-k{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold3);margin-bottom:2px}
+.kd-all{align-self:flex-start;background:none;border:0;padding:2px 0;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;color:var(--mute);cursor:pointer}
+.kd-full{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.dsheet{z-index:40}
+.dsheet .panel.dt{gap:16px}
+@media (max-width:599px){.dsheet{align-items:stretch}.dsheet .panel.dt{max-height:100dvh;height:100dvh;border-top:0}}
+.dt-kick{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--mute);margin:8px 0 -6px}
+.dt-h{font-family:var(--f-display);font-weight:300;font-size:29px;line-height:1.22}
+.dt-body p{font-size:15px;line-height:1.9;color:var(--mute2);margin:0 0 12px}
+.dt-body h4{font-family:var(--f-display);font-weight:400;font-size:18px;margin:14px 0 6px}
+.dt-body ul{padding-left:18px;color:var(--mute2);line-height:1.85}
+.dt-sub{font-family:var(--f-mono);font-size:10.5px!important;letter-spacing:.16em;color:var(--gold3)!important;text-transform:uppercase;margin:18px 0 4px!important}
+.dt-method{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:22px}
+.dt-fig{margin:0;display:flex;flex-direction:column;gap:10px}
+.dt-ft{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.dt-fig figcaption{font-size:12.5px;color:var(--mute);line-height:1.7}
+.dt-fig .nwheel,.dt-fig svg.wheel,.dt-fig>svg{max-width:340px;width:100%;align-self:center}
+.dt-orbit{width:100%;max-width:330px;align-self:center}
+.dt-orbit .o-r{fill:none;stroke:var(--mute);stroke-width:.7;opacity:.7}
+.dt-orbit .o-h{stroke:var(--line);stroke-width:.6}
+.dt-orbit .o-sh{fill:var(--fg);opacity:.06}
+.dt-orbit .o-n{font-family:var(--f-mono);font-size:9px;fill:var(--mute);text-anchor:middle;dominant-baseline:central}
+.dt-orbit .o-arc{fill:none;stroke:var(--fg);stroke-width:1.6}
+.dt-orbit .o-ah{fill:var(--fg)}
+.dt-orbit .o-asp{stroke:var(--gold);stroke-width:1.2}
+.dt-orbit .o-asp.hard{stroke-dasharray:4 3}
+.dt-orbit .o-pb{fill:var(--bg);stroke:var(--fg);stroke-width:1}
+.dt-orbit .o-pb.nat{stroke:var(--gold)}
+.dt-orbit .o-g{font-size:16px;fill:var(--fg);text-anchor:middle;dominant-baseline:central}
+.dt-orbit .o-l{font-family:var(--f-mono);font-size:9.5px;fill:var(--gold3);text-anchor:middle}
+.dt-tbl{width:100%;border-collapse:collapse;font-size:13px;color:var(--mute2)}
+.dt-tbl th,.dt-tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;font-weight:400}
+.dt-tbl th{color:var(--fg);white-space:nowrap;font-size:12px}
+.dt-tbl.c td,.dt-tbl.c th{text-align:center;line-height:1.4}
+.zwm{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,minmax(66px,auto));border:1px solid var(--line)}
+.zc{border:1px solid var(--line);padding:5px 5px 16px;font-size:11px;display:flex;flex-direction:column;gap:2px;position:relative;min-width:0}
+.zc b{font-weight:500;font-size:11.5px;color:var(--fg)}
+.zc span{color:var(--mute);line-height:1.35;word-break:break-all}
+.zc.on{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.zc.ming b::after{content:" ·命";color:var(--gold3);font-weight:400}
+.zc i{position:absolute;right:4px;bottom:3px;font-style:normal;font-size:9.5px;color:var(--mute);font-family:var(--f-mono)}
+.zc .zt{display:flex;flex-wrap:wrap;gap:2px}
+.zh{font-style:normal;font-size:9.5px;border:1px solid var(--gold);color:var(--gold3);padding:0 3px;line-height:1.5}
+.zh.ji{border-style:dashed}
+.zc.mid{align-items:center;justify-content:center;text-align:center;color:var(--mute);font-family:var(--f-display);font-size:14px;padding:5px}
+.pillars.p5{grid-template-columns:repeat(5,1fr)}
+.pillar.now{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.sysb{display:grid;grid-template-columns:76px 1fr 38px;gap:10px 10px;align-items:center;font-size:12.5px;color:var(--mute2)}
+.sb-t{position:relative;height:6px;background:var(--line)}
+.sb-t::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
+.sb-t i{position:absolute;top:0;bottom:0;background:var(--gold)}
+.sb-t i.neg{background:var(--mute)}
+.dt-cards{display:flex;gap:10px;flex-wrap:wrap}
+.dt-cards figure{margin:0;width:calc(33% - 7px);max-width:140px;display:flex;flex-direction:column;gap:4px}
+.dt-cards img{width:100%;border-radius:6px;border:1px solid var(--line)}
+.dt-cards figcaption{font-size:11.5px;color:var(--mute);text-align:center}
+.dt-clone{overflow-x:auto;pointer-events:none}
 .rd-p{font-size:15.5px;line-height:1.85;color:var(--mute2);font-weight:400}
 .rd-k{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold3);margin-bottom:4px}
 .useful{display:flex;align-items:center;gap:18px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;color:var(--mute)}
@@ -1378,7 +1440,7 @@ function aiBlock(label,taskFn,opts={}){
     if(!canUse(label)){openPaywall(label);return}
     if(opts.local){let t="";try{t=opts.local()}catch(e){console.warn(e)}
       if(t===null)return;
-      if(t){note.hidden=true;out.innerHTML=md(t);btn.textContent="重新整理";if(sid){const a=savedAll();const it=a.find(x=>x.id===sid);if(it){it.text=t.slice(0,6000);store(SAVED_K,a)}}if(opts.onDone)try{opts.onDone(t)}catch(e){}return}}
+      if(t){note.hidden=true;out.innerHTML=digestMD(t,{label,box,viz:opts.viz});btn.textContent="重新整理";if(sid){const a=savedAll();const it=a.find(x=>x.id===sid);if(it){it.text=t.slice(0,6000);store(SAVED_K,a)}}if(opts.onDone)try{opts.onDone(t)}catch(e){}return}}
     const task=typeof taskFn==="function"?taskFn():taskFn; if(task===null)return;
     note.hidden=true;btn.disabled=true;out.innerHTML='<span class="thinking">正在感應中 ⋯</span>';
     const s=await getSample();
@@ -1386,7 +1448,7 @@ function aiBlock(label,taskFn,opts={}){
     try{
       const o={onText:({text})=>{out.innerHTML=md(text)},modelTier:"default"};
       if(opts.images)o.images=opts.images();
-      const {text}=await s(task,o);out.innerHTML=md(text);if(sid){const a=savedAll();const it=a.find(x=>x.id===sid);if(it){it.text=text.slice(0,6000);store(SAVED_K,a)}}if(opts.onDone)try{opts.onDone(text)}catch(e){}
+      const {text}=await s(task,o);out.innerHTML=digestMD(text,{label,box,viz:opts.viz});if(sid){const a=savedAll();const it=a.find(x=>x.id===sid);if(it){it.text=text.slice(0,6000);store(SAVED_K,a)}}if(opts.onDone)try{opts.onDone(text)}catch(e){}
     }catch(e){out.innerHTML=e&&e.text?md(e.text):"";note.hidden=false;note.textContent={not_granted:"你未允許此頁使用 Claude，所以 AI 解讀已隱藏。",signin:"請先登入。",locked:"呢個係會員內容，付款解鎖之後就可以睇。",rate_limited:"請求太頻繁，請稍等一會再試。",images_unavailable:"此環境暫時不能傳送相片。"}[e&&e.code]||"解讀未能完成，請稍後再試。"}
     btn.disabled=false;btn.textContent="重新解讀";
   };
@@ -3363,22 +3425,245 @@ function sixHTML(c,an){
     <p class="six-h">${esc(AREA_HEAD[cls][k])}</p><p class="six-x">${esc(SIX_ADV[k][cls])}${pal&&pal.stars.length?` 本命${pal.name}有${pal.stars.join("、")}：${pal.stars.map(s=>ZW_KW[s]).filter(Boolean)[0]||""}。`:""}</p></button>`}).join("")}</section>`;
 }
 function trRow(tr){return `<div class="tr-row"><div><p class="tr-t">${esc(tr.title)}</p><p class="tr-x">${esc(tr.text)}</p><p class="tr-s">${esc(tr.span)}</p></div>${miniOrbit(tr)}</div>`}
-function openTransit(c,an,i){
-  const tr=an.transits[i];
-  openSheet(`<div class="sh-top"><button class="btn small" type="button" data-close aria-label="返回">${ic("close")}</button><span class="sh-title">行運 · Transit</span><span></span></div>
-   <div style="display:flex;gap:16px;align-items:center">${miniOrbit(tr).replace('class="mini-orbit"','class="mini-orbit big"')}<h3 class="sh-h" style="margin:0">${esc(tr.tp)} ${esc(tr.asp)} 你嘅${esc(tr.np)}</h3></div>
-   <p class="sh-p">${esc(tr.text)}</p>
-   <p class="sh-p">${esc(tr.more||"")}</p>
-   <div class="tr-dz"><div><span>可以做</span><p>${esc(TR_DO[tr.tp][0])}</p></div><div><span>要避免</span><p>${esc(TR_DO[tr.tp][1])}</p></div></div>
-   ${(()=>{const ars=an.areas.filter(a=>a.pts.includes(tr.np));return ars.length?`<p class="mute" style="font-size:13px">影響範疇：${ars.map(a=>a.n).join("、")}</p>`:""})()}
-   <div class="tr-facts"><div><span>開始</span><b>${fmtD(tr.start)}</b></div><div><span>最準</span><b>${fmtD(tr.exact)}</b></div><div><span>結束</span><b>${fmtD(tr.end)}</b></div><div><span>容許度</span><b>${tr.orb.toFixed(1)}°</b></div></div>
-   <p class="mute" style="font-size:13px">行運${tr.tp}喺${SIGNS[Math.floor(tr.tlon/30)]}座 ${(tr.tlon%30).toFixed(0)}°，你本命${tr.np}喺${SIGNS[Math.floor(tr.nlon/30)]}座 ${(tr.nlon%30).toFixed(0)}°。${tr.applying?"相位正在靠近，影響會越來越明顯。":"相位正在離開，影響慢慢減退。"}</p>
-   <div id="trAI"></div>`,sh=>{$("#trAI",sh).appendChild(aiBlock("深入了解呢個行運",()=>prompt(`解讀行運：${tr.tp}${tr.asp}本命${tr.np}（容許度${tr.orb.toFixed(1)}°，${fmtD(tr.start)}至${fmtD(tr.end)}，最準${fmtD(tr.exact)}）。講清楚佢對使用者生活嘅具體影響、要把握同要避免嘅事，再對照紫微今日流日四化：${an.zw?huaSentence(an.zw.daily):""}`,c),{local:()=>localTransit(c,tr)}))});
-}
+function openTransit(c,an,i){trDetail(c,an,an.transits[i])}
 const AREA_IC_SVG={power:'<svg class="ar-ic" viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6Z"/><path d="M12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5Z"/></svg>',
  pressure:'<svg class="ar-ic" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2.5-5 .5 2 1.5 2.5 2.5 2.5C12 8 11 6 12 3Z"/></svg>',
  trouble:'<svg class="ar-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg>'};
 const AREA_IC={power:'<span class="ar-ic" aria-hidden="true">☀️</span>',pressure:'<span class="ar-ic" aria-hidden="true">🌗</span>',trouble:'<span class="ar-ic" aria-hidden="true">🌑</span>'};
+/* ===================== 關鍵字摘要 · 撳入去睇完整分析 =====================
+   每段分析預設只顯示一兩句 summary；關鍵 phrase 加底線，撳落去開一版詳細頁：
+   完整分析 + 「分析方法」（星盤軌道圖、紫微十二宮、八字四柱、相關數據表、牌面等）。 */
+const KP=new Map();let kpN=0;
+function kp(text,fn){const id="k"+(++kpN);KP.set(id,fn);if(KP.size>800)KP.delete(KP.keys().next().value);return `<span class="kp" role="button" tabindex="0" data-kp="${id}">${esc(text)}</span>`}
+function kpFire(e){
+  const t=e.target&&e.target.closest?e.target:null;if(!t)return;
+  if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;
+  const all=t.closest(".kd-all");if(all&&e.type==="click"){const g=all.closest(".kd"),f=g&&g.querySelector(".kd-full");if(f){f.hidden=!f.hidden;all.textContent=f.hidden?"展開全文 ↓":"收埋全文 ↑";all.setAttribute("aria-expanded",String(!f.hidden))}return}
+  const b=t.closest(".kp");if(!b)return;const fn=KP.get(b.dataset.kp);if(!fn)return;
+  e.preventDefault();e.stopPropagation();try{fn()}catch(err){console.warn(err)}}
+document.addEventListener("click",kpFire,true);document.addEventListener("keydown",kpFire,true);
+const GLY={太陽:"☉",月亮:"☽",水星:"☿",金星:"♀",火星:"♂",木星:"♃",土星:"♄",天王星:"♅",海王星:"♆",冥王星:"♇",上升:"AC",天頂:"MC",北交點:"☊",南交點:"☋"};
+const gly=n=>(GLY[n]||n.slice(0,1))+(GLY[n]&&GLY[n].length===1?"︎":"");
+function firstSent(s,max=60){s=String(s||"").replace(/\*\*/g,"").replace(/^[-*•]\s+/,"").trim();const m=s.match(/^[^。！？!?]*[。！？!?」]?/);let t=(m&&m[0].length>3?m[0]:s);if(t.length>max){const i=t.lastIndexOf("，",max);t=(i>10?t.slice(0,i):t.slice(0,max))+"⋯"}return t}
+const paras=t=>String(t||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("");
+
+/* ---- 詳細頁（疊喺所有嘢上面，好似 Co–Star 撳入去嘅一版） ---- */
+function openDetail(o){
+  let sh=$("#dsheet");if(!sh){sh=document.createElement("div");sh.className="sheet dsheet";sh.id="dsheet";sh.hidden=true;document.body.appendChild(sh)}
+  const viz=(o.viz||[]).filter(v=>v&&v.html);
+  sh.innerHTML=`<section class="panel read-sheet dt" role="dialog" aria-modal="true" aria-label="${esc(o.title)}">
+   <div class="sh-top"><button class="btn small" type="button" data-close aria-label="返回">${ic("close")}</button><span class="sh-title">${esc(o.top||"完整分析")}</span><span></span></div>
+   ${o.kicker?`<p class="dt-kick">${esc(o.kicker)}</p>`:""}<h3 class="dt-h">${esc(o.title)}</h3>
+   <div class="dt-body">${o.html||""}</div>
+   ${viz.length?`<div class="dt-method"><p class="kicker">分析方法 · How we read it</p>${viz.map(v=>`<figure class="dt-fig">${v.t?`<p class="dt-ft">${esc(v.t)}</p>`:""}${v.html}${v.cap?`<figcaption>${esc(v.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:""}
+   <div class="dt-extra"></div></section>`;
+  sh.hidden=false;const pn=$(".panel",sh);if(pn)pn.scrollTop=0;
+  sh.onclick=e=>{if(e.target===sh)sh.hidden=true};
+  sh.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{sh.hidden=true});
+  if(o.bind)try{o.bind(sh)}catch(e){console.warn(e)}
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("#dsheet");if(d&&!d.hidden)d.hidden=true}});
+
+/* ---- 圖表：行運軌道圖（地球喺中間，內圈本命、外圈行運，陰影＝行經嘅宮位） ---- */
+function trOrbitSVG(c,tr){
+  const S=320,cx=160,cy=160,R=146,RH=131,RT=112,RN=76,ref=c.asc?c.asc.lon:0,f=n=>n.toFixed(1);
+  const P=(l,r)=>{const t=Math.PI+(l-ref)*Math.PI/180;return [cx+r*Math.cos(t),cy-r*Math.sin(t)]};
+  const cusps=HOUSE_SYS==="placidus"&&c.cusps&&c.asc?c.cusps:[...Array(12)].map((_,i)=>(Math.floor(ref/30)*30+i*30)%360);
+  let s=`<svg class="dt-orbit" viewBox="0 0 ${S} ${S}" role="img" aria-label="${esc(tr.tp+tr.asp+tr.np)}">`;
+  if(tr.th){const a=cusps[tr.th-1],b=cusps[tr.th%12],[x1,y1]=P(a,R),[x2,y2]=P(b,R),large=((b-a+360)%360)>180?1:0;s+=`<path d="M${cx} ${cy} L${f(x1)} ${f(y1)} A${R} ${R} 0 ${large} 0 ${f(x2)} ${f(y2)} Z" class="o-sh"/>`}
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" class="o-r"/><circle cx="${cx}" cy="${cy}" r="${RT}" class="o-r"/><circle cx="${cx}" cy="${cy}" r="${RN}" class="o-r"/>`;
+  cusps.forEach((L,i)=>{const [x1,y1]=P(L,R),[x2,y2]=P(L,26);s+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" class="o-h"/>`;
+    const mid=L+((cusps[(i+1)%12]-L+360)%360)/2,[tx,ty]=P(mid,RH);s+=`<text x="${f(tx)}" y="${f(ty)}" class="o-n">${i+1}</text>`});
+  const ang=(ASPECTS.find(x=>x[1]===tr.asp)||[0])[0];
+  // 行運星喺呢段時間嘅移動（開始 → 結束）
+  try{if(tr.start&&tr.end&&tr.tb!=="Moon"){const a0=lonOf(tr.tb,tr.start),a1=lonOf(tr.tb,tr.end);let d=angDiff(a1,a0);if(Math.abs(d)>2){const [x1,y1]=P(a0,RT+9),[x2,y2]=P(a1,RT+9);s+=`<path d="M${f(x1)} ${f(y1)} A${RT+9} ${RT+9} 0 ${Math.abs(d)>180?1:0} ${d>0?0:1} ${f(x2)} ${f(y2)}" class="o-arc" marker-end="url(#oa)"/>`}}}catch(e){}
+  const [tx,ty]=P(tr.tlon,RT),[nx,ny]=P(tr.nlon,RN);
+  s+=`<defs><marker id="oa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="o-ah"/></marker><radialGradient id="oe" cx=".35" cy=".35"><stop offset="0" stop-color="#9fb4d8"/><stop offset="1" stop-color="#2b3550"/></radialGradient></defs>`;
+  s+=`<line x1="${f(tx)}" y1="${f(ty)}" x2="${f(nx)}" y2="${f(ny)}" class="o-asp${tr.cls==="hard"?" hard":""}"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="18" fill="url(#oe)"/>`;
+  s+=`<circle cx="${f(tx)}" cy="${f(ty)}" r="11" class="o-pb"/><text x="${f(tx)}" y="${f(ty)}" class="o-g">${gly(tr.tp)}</text>`;
+  s+=`<circle cx="${f(nx)}" cy="${f(ny)}" r="11" class="o-pb nat"/><text x="${f(nx)}" y="${f(ny)}" class="o-g">${gly(tr.np)}</text>`;
+  const [lx,ly]=P((tr.tlon+tr.nlon)/2+(Math.abs(tr.tlon-tr.nlon)>180?180:0),(RT+RN)/2-6);
+  s+=`<text x="${f(lx)}" y="${f(ly)}" class="o-l">${esc(tr.asp)} ${ang}°</text></svg>`;
+  return s;
+}
+function trFacts(c,tr){
+  const sg=l=>`${SIGNS[Math.floor(l/30)]}座 ${(l%30).toFixed(0)}°`;
+  return `<div class="tr-facts"><div><span>開始</span><b>${fmtD(tr.start)}</b></div><div><span>最準</span><b>${fmtD(tr.exact)}</b></div><div><span>結束</span><b>${fmtD(tr.end)}</b></div><div><span>容許度</span><b>${tr.orb.toFixed(1)}°</b></div></div>
+  <table class="dt-tbl"><tbody><tr><th>行運${esc(tr.tp)}</th><td>${sg(tr.tlon)} · 第${tr.th||houseOf(c,tr.tlon)}宮</td></tr><tr><th>本命${esc(tr.np)}</th><td>${sg(tr.nlon)} · 第${tr.nh||houseOf(c,tr.nlon)}宮</td></tr><tr><th>相位</th><td>${esc(tr.asp)}（${(ASPECTS.find(x=>x[1]===tr.asp)||[0])[0]}°）· ${tr.cls==="soft"?"和諧":tr.cls==="hard"?"張力":"疊加"} · ${tr.applying?"入相中":"出相中"}</td></tr></tbody></table>`;
+}
+/* ---- 紫微十二宮（簡版，高亮相關宮位，標出四化） ---- */
+const HUA_LB={流日:"日",流月:"月",流年:"年",大限:"限",本命:"本"};
+function zwMini(z,o={}){
+  if(!z||!z.palaces)return "";const pos={5:[1,1],6:[1,2],7:[1,3],8:[1,4],4:[2,1],9:[2,4],3:[3,1],10:[3,4],2:[4,1],1:[4,2],0:[4,3],11:[4,4]};
+  const nm=s=>String(s||"").replace("宮","").replace("僕役","交友");const hl=(o.hl||[]).map(nm);
+  let h=`<div class="zwm">`;
+  for(let b=0;b<12;b++){const p=z.palaces[b];if(!p)continue;const [r,cc]=pos[b];
+    const st=[...(p.stars||[]),...(p.minor||[])];
+    const tags=(o.hua||[]).filter(x=>st.includes(x.star)).map(x=>`<em class="zh${x.h==="忌"?" ji":""}">${esc(HUA_LB[x.label]||"")}${esc(x.star)}${x.h}</em>`).join("");
+    h+=`<div class="zc${hl.includes(nm(p.name))?" on":""}${b===z.ming&&nm(p.name)!=="命"?" ming":""}" style="grid-row:${r};grid-column:${cc}"><b>${esc(nm(p.name))}</b><span>${esc((p.stars||[]).join(" ")||"空宮")}</span>${tags?`<span class="zt">${tags}</span>`:""}<i>${esc(p.stem||"")}${ZHI[b]}</i></div>`}
+  return h+`<div class="zc mid" style="grid-row:2/4;grid-column:2/4">${o.mid||"紫微斗數<br>十二宮"}</div></div>`;
+}
+function zwHuaTable(zw){
+  if(!zw)return "";const Ls=[zw.daily,zw.monthly,zw.yearly,zw.decadal].filter(Boolean);
+  return `<table class="dt-tbl c"><thead><tr><th></th>${HUA.map(h=>`<th>化${h}</th>`).join("")}</tr></thead><tbody>${Ls.map(L=>`<tr><th>${esc(L.label)}<br><span class="mute">${esc((L.stem||"")+(L.branch||""))}</span></th>${HUA.map(h=>{const x=L.hua.find(y=>y.h===h);return `<td>${x?`${esc(x.star)}<br><span class="mute">→${esc(x.pal)}</span>`:"—"}</td>`}).join("")}</tr>`).join("")}</tbody></table>`;
+}
+/* ---- 八字四柱 + 今日 ---- */
+function pillarsViz(c,bz){
+  const b=c.bazi;if(!b||!b.pil)return "";const lb=["年柱","月柱","日柱","時柱"];
+  const cell=(l,x,dm,cls)=>`<div class="pillar ${cls||""}"><span class="lbl">${l}</span>${x?`<span class="tg">${dm?"日主":tenGod(b.dm,x[0])}</span><span class="g">${x[0]}</span><span class="g">${x[1]}</span><span class="tg">${tenGod(b.dm,ZHI_MAIN[ZHI.indexOf(x[1])])}</span>`:`<span class="g mute">—</span><span class="tg">時間不詳</span>`}</div>`;
+  return `<div class="pillars${bz?" p5":""}">${b.pil.map((x,i)=>cell(lb[i],x,i===2,i===2?"dm":"")).join("")}${bz?cell("今日",bz.dgz,false,"now"):""}</div><p class="bz-sum mono">日主 ${b.dm}${EL[ganEl(b.dm)]} · ${b.strong?"身強":"身弱"} · ${esc(b.geju||"")}</p>`;
+}
+function bzLayerTable(bz){
+  if(!bz)return "";const order=["大運","流年","流月","流日干","流日支"];
+  const Ls=order.map(k=>bz.layers.find(x=>x.label===k)).filter(Boolean);
+  return `<table class="dt-tbl"><thead><tr><th>層次</th><th>干支</th><th>十神</th><th>五行</th><th>對你</th></tr></thead><tbody>${Ls.map(L=>`<tr><td>${esc(L.label.replace("流日干","流日天干").replace("流日支","流日地支"))}</td><td>${esc(L.g)}</td><td>${esc(L.tg)}</td><td>${EL[L.el]}</td><td>${L.fav>0?"喜用":L.fav<0?"忌神":"中性"}</td></tr>`).join("")}</tbody></table>`;
+}
+/* ---- 四個系統點睇呢個範疇 ---- */
+function sysBars(a){
+  if(!a||!a.sys)return "";const N={w:"西洋行運",zw:"紫微流曜",bz:"八字流運",nat:"本命格局"};
+  return `<div class="sysb">${Object.entries(N).map(([k,n])=>{const v=Math.max(-1,Math.min(1,a.sys[k]||0));return `<span>${n}</span><span class="sb-t"><i style="${v>=0?`left:50%;width:${v*50}%`:`left:${50+v*50}%;width:${-v*50}%`}" class="${v<0?"neg":""}"></i></span><span class="mono">${v>0?"+":""}${Math.round(v*100)}</span>`}).join("")}</div>`;
+}
+function areaSources(a){
+  const rows=[];
+  for(const t of a.trs.slice(0,3))rows.push(["西洋",`${t.tp}${t.asp}你嘅${t.np}`]);
+  for(const h of a.hua.slice(0,3))rows.push(["紫微",`${h.label}${h.star}化${h.h}入${h.pal}`]);
+  for(const L of (a.bz||[]).slice(0,2))rows.push(["八字",`${L.label}${L.g}＝${L.tg}${L.fav>0?"（喜用）":L.fav<0?"（忌神）":""}`]);
+  for(const w of a.why.slice(0,3))rows.push(["其他",w]);
+  for(const p of (a.pats||[]).slice(0,1))rows.push(["格局",`「${p.n}」`]);
+  return rows.length?`<table class="dt-tbl"><tbody>${rows.map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>`:"";
+}
+
+/* ---- 詳細頁：行運／八字／紫微／範疇／月亮 ---- */
+function trDetail(c,an,tr,ctx){
+  const dz=TR_DO[tr.tp]?`<div class="tr-dz"><div><span>可以做</span><p>${esc(TR_DO[tr.tp][0])}</p></div><div><span>要避免</span><p>${esc(TR_DO[tr.tp][1])}</p></div></div>`:"";
+  openDetail({top:"行運 · Transit",kicker:tr.start&&tr.end?`${fmtD(tr.start)} – ${fmtD(tr.end)}${tr.exact?` · 最準 ${fmtD(tr.exact)}`:""}`:tr.span,title:`${tr.tp}${tr.asp}你嘅${tr.np}`,
+    html:`${TR_DEEP[tr.tp]?`<p>${esc(TR_DEEP[tr.tp][tr.cls])}</p>`:""}<p>${esc(tr.text)}</p><p>${esc(tr.more||"")}</p>${dz}${ctx?`<p class="dt-sub">放返入今日嚟睇</p>${paras(ctx)}`:""}`,
+    viz:[{t:"行運軌道圖",html:trOrbitSVG(c,tr),cap:`中間係地球。內圈係你出生嗰刻嘅${tr.np}，外圈係而家行緊嘅${tr.tp}，箭咀係佢呢段時間嘅走向；陰影係${tr.tp}而家行經嘅第${tr.th||"?"}宮，1–12 係你嘅宮位。`},
+      {t:"相位數據",html:trFacts(c,tr),cap:"相位按真實星曆計，容許度（orb）越細，影響越強；入相中代表影響越嚟越明顯。"}],
+    bind:sh=>{$(".dt-extra",sh).appendChild(aiBlock("深入了解呢個行運",()=>prompt(`解讀行運：${tr.tp}${tr.asp}本命${tr.np}（容許度${tr.orb.toFixed(1)}°，${fmtD(tr.start)}至${fmtD(tr.end)}，最準${fmtD(tr.exact)}）。講清楚佢對使用者生活嘅具體影響、要把握同要避免嘅事，再對照紫微今日流日四化：${an&&an.zw?huaSentence(an.zw.daily):""}`,c),{local:()=>localTransit(c,tr)}))}});
+}
+function bzDetail(c,an,L,ctx,title){
+  const bz=an.bz;if(!bz)return;L=L||bz.layers.find(x=>x.label==="流日干");const T=L?TG[L.tg]:null;
+  const rel=[bz.dayHe&&`今日地支${bz.dgz[1]}同你日支${c.bazi.pil[2][1]}六合：人緣同感情加分，好多嘢唔使講出口對方都明。`,bz.dayClash&&`今日地支${bz.dgz[1]}沖你日支${c.bazi.pil[2][1]}：同最親近嘅人容易一言不合，講嘢慢半拍。`,bz.dayXing&&`今日地支同你日支相刑：做事容易卡住，慢慢嚟。`,bz.dayHai&&`今日地支同你日支相害：小心人際誤會。`,bz.ganHe&&`今日天干${bz.dgz[0]}同你日主${c.bazi.dm}相合：有人主動靠近你。`,c.bazi&&bz.dgz[1]===MP_LU[c.bazi.dm]&&`今日行到你日主${c.bazi.dm}嘅祿位（${bz.dgz[1]}）：付出會見到實際回報。`].filter(Boolean);
+  openDetail({top:"八字 · 四柱",kicker:`${bz.dgz}日 · 你嘅日主 ${c.bazi.dm}`,title:title||(T?`「${T.kw}」嘅一日`:"今日同你日柱嘅關係"),
+    html:`${L&&T?`<p>今日${bz.dgz}日，天干${L.g}對你日主${c.bazi.dm}嚟講係「${L.tg}」。${esc(T.head)}</p><p>${esc(bzSentence(bz,"流日干"))}${esc(T.life||"")}</p>`:""}${rel.map(x=>`<p>${esc(x)}</p>`).join("")}${ctx?`<p class="dt-sub">放返入今日嚟睇</p>${paras(ctx)}`:""}`,
+    viz:[{t:"你嘅四柱 + 今日",html:pillarsViz(c,bz),cap:"上面細字係十神：每個天干地支同你日主（日柱天干）嘅關係。最右一柱係今日。"},
+      {t:"大運 · 流年 · 流月 · 流日",html:bzLayerTable(bz),cap:"喜用／忌神按子平月令格局同扶抑計出嚟；層次越近（流日）影響越即時，大運就係十年嘅底色。"}]});
+}
+function zwDetail(c,an,h,ctx){
+  const zw=an.zw;if(!zw)return;
+  openDetail({top:"紫微斗數",kicker:`${h.label||"流日"} ${zw.daily.stem}${zw.daily.branch} · 四化飛星`,title:`${h.star}化${h.h}入${h.pal}`,
+    html:`<p>${esc(h.star)}化${h.h}，飛入你本命嘅${esc(h.pal)}${h.pal.endsWith("宮")?"":"宮"}：${esc(PAL_MEAN[h.pal]||h.pal)}會帶住${esc(HUA_MEAN[h.h])}。</p><p>${esc(huaSentence(zw.daily))}</p>${ctx?`<p class="dt-sub">放返入今日嚟睇</p>${paras(ctx)}`:""}`,
+    viz:[{t:"你嘅紫微十二宮",html:zwMini(c.ziwei,{hl:[h.pal,zw.daily.ming],hua:zw.daily.hua.map(x=>({...x,label:"流日"})),mid:`流日<br>${esc(zw.daily.stem+zw.daily.branch)}`}),cap:`金色係今日相關嘅宮位；方框係今日流日四化落點（虛線＝化忌）。`},
+      {t:"四化一覽",html:zwHuaTable(zw),cap:"流日天干令四粒星化祿、權、科、忌，飛入唔同宮位；按中州派四化。"}]});
+}
+function areaDetail(c,an,k,ctx,title){
+  const a=an.areas.find(x=>x.k===k);if(!a)return;const cls=areaCls(an,a);
+  openDetail({top:`${a.n} · ${a.en}`,kicker:`${ymd(an.date)} · ${a.lvl||""}`,title:title||AREA_HEAD[cls][a.k],
+    html:`${ctx?paras(ctx):""}<p class="dt-sub">點解咁講</p><p>${esc(areaText(a,cls))}</p>${SIX_ADV[a.k]?`<p>${esc(SIX_ADV[a.k][cls])}</p>`:""}`,
+    viz:[{t:"四個系統點睇",html:sysBars(a),cap:"每個系統分開計，再同你自己平時比較；正數＝順，負數＝有阻力。"},
+      {t:"訊號來源",html:areaSources(a)},
+      a.trs[0]?{t:"最主要嘅行運",html:trOrbitSVG(c,a.trs[0]),cap:`${a.trs[0].tp}${a.trs[0].asp}你嘅${a.trs[0].np}`}:null,
+      c.ziwei&&a.pal?{t:"相關宮位",html:zwMini(c.ziwei,{hl:a.pal,hua:a.hua}),cap:"金色係呢個範疇對應嘅宮位，方框係落喺度嘅四化。"}:null],
+    bind:sh=>{$(".dt-extra",sh).appendChild(aiBlock(`深入了解「${a.n}」`,()=>prompt(`詳細分析使用者今日（${ymd(an.date)}）「${a.n}」範疇。已計算嘅事實：${areaText(a,cls)} 請結合西洋行運同紫微斗數，分「現況」「點解」「點做」三段，具體、溫柔但直接。`,c),{local:()=>localArea(c,an,a)}))}});
+}
+function moonDetail(c,an,ctx){
+  const m=an.tpos["月亮"];if(!m)return;
+  openDetail({top:"月亮 · Moon",kicker:`${ymd(an.date)} · 月亮喺${m.sign}座`,title:`月亮行經你第${m.house}宮`,
+    html:`<p>月亮大約兩日半換一個星座，佢行到邊個宮位，你嘅情緒同注意力就會自然飄去嗰度。今日佢喺你第${m.house}宮（${HOUSE_THEME[m.house-1]}），所以${esc(MOON_FEEL[m.house-1])}。</p>${ctx?paras(ctx):""}`,
+    viz:[{t:"你嘅星盤 + 今日月亮",html:wheelSVG(c,m.lon),cap:"月亮符號係今日月亮嘅位置，其他係你出生嗰刻嘅行星。"}]});
+}
+
+/* ---- 今日：四段 summary，每段一兩句，關鍵字撳入去 ---- */
+function todayDigest(c,an){
+  const full=todayChat(c,an).split("\n\n");
+  const tp=an.tpos,t1=an.top&&an.top.tb!=="Moon"?an.top:null;
+  const L=an.bz&&an.bz.layers.find(x=>x.label==="流日干"),T=L?TG[L.tg]:null,A=k=>an.areas.find(a=>a.k===k);
+  const key=a=>!a?null:a.lvl==="旺"?"power":a.lvl==="忌"?"trouble":a.lvl==="煩"?"pressure":null;
+  const hua=an.zw?an.zw.daily.hua:[],hu=(h,pals)=>hua.find(x=>x.h===h&&pals.includes(x.pal));
+  const day=Math.floor(+an.date/864e5),pick=a=>a[day%a.length];
+  const out=[];
+  {let s=`${esc(pick(DAY_OPEN[an.level]||DAY_OPEN.平))}。`;
+    if(t1)s+=`最明顯嘅係${kp(`${t1.tp}${t1.asp}你嘅${t1.np}`,()=>trDetail(c,an,t1,full[0]))}：${esc(firstSent(TR_DEEP[t1.tp][t1.cls],34))}`;
+    if(T)s+=`八字上係${kp(`「${T.kw}」嘅一日`,()=>bzDetail(c,an,L,full[0]))}。`;
+    out.push({k:"今日",h:s})}
+  {const lv=A("love"),g=hu("祿",["夫妻","交友","子女"]),b=hu("忌",["夫妻","交友","子女"]),hh=g||b;
+    let s=`${kp("感情同人際",()=>areaDetail(c,an,"love",full[1],"感情同人際"))}：${esc(firstSent(lv&&key(lv)?SIX_ADV.love[key(lv)]:AREA_FLAT.love,40))}`;
+    if(hh)s+=`今日${kp(`${hh.star}化${hh.h}入${hh.pal}`,()=>zwDetail(c,an,{...hh,label:"流日"},full[1]))}，${hh.h==="祿"?"主動會有好回應。":"唔好放大一句說話。"}`;
+    else if(an.bz&&(an.bz.dayHe||an.bz.dayClash))s+=`今日${kp(an.bz.dayHe?"日支六合":"日支相沖",()=>bzDetail(c,an,null,full[1],an.bz.dayHe?"今日同你日支六合":"今日沖你日支"))}，${an.bz.dayHe?"默契特別好。":"講嘢慢半拍。"}`;
+    out.push({k:"感情",h:s})}
+  {const w=A("work"),m=A("money"),g=hu("祿",["官祿","財帛","田宅"]),b=hu("忌",["官祿","財帛","田宅"]),hh=g||b;
+    let s=`${kp("工作",()=>areaDetail(c,an,"work",full[2],"工作同錢財"))}：${esc(firstSent(w&&key(w)?SIX_ADV.work[key(w)]:"按部就班就得。",30))}${kp("錢財",()=>areaDetail(c,an,"money",full[2],"工作同錢財"))}：${esc(firstSent(m&&key(m)?SIX_ADV.money[key(m)]:"平平穩穩，照計劃使就得。",30))}`;
+    if(hh)s+=`今日${kp(`${hh.star}化${hh.h}入${hh.pal}`,()=>zwDetail(c,an,{...hh,label:"流日"},full[2]))}，${hh.h==="祿"?"有機會就把握。":"推唔郁就唔好硬嚟。"}`;
+    else if(c.bazi&&an.bz&&an.bz.dgz[1]===MP_LU[c.bazi.dm])s+=`今日行到${kp("八字祿位",()=>bzDetail(c,an,null,full[2],"今日行到你嘅祿位"))}，付出會見到回報。`;
+    out.push({k:"工作",h:s})}
+  {const mh=tp["月亮"].house;let s=`情緒上，${kp(`月亮行經你第${mh}宮`,()=>moonDetail(c,an,full[3]))}，${esc(MOON_FEEL[mh-1])}。`;
+    if(T)s+=`今日宜${esc(T.yi[0])}，忌${esc(T.ji[0])}。`;
+    out.push({k:"身心",h:s})}
+  return out;
+}
+
+/* ---- 通用：將一份長報告（## 分段）變成 summary + 關鍵字 ---- */
+const ZW_STARS="紫微|天機|太陽|武曲|天同|廉貞|天府|太陰|貪狼|巨門|天相|天梁|七殺|破軍|文昌|文曲|左輔|右弼";
+const PLN="太陽|月亮|水星|金星|火星|木星|土星|天王星|海王星|冥王星";
+const KEY_RE=new RegExp(`((?:${ZW_STARS})化[祿權科忌](?:入|飛入)?(?:命宮|兄弟|夫妻|子女|財帛|疾厄|遷移|交友|官祿|田宅|福德|父母)?|(?:${PLN})(?:合|沖|刑|拱|六合)(?:你嘅)?(?:本命)?(?:${PLN}|上升|天頂)|(?:${PLN})(?:而家)?(?:喺|行經|走到|過|入)(?:你)?(?:嘅)?(?:本命)?第[一二三四五六七八九十\\d]{1,2}宮|[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥](?:大運|大限|流年|流月)|「[^」]{2,12}」)`);
+const ORACLE_RE=/牌|卦|符文|Odu|神明|雷諾曼|夢|面相|手相|奇門|卜卦|旗/;
+function mdSections(text){
+  const secs=[];let cur={h:"",lines:[]};
+  for(const raw of String(text||"").split("\n")){const m=raw.trim().match(/^#{1,4}\s+(.*)$/);
+    if(m){if(cur.h||cur.lines.some(l=>l.trim()))secs.push(cur);cur={h:m[1].replace(/\*\*/g,"").trim(),lines:[]}}else cur.lines.push(raw)}
+  if(cur.h||cur.lines.some(l=>l.trim()))secs.push(cur);return secs;
+}
+function autoViz(o,title,text){
+  const v=[],all=title+" "+text;
+  if(o.viz){try{const r=o.viz(title,text);if(r)return [].concat(r)}catch(e){}}
+  if(o.oracle){const root=(o.box&&(o.box.closest(".panel")||o.box.closest("section")||$("#main")))||$("#main");
+    if(root){const imgs=[...root.querySelectorAll("img[alt]")].filter(i=>!(o.box&&o.box.contains(i))&&i.alt&&all.includes(i.alt)).slice(0,4);
+      if(imgs.length)v.push({t:"你抽到嘅",html:`<div class="dt-cards">${imgs.map(i=>`<figure><img src="${esc(i.getAttribute("src"))}" alt="${esc(i.alt)}"><figcaption>${esc(i.alt)}</figcaption></figure>`).join("")}</div>`});
+      else{const g=[...root.querySelectorAll(".gua-row,.gua,.hz-wheel,.qm-grid,.hz-tbl,.rune-row,.spread")].find(x=>!(o.box&&o.box.contains(x)));if(g)v.push({t:"你嘅盤面",html:`<div class="dt-clone">${g.outerHTML}</div>`})}}
+    return v}
+  const c=o.chart||chart;if(!c)return v;
+  if(/化[祿權科忌]|紫微|大限|命宮|夫妻|官祿|財帛|遷移|福德|田宅|疾厄/.test(all)&&c.ziwei){const pals=["命宮","兄弟","夫妻","子女","財帛","疾厄","遷移","交友","官祿","田宅","福德","父母"].filter(p=>all.includes(p.replace("宮","")));
+    const hua=[];const re=new RegExp(`(${ZW_STARS})化([祿權科忌])`,"g");let m;while((m=re.exec(all))&&hua.length<6)hua.push({star:m[1],h:m[2],label:""});
+    v.push({t:"紫微斗數十二宮",html:zwMini(c.ziwei,{hl:pals,hua}),cap:"金色係呢段提到嘅宮位，方框係提到嘅四化。"})}
+  if(/八字|日主|大運|十神|正財|偏財|正官|食神|傷官|比肩|劫財|正印|偏印|喜用|忌神/.test(all)&&c.bazi)v.push({t:"你嘅四柱八字",html:pillarsViz(c,null),cap:"細字係十神：每柱同你日主嘅關係。"});
+  if(new RegExp(`行運|相位|上升|天頂|星座|(?:${PLN})`).test(all)&&c.asc&&v.length<2)v.push({t:"你嘅出生星盤",html:natalWheel(c),cap:"實線係和諧相位，虛線係張力相位。"});
+  return v;
+}
+function digestMD(text,o={}){
+  text=String(text||"");const secs=mdSections(text);
+  if(text.replace(/\s/g,"").length<170)return md(text);
+  const label=o.label||"完整分析";o={...o,oracle:o.oracle!=null?o.oracle:ORACLE_RE.test(label)};
+  const open=(title,body)=>()=>openDetail({top:label,kicker:o.kicker||"",title,html:md(body),viz:autoViz(o,title,body)});
+  const P=[];
+  for(const sec of secs){
+    const body=sec.lines.join("\n").trim();if(!body&&!sec.h)continue;
+    const lines=body.split("\n").map(x=>x.trim()).filter(Boolean);
+    const leads=lines.map(l=>l.match(/^(?:[-*•]\s+)?\*\*(.+?)\*\*[：:　\s]*(.*)$/)).filter(Boolean);
+    let h="";
+    if(leads.length>=2){
+      const L=m=>m[1].replace(/[：:]$/,""),op=m=>open(L(m),`${sec.h?`## ${sec.h}\n`:""}**${m[1]}** ${m[2]}`);
+      const rest=lines.filter(l=>!/^(?:[-*•]\s+)?\*\*/.test(l));
+      h=(sec.h?`<span class="kd-k">${esc(sec.h)}</span>`:"")+(rest.length?`${esc(firstSent(rest[0],34))} `:"")+`${kp(L(leads[0]),op(leads[0]))}${leads[0][2]?`：${esc(firstSent(leads[0][2],rest.length?22:30))}`:""}`;
+      const more=leads.slice(1,4).map(m=>kp(L(m),op(m)));
+      if(more.length)h+=`仲有${more.join("、")}${leads.length>4?`等 ${kp((leads.length-1)+" 項",open(sec.h||label,body))}`:""}。`;
+    }else{
+      const first=(lines[0]||"").replace(/^[-*•]\s+/,"");let sent=firstSent(first,64);
+      const bold=first.match(/\*\*(.+?)\*\*/);let ph=bold&&sent.includes(bold[1])?bold[1]:null;
+      if(!ph){const m=sent.match(KEY_RE);if(m)ph=m[1]}
+      const ttl=sec.h||(ph?ph.replace(/[「」]/g,""):label);
+      if(ph){const i=sent.indexOf(ph);h=`${esc(sent.slice(0,i))}${kp(ph,open(sec.h?sec.h:ph.replace(/[「」]/g,""),body))}${esc(sent.slice(i+ph.length))}`;if(sec.h&&!/^你嘅問題$/.test(sec.h))h=`<span class="kd-k">${esc(sec.h)}</span>`+h}
+      else if(sec.h)h=`${kp(sec.h,open(sec.h,body))}：${esc(sent)}`;
+      else{const cl=sent.match(/^([^，。]{3,14})，/);h=cl?`${kp(cl[1],open(ttl,body))}${esc(sent.slice(cl[1].length))}`:`${esc(sent)} ${kp("睇完整分析",open(ttl,body))}`}
+    }
+    P.push({h,sec,body});
+  }
+  const CAP=8,shown=P.slice(0,CAP),extra=P.slice(CAP);
+  const tail=extra.length?`<p class="kd-p"><span class="kd-k">其他分析</span>${extra.map(x=>kp(x.sec.h||"其餘部分",open(x.sec.h||label,x.body))).join("、")}</p>`:"";
+  return `<div class="kd">${shown.map(x=>`<p class="kd-p">${x.h}</p>`).join("")}${tail}<button type="button" class="kd-all" aria-expanded="false">展開全文 ↓</button><div class="kd-full" hidden>${md(text)}</div></div>`;
+}
+
 let viewOffset=0;
 let insightTab="essence";
 function renderToday(el){
@@ -3418,7 +3703,7 @@ function renderToday(el){
       ${an.trouble.length?`<li>${AREA_IC.trouble}<span><em class="pp-k">Avoid · 忌</em>${linkA(an.trouble)}</span></li>`:""}
       ${!an.power.length&&!an.pressure.length&&!an.trouble.length?`<li>${AREA_IC.pressure}<span><em class="pp-k">Steady · 平</em>今日各方面都平穩</span></li>`:""}
     </ul>
-    ${paras.filter(p=>p.k==="今日").map(p=>p.t.split("\n\n").map((x,i)=>`<p class="rd-p">${i?"":`<span class="rd-k">${p.k}</span>`}${esc(x)}</p>`).join("")).join("")}
+    <div class="kd rd-kd">${todayDigest(chart,an).map((p,i)=>`<p class="rd-p">${i?"":`<span class="rd-k">今日</span>`}${p.h}</p>`).join("")}<button type="button" class="kd-all" aria-expanded="false">展開全文 ↓</button><div class="kd-full" hidden>${paras.filter(p=>p.k==="今日").map(p=>p.t.split("\n\n").map(x=>`<p class="rd-p">${esc(x)}</p>`).join("")).join("")}</div></div>
   </section>`:"";
   const transitHTML=an?`<section class="transits"><p class="kicker">Transits · 行運</p><p class="mute" style="font-size:13px;margin-top:6px">今日真實行星位置對你本命盤形成嘅相位，按影響力排序。</p>
     ${showTr.map(([t,i])=>`<button type="button" class="tr-row" data-ti="${i}"><div><p class="tr-t">${esc(t.title)}</p><p class="tr-x">${esc(t.text)} ${esc(t.more||"")}</p><p class="tr-s">${esc(t.span)}${t.end?` · ${fmtD(t.start)}–${fmtD(t.end)}`:""}</p><span class="tr-more">詳情 ${ic("arrow")}</span></div>${miniOrbit(t)}</button>`).join("")}</section>`:"";
@@ -3473,7 +3758,7 @@ function renderForecast(el){
   <div id="fcBody" class="stack" style="gap:24px"></div>`;
   el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{fcTab=b.dataset.k;store("xuanjing.fc",fcTab);renderForecast(el)});
   const body=$("#fcBody",el);({week:fcWeek,month:fcMonth,year:fcYear,decade:fcDecade})[fcTab](body);
-  const ovK={month:"今個月",decade:"呢段人生"}[fcTab];if(ovK){try{const an=analyzeDay(chart,new Date()),p=an&&readingParas(chart,an).find(x=>x.k===ovK);if(p){const s=document.createElement("section");s.className="reading fc-ov";const tx=isSol()?p.t:p.t.split("。")[0]+"。⋯";s.innerHTML=`<p class="rd-p"><span class="rd-k">${p.k}</span>${esc(tx)}</p>`;body.prepend(s)}}catch(e){console.warn(e)}}
+  const ovK={month:"今個月",decade:"呢段人生"}[fcTab];if(ovK){try{const an=analyzeDay(chart,new Date()),p=an&&readingParas(chart,an).find(x=>x.k===ovK);if(p){const s=document.createElement("section");s.className="reading fc-ov";const tx=isSol()?p.t:p.t.split("。")[0]+"。⋯";s.innerHTML=isSol()?`<span class="rd-k">${p.k}</span>${digestMD(p.t,{label:p.k})}`:`<p class="rd-p"><span class="rd-k">${p.k}</span>${esc(tx)}</p>`;body.prepend(s)}}catch(e){console.warn(e)}}
   if(fcTab!=="week")lockPreview(body,{month:"你未來一個月嘅運勢",year:"你未來一年嘅運勢",decade:"你未來十年嘅人生走勢"}[fcTab]);
 }
 function fcWeek(el){
@@ -5174,7 +5459,7 @@ function renderMe(el){
     body.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>{const x=savedAll().find(y=>y.id===b.dataset.sv);if(!x)return;
       openSheet(`<div class="sh-top"><button class="btn small" type="button" data-close aria-label="返回">${ic("close")}</button><span class="sh-title">${esc(x.kind)} · ${esc(x.date)}</span><span></span></div>
       ${x.q?`<p class="kicker">你嘅問題</p><p class="sh-p" style="color:var(--fg)">${esc(x.q)}</p>`:""}<p class="kicker">${esc(x.title||"結果")}</p><p class="sh-p" style="color:var(--fg)">${esc(x.result||"")}</p>
-      ${x.text?`<p class="kicker">解讀</p><div class="ai-out">${md(x.text)}</div>`:""}<button class="btn small" type="button" id="svDel" style="align-self:flex-start">${HEART} 取消收藏</button>`,sh=>{$("#svDel",sh).onclick=()=>{unsaveReading(x.id);$("#sheet").hidden=true;renderMe(el)}})});
+      ${x.text?`<p class="kicker">解讀</p><div class="ai-out">${digestMD(x.text,{label:x.title||"收藏"})}</div>`:""}<button class="btn small" type="button" id="svDel" style="align-self:flex-start">${HEART} 取消收藏</button>`,sh=>{$("#svDel",sh).onclick=()=>{unsaveReading(x.id);$("#sheet").hidden=true;renderMe(el)}})});
     $("#newDream",body).onclick=()=>{location.hash="#dream"};
     (async()=>{const box=$("#savedDreams",body);try{const st=await dreamStore();const all=(await st.list()).sort((a,b)=>(b.date+(b.created||"")).localeCompare(a.date+(a.created||"")));
       box.innerHTML=all.length?`<ul class="saved-list">${all.slice(0,12).map(d=>`<li><span class="mono mute">${esc(d.date||"")}</span><span>${esc((d.text||"").slice(0,60))}${(d.text||"").length>60?"⋯":""}</span>${d.interp?`<em>已解夢</em>`:""}</li>`).join("")}</ul>${all.length>12?`<p class="mute" style="font-size:13px">仲有 ${all.length-12} 個夢，喺「夢」頁可以睇晒。</p>`:""}`:`<p class="mute" style="font-size:14px">仲未有記錄。發完夢記低佢，日後可以睇返。</p>`}catch(e){box.innerHTML=`<p class="note">暫時載入唔到，請稍後再試。</p>`}})();
@@ -5249,7 +5534,7 @@ function route(){
   const hp=document.getElementById("hdrProfile");if(hp)hp.innerHTML=avatarHTML();
   const v=(location.hash||"#today").slice(1);const key=VIEWS[v]?v:"today";
   document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===(key==="oracle"||key==="chart"?"me":key)?"page":"false"));
-  const shx=$("#sheet");if(shx)shx.hidden=true;
+  const shx=$("#sheet");if(shx)shx.hidden=true;const dsx=$("#dsheet");if(dsx)dsx.hidden=true;
   const main=$("#main");main.innerHTML="";const sec=document.createElement("section");sec.className="view";main.appendChild(sec);
   try{VIEWS[key](sec)}catch(e){sec.innerHTML=`<p class="note">這一頁暫時未能顯示：${esc(e.message)}。請重新整理。</p>`;console.error(e)}
 }

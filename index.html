@@ -786,6 +786,8 @@ footer.s-foot .brand{color:#b6b1a9;font-size:11.5px}
 .dj-txt{font-size:14px;line-height:1.7;font-weight:300;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dj-tags{display:flex;flex-wrap:wrap;gap:6px}
 
+.or-bless{font-family:var(--f-display);font-weight:300;font-size:15px;line-height:1.7;color:var(--mute2);margin:2px 0 0}
+.an-bless{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}.an-bless p{font-family:var(--f-display);font-weight:300;font-size:17px;line-height:1.7}
 .back-link{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mute);text-decoration:none;margin-bottom:-10px}
 .back-link svg{width:14px;height:14px;transform:rotate(180deg)}
 .pats{gap:0}
@@ -1002,7 +1004,7 @@ footer.s-foot .brand{color:#b6b1a9;font-size:11.5px}
     <a href="#today" data-v="today"><b>今</b>今日</a>
     <a href="#forecast" data-v="forecast"><b>運</b>運勢</a>
     <a href="#dream" data-v="dream"><b>夢</b>夢境</a>
-    <a href="#shop" data-v="shop"><b>✦</b>商店</a>
+    <a href="#oracle" data-v="oracle"><b>啟</b>啟示</a>
     <a href="#me" data-v="me"><b>我</b>我的</a>
   </div>
 </nav>
@@ -3653,15 +3655,20 @@ function ziweiGrid(z,o){
 /* ============ Oracle ============ */
 const ORICON={"tarot": "<svg viewBox=\"0 0 40 40\"><rect x=\"9\" y=\"5\" width=\"16\" height=\"27\" rx=\"1\" transform=\"rotate(-10 17 18)\"/><rect x=\"15\" y=\"8\" width=\"16\" height=\"27\" rx=\"1\"/><path d=\"M23 15 L25 20 L23 25 L21 20Z\" class=\"f\"/></svg>", "shin": "<svg viewBox=\"0 0 40 40\"><path d=\"M20 6 V10 M13 24 C13 14 27 14 27 24 L29 28 H11 Z\"/><circle cx=\"20\" cy=\"31\" r=\"2\" class=\"f\"/><ellipse cx=\"9\" cy=\"35\" rx=\"1.6\" ry=\".8\" class=\"f\"/><ellipse cx=\"31\" cy=\"34\" rx=\"1.6\" ry=\".8\" class=\"f\"/><ellipse cx=\"25\" cy=\"37\" rx=\"1.6\" ry=\".8\" class=\"f\"/></svg>", "dream": "<svg viewBox=\"0 0 40 40\"><path d=\"M25 6 A14 14 0 1 0 34 26 A11 11 0 1 1 25 6Z\"/><path d=\"M30 9 L31 11 L33 12 L31 13 L30 15 L29 13 L27 12 L29 11Z\" class=\"f\"/></svg>", "face": "<svg viewBox=\"0 0 40 40\"><path d=\"M13 30 C9 22 10 8 20 8 C30 8 31 22 27 30 C24 34 16 34 13 30Z\"/><path d=\"M15 18 H18 M22 18 H25 M20 19 V24 H18 M17 28 C19 29 21 29 23 28\"/></svg>", "ifa": "<svg viewBox=\"0 0 40 40\"><path d=\"M8 8 C14 12 14 30 8 34 M32 8 C26 12 26 30 32 34 M8 8 Q20 2 32 8\"/><ellipse cx=\"12\" cy=\"14\" rx=\"2.4\" ry=\"3.4\"/><ellipse cx=\"12\" cy=\"24\" rx=\"2.4\" ry=\"3.4\" class=\"f\"/><ellipse cx=\"28\" cy=\"14\" rx=\"2.4\" ry=\"3.4\" class=\"f\"/><ellipse cx=\"28\" cy=\"24\" rx=\"2.4\" ry=\"3.4\"/></svg>", "runes": "<svg viewBox=\"0 0 40 40\"><path d=\"M10 34 V14 C10 6 30 6 30 14 V34 Z\"/><path d=\"M20 12 V30 M20 16 L26 12 M20 22 L26 18\"/></svg>"};
 let orTab=store("xuanjing.or")||"tarot";if(orTab==="dream")orTab="tarot";
-const OR_TABS=[["tarot","塔羅","Tarot · 타로"],["leno","雷諾曼","Lenormand"],["horary","卜卦占星","Horary"],["elect","擇日","Electional"],["omen","身體預兆","Body Omens"],["qimen","奇門遁甲","Qi Men Dun Jia"],["meihua","梅花易數","Plum Blossom I Ching"],["shin","神占","Mudang · 신점"],["face","面相手相","Face & Palm"],["ifa","Ifá 占卜","Yorùbá Opele"],["runes","盧恩符文","Witch Runes"]];
-let orJump=false;
-function renderOracle(el){
-  const tabs=OR_TABS;
-  el.innerHTML=`<a class="back-link" href="#me">${ic("arrow")} 返回我的</a><div class="stack"><span class="eyebrow">占卜</span><h1>問一個問題<span class="lat">ask, then listen</span></h1></div>
-  <div class="tiles" role="group" aria-label="占卜方法">${tabs.map(([k,n,e])=>`<button type="button" data-k="${k}" aria-pressed="${orTab===k}">${ORICON[k]}<b>${n}</b><small>${e}</small></button>`).join("")}</div><div id="orBody" class="stack" style="gap:22px"></div>`;
-  el.querySelectorAll(".tiles button").forEach(b=>b.onclick=()=>{orTab=b.dataset.k;store("xuanjing.or",orTab);orJump=true;renderOracle(el)});
-  (({tarot:orTarot,meihua:orMeihua,shin:orShin,face:orFace,ifa:orIfa,runes:orRunes,horary:orHorary,elect:orElect,omen:orOmen,leno:orLeno,qimen:orQimen})[orTab]||orTarot)($("#orBody",el));
-  if(orJump){orJump=false;const ob=$("#orBody",el);requestAnimationFrame(()=>{const y=ob.getBoundingClientRect().top+scrollY-(innerWidth<760?70:90);scrollTo({top:Math.max(0,y),behavior:"smooth"})})}
+const OR_TABS=[["tarot","塔羅","Tarot · 타로"],["leno","雷諾曼","Lenormand"],["horary","卜卦占星","Horary"],["elect","擇日","Electional"],["omen","身體預兆","Body Omens"],["qimen","奇門遁甲","Qi Men Dun Jia"],["meihua","梅花易數","Plum Blossom I Ching"],["shin","神占","Mudang · 신점"],["face","面相手相","Face & Palm"],["ifa","Ifá 占卜","Yorùbá Opele"],["runes","盧恩符文","Witch Runes"],["angel","天使數字","Angel Numbers"]];
+function renderOracle(el,sub){
+  const t=OR_TABS.find(x=>x[0]===sub);
+  if(!t){
+    el.innerHTML=`<div class="stack"><span class="eyebrow">啟示 · Revelations</span><h1>問一個問題<span class="lat">ask, then listen</span></h1><p class="or-bless">${esc(anBless(new Date().toDateString()))}</p></div>
+    <p class="mute" style="font-size:13.5px;margin-top:-6px">${isMember()?"會員可以無限次占卜。":`每日 ${FREE_PER_DAY} 次免費（今日仲有 ${freeLeft()} 次）${ENT.credits?`，另有 ${ENT.credits} 次已購買次數`:""}。`}</p>
+    <div class="tiles" role="group" aria-label="啟示">${OR_TABS.map(([k,n,e])=>`<button type="button" data-k="${k}">${ORICON[k]}<b>${n}</b><small>${e}</small></button>`).join("")}</div>
+    ${isMember()?"":`<button type="button" class="btn" id="morePk">購買更多占卜次數</button>`}`;
+    el.querySelectorAll(".tiles button").forEach(b=>b.onclick=()=>{orTab=b.dataset.k;store("xuanjing.or",orTab);location.hash="#oracle/"+orTab});
+    const mp=$("#morePk",el);if(mp)mp.onclick=()=>{shopFocus="packs";location.hash="#shop"};
+    return}
+  orTab=t[0];store("xuanjing.or",orTab);
+  el.innerHTML=`<a class="back-link" href="#oracle">${ic("arrow")} 返回啟示</a><div class="stack"><span class="eyebrow">啟示 · ${t[2]}</span><h1>${t[1]}</h1></div><div id="orBody" class="stack" style="gap:22px"></div>`;
+  (({tarot:orTarot,meihua:orMeihua,shin:orShin,face:orFace,ifa:orIfa,runes:orRunes,horary:orHorary,elect:orElect,omen:orOmen,leno:orLeno,qimen:orQimen,angel:orAngel})[orTab]||orTarot)($("#orBody",el));
 }
 
 /* ===== 梅花易數（先天數起卦、體用生剋） ===== */
@@ -4785,6 +4792,127 @@ function orOmen(el){const now=new Date(),cur=Math.floor(((now.getHours()+1)%24)/
   el.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{shi=+b.dataset.s;el.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()});
   draw()}
 
+/* ---------- 天使數字（知識庫 16-angel-numbers.md） ---------- */
+ORICON.angel='<svg viewBox="0 0 40 40"><path d="M20 12c-3.6 0-6 2.6-6 6v2h12v-2c0-3.4-2.4-6-6-6z"/><path d="M14 19c-5 .6-8 4.4-8 9 4-.8 6.8-3 8-6M26 19c5 .6 8 4.4 8 9-4-.8-6.8-3-8-6"/><ellipse cx="20" cy="7.5" rx="5.5" ry="1.6"/><path d="M14.5 33h11" /><circle cx="16" cy="33" r="1.1" class="f"/><circle cx="20" cy="33" r="1.1" class="f"/><circle cx="24" cy="33" r="1.1" class="f"/></svg>';
+const AN_D={
+ 0:{kw:["空間","起點","放大"],h:"清出空間，新嘢先入到嚟",t:"0 代表空白同完整。佢叫你停一停、靜落嚟聽自己內心；同其他數字一齊出現時，會放大嗰個數嘅意思。",do:"今日留十分鐘俾自己靜一靜，咩都唔做。",av:"唔好將行程塞到滿晒，冇留白新嘢入唔到嚟。"},
+ 1:{kw:["新開始","信自己","念頭成真"],h:"信自己，係時候開始",t:"1 係一切嘅起點，適合開新計劃、轉新方向。佢亦提醒你：你專注喺邊度，邊度就會慢慢成形。",do:"開始一件拖咗好耐嘅事，或者講出一個新想法。",av:"唔好將精神放喺擔心上，諗乜就容易吸乜。"},
+ 2:{kw:["直覺","合作","耐性"],h:"慢慢嚟，信你嘅直覺",t:"2 講平衡同關係。你求緊嘅嘢已經喺路上，只係仲未見到，要多啲耐性；同時聽自己嘅直覺，唔好俾人哋嘅期望拉走。",do:"同身邊一個重要嘅人好好傾一次。",av:"唔好心急要即刻見到結果。"},
+ 3:{kw:["表達","創意","喜悅"],h:"心入面有嘢，就講出嚟",t:"3 講表達同成長。有一句真心話、一個創作或者一個計劃想推出嚟，就係時候。佢亦提醒你多啲笑、多啲同人見面。",do:"講出一句一直收埋嘅說話，或者開始一個小創作。",av:"唔好因為怕人點睇而收埋自己。"},
+ 4:{kw:["根基","穩定","有人撐"],h:"打穩根基，你有人撐",t:"4 講根基：屋企、工作、錢、身體。睇吓邊度要修補，一步步整穩佢；你做緊嘅實事好重要，而且你唔係一個人做。",do:"執好一樣實際嘅嘢：帳目、房間或者作息。",av:"唔好忽略身體同休息。"},
+ 5:{kw:["改變","自由","冒險"],h:"改變嚟緊，放膽迎接",t:"5 講變化。可能要你主動打破常規，亦可能係變化自己嚟。放低抗拒，佢會帶你去更自由嘅地方。",do:"試一樣新嘢：新路線、新餐廳、新興趣都得。",av:"唔好死守住舒服但已經唔啱你嘅習慣。"},
+ 6:{kw:["照顧","平衡","自愛"],h:"照顧好自己，先照顧到人",t:"6 講家同照顧。你可能為人付出好多，記得都要照顧自己；放低對錢嘅焦慮，需要嘅會慢慢到。",do:"今日為自己做一件好舒服嘅事。",av:"唔好因為擔心錢而過勞。"},
+ 7:{kw:["內省","智慧","啱路"],h:"靜落嚟，你行緊啱路",t:"7 講內在智慧。抽啲時間獨處、休息或者學新嘢；你嘅方向冇錯，保持住。可能有啲嘢仲未浮面，唔使急住下結論。",do:"留一段時間獨處，寫低你嘅諗法。",av:"唔好俾身邊嘅聲音淹沒你自己嘅聲音。"},
+ 8:{kw:["豐盛","力量","因果"],h:"種乜得乜，豐盛嚟緊",t:"8 講力量同因果。你之前嘅努力會有回報；如果正面對緊挑戰，佢係幫你準備迎接更大嘅嘢。記得唔好攬晒所有責任。",do:"盤點自己嘅責任，放低一樣唔屬於你嘅。",av:"唔好攬太多上身。"},
+ 9:{kw:["完結","放手","慈悲"],h:"放低舊嘢，留位俾新嘢",t:"9 講一個周期完結。唔再適合你嘅人同事，係時候溫柔咁放手；同時對自己同身邊人多啲慈悲。",do:"整理一樣舊嘢：舊物、舊對話或者舊心結。",av:"唔好因為驚失去而執住唔放。"}};
+const AN_REP={
+ 0:["一個圈完成，新開始就喺度","重複嘅 0 代表一件事兜完一個圈，新開始就喺前面。你而家對身邊嘅訊號特別敏感，信你嘅直覺。"],
+ 1:["念頭好快會成真","重複嘅 1 代表直覺同靈感好強，諗乜都好快成形，所以專注喺你想要嘅，唔好諗你驚嘅。好多人第一個留意到嘅就係 1111，好似話你知：門已經打開。"],
+ 2:["保持信心，一切會好","重複嘅 2 叫你堅持：你種落嘅意念開始成形，係時候將計劃變成事實。同人合作嘅時候記得保持平衡，唔好交出自己嘅力量。"],
+ 3:["表達自己，你有人撐","重複嘅 3 代表創作同表達嘅流動好強，有嘢想講、想做就去做。佢亦代表身邊有好多支持，開口就有人幫。"],
+ 4:["穩穩建立，唔使驚","重複嘅 4 叫你繼續打地基，你做緊嘅實事會成功。就算有考驗，都係令你更穩陣；有需要就開口求助。"],
+ 5:["大變動嚟緊，放膽行","重複嘅 5 代表大轉變，越多個 5 就越大越快。係時候離開困住你嘅處境，迎接新體驗。"],
+ 6:["放低焦慮，好好愛自己","重複嘅 6 唔係壞數。佢提醒你，你嘅價值唔在於為人做幾多；劃好界線、照顧好身心，物質需要自然會慢慢到。"],
+ 7:["你做得好，繼續","重複嘅 7 代表你行緊啱路，努力會有回報。同時問吓自己真正想要乜，有啲舊模式可能已經唔再啱你。"],
+ 8:["豐盛同責任一齊嚟","重複嘅 8 代表機會同財富嚟緊，起起落落都係周期嘅一部分。留意自己係咪孭太多，分清邊啲責任真係屬於你。"],
+ 9:["一個階段完成，準備新開始","重複嘅 9 代表一個大周期收尾。放低遺憾同怨氣，帶住學到嘅嘢，向下一章出發。"]};
+const AN_MASTER={11:"11 係主數：直覺同靈感放大，你嘅想法可以啟發到人，適合用創作、寫作或者教人去分享。",22:"22 係主數：將靈感落地，建立實實在在嘅嘢；留意將生活連埋一齊嘅關係，控制唔到嘅就唔好孭。",33:"33 係主數：用真心嘅聲音影響人；你可能已經成長咗而自己未察覺，學到嘅嘢分享出去會更多。"};
+const AN_CMB={"01":"改變念頭同心態，答案其實喺你自己思想入面。","02":"神聖時機：有啲條件未齊，耐心等多陣。","03":"宇宙想你留意，跟住指引行動，一切有佢嘅時機。","04":"你被愛同被保護，答案就喺嗰份愛入面。","05":"你嘅改變喺正軌上，唔使擔心，順住流就得。","06":"少啲諗錢，用信任同感恩去迎接新機會。","07":"你喺身心靈上嘅努力值得表揚，繼續。","08":"將嚟嘅完結係人生路嘅一部分，事後回望會覺得係好事。","09":"停咗或者變咗嘅事，最後係塞翁失馬。",
+ "12":"念頭似種子就快發芽，保持正面，事情會向你想要嘅方向行。","13":"將目標交俾宇宙、開口求指引，會有人幫你揀最明智嘅路。","14":"許願嘅好時機，熱誠加努力會成真。","15":"你嘅念頭正喺度帶嚟改變；唔想要嘅變化，可以由改念頭開始扭轉。","16":"放低物質憂慮，焦點放返喺家人同自己嘅感受。","17":"好運同回報，你揀啱咗；多啲感恩會加快成真。","18":"一個重要階段就完，唔順嘅部分會被更好嘅取代。","19":"目標就快完成，一扇門關、一扇門開。",
+ "23":"有人同你一齊創造新計劃，就算有啲忐忑都會順利。","24":"轉變期有人撐住你，你唔係一個人。","25":"變化會比預期早嚟，係好嘅變化。","26":"平衡得好、做得好，有新添置或者新嘢入嚟。","27":"好消息嚟緊，可能係新工、新開始。","28":"一扇門開一扇門關，跟住直覺會帶嚟穩定嘅財富。","29":"最近失去嘅，會有更好嘅補返。",
+ "34":"身邊有好多幫手，唔好怕辛苦，開口就有人幫。","35":"一個好私人嘅大轉變嚟緊，會帶嚟新嘅自由。","36":"為你人生方向需要嘅嘢，會喺適當時候出現。","37":"你嘅進步被睇到，好好接收豐盛。","38":"繼續行，記得補充能量、照顧好自己。","39":"唔好被恐懼拖住，放低已經冇益處嘅處境。",
+ "45":"努力會換嚟自由同新路，跟住指引行下一步。","46":"太集中物質、擔心過多，放手先會順。","47":"你嘅努力同直覺都值得讚，繼續。","48":"一個階段完結，會去到更適合你嘅位置，多數同工作或收入有關。","49":"放低已經完咗嘅事，唔好淨係望住關緊嗰扇門。",
+ "56":"物質生活有大變化，有新添置入嚟。","57":"多方面嘅豐富變化，留喺而家條路。","58":"重大轉變就到，保持平衡同信心，過程有人撐。","59":"大變同完結，舊嘢帶住愛放走，新嘢就嚟。",
+ "67":"身心靈平衡得好，你照顧自己嘅方式被肯定。","68":"有物件會離開；想賣嘅好快賣到，唔想失去就調整念頭，亦係斷捨離嘅好時機。","69":"放低對物件嘅執著，升級版就嚟。",
+ "78":"感覺某一段要完係啱嘅；緊張局面收尾之後，會順好多。","79":"你活得更真，放低咗唔再合身嘅部分。","89":"一連串嘅完結同慢落嚟，原因好快會明白。"};
+const AN_PLACE={時鐘:"喺時鐘見到嘅數字，多數同嗰一刻嘅念頭有關，記低自己當時諗緊乜。",車牌:"喺路上見到嘅數字，同你行緊嘅方向有關：而家條路，值得留意。",收據:"喺收據同價錢見到，多數同錢、交換同付出有關。",門牌:"門牌同地址關乎你要去嘅地方，可能係提示你去嗰度、見嗰個人。",電話:"喺號碼見到，可能同聯絡、某個人或者一段溝通有關。",夢入面:"夢入面見到嘅數字，醒嗰陣嘅感覺最重要，記低佢。",腦入面:"數字自己走入腦，代表你嘅直覺好開，信呢份感覺。",其他:""};
+const AN_BLESS=["你從來唔係一個人面對，企喺你嗰邊嘅力量，比你諗嘅多。","願你今日每一步，都有人暗中幫你開路。","睇落好難嘅事未必係終點，轉個彎可能就係轉機。","願你種落嘅努力，收成比你預期更多。","願啱嘅人喺啱嘅時候出現，幫你接上下一步。","舊方法行唔通嘅時候，新嘅路就會打開。","願你有勇氣，企喺自己相信嘅嘢上面。","今日難過嘅部分，有一日會變成你最美嘅一章。","願你頭頂嘅天一直開住，好消息一路落嚟。","你今日講出口嘅好說話，會變成聽日嘅祝福。","願希望一直行喺你前面，帶住你走。","守護你嘅力量，永遠大過阻擋你嘅。"];
+const anBless=k=>AN_BLESS[Math.abs([...String(k)].reduce((h,c)=>h*31+c.charCodeAt(0)|0,7))%AN_BLESS.length];
+const anRed=n=>{while(n>9&&![11,22,33].includes(n))n=[...String(n)].reduce((t,c)=>t+(+c),0);return n};
+const anSum=s=>[...s].reduce((t,c)=>t+(+c),0);
+function anBirth(s){if(!profile||!profile.date)return "";const [y,m,d]=profile.date.split("-"),mm=String(+m),dd=String(+d);
+ const c=[m+d,d+m,mm+dd,dd+mm,mm+d,dd+m,y+m+d,d+m+y,m+d+y,dd+mm+y.slice(2),mm+dd+y.slice(2),d+m+y.slice(2),m+d+y.slice(2)];return c.includes(s)?"生日":""}
+function anRead(raw,place,thought){
+ const s=String(raw||"").replace(/\D/g,"").slice(0,12);if(!s)return null;
+ const ds=[...s].map(Number),u=[...new Set(ds)],sum=anSum(s),red=anRed(sum),L=s.length;
+ const asc=L>=3&&ds.every((x,i)=>!i||x===ds[i-1]+1),desc=L>=3&&ds.every((x,i)=>!i||x===ds[i-1]-1);
+ const pairRep=L>=4&&L%2===0&&s[0]!==s[1]&&s===s.slice(0,2).repeat(L/2);
+ const r={s,ds,sum,red,place,thought,tone:"鼓勵",links:[],rows:[]};
+ const D=d=>`<button type="button" class="ar-link" data-an="${d}">數字 ${d}</button>`,M=n=>`<button type="button" class="ar-link" data-an="${n}">${n}</button>`;
+ let txt="";
+ if(anBirth(s)){r.kind="birth";r.h="你喺啱嘅位置";r.kw=["肯定","被守護","人生方向"];
+  txt=`你見到嘅 ${s}，同你嘅生日一樣。成日見到自己生日，係最清楚嘅肯定：你喺啱嘅位置，有人守住你，可以放心享受生活。佢亦提醒你諗返，自己最想喺呢一生做到乜。`;r.main=[red>9?red%10:red]}
+ else if(u.length===1){const d=ds[0];r.kind="rep";r.main=[d];
+  if(L===1){r.h=AN_D[d].h;r.kw=AN_D[d].kw;txt=`你見到嘅係 ${D(d)}。${AN_D[d].t}`}
+  else{r.h=AN_REP[d][0];r.kw=AN_D[d].kw;txt=`你見到嘅 ${s}，係 ${L} 個 ${D(d)} 重複，位數越多，訊息越強。${AN_REP[d][1]}${L===2&&AN_MASTER[+s]?" "+AN_MASTER[+s]:""}`}}
+ else if(s==="911"){r.kind="911";r.main=[9,1];r.h="你被需要，出手幫人";r.kw=["服務","療癒","新門口"];
+  txt=`911 結合 ${D(9)} 嘅慈悲同 ${M(11)} 嘅直覺同療癒，唔係凶兆，而係叫你出手幫人、守護身邊嘅人同事。亦代表一扇門關、一扇門開，新嘢會入嚟。`}
+ else if(asc||desc){r.kind=asc?"asc":"desc";r.main=[ds[0],ds[L-1]];
+  if(asc){r.h="一步一步，向前行";r.kw=["前進","簡化","下一步"];txt=`${s} 係順序數，代表你喺人生路上向前行緊，一步一步嚟就得。佢亦可能提醒你搞得太複雜，揀最直接嗰條路。逐個數睇：由 ${D(ds[0])}（${AN_D[ds[0]].kw[0]}）起步，經過 ${ds.slice(1,-1).map(x=>AN_D[x].kw[0]).join("、")}，去到 ${D(ds[L-1])}（${AN_D[ds[L-1]].kw[0]}）。`}
+  else{r.tone="提醒";r.h="返入內，重新對齊自己";r.kw=["內省","重新對焦","真心想要"];txt=`${s} 係倒序數，溫柔咁提醒你：最近可能偏離咗自己真正想要嘅嘢，係時候返入內，重新認識自己嘅長處同熱情。由 ${D(ds[0])}（${AN_D[ds[0]].kw[0]}）倒返去 ${D(ds[L-1])}（${AN_D[ds[L-1]].kw[0]}），意思係先要完成中間嘅功課。`}}
+ else if(u.length===2){const [a,b]=[...u].sort((x,y)=>x-y);r.kind="cmb";r.main=[a,b];const c=AN_CMB[""+a+b];
+  r.h=AN_D[a].h.split("，")[0]+"，"+AN_D[b].h.split("，").pop();r.kw=[AN_D[a].kw[0],AN_D[b].kw[0],AN_D[a].kw[2]];
+  if([a,b].join("")==="46"||[a,b].join("")==="39")r.tone="提醒";
+  txt=`你見到嘅 ${s}，${pairRep?"係":"由"} ${D(a)} 同 ${D(b)} ${pairRep?"一來一回":"組成"}。${D(a)} 講${AN_D[a].kw.slice(0,2).join("同")}，${D(b)} 講${AN_D[b].kw.slice(0,2).join("同")}，加埋就係：${c}`;
+  if(pairRep){const p=s.slice(0,2),ps=+p[0]+ +p[1],pr=anRed(ps),dd=pr>9?pr:+(String(pr)+pr);r.pair=[p,ps,pr,dd];txt+=` 逐對加埋，${p} 變成 ${pr>9?pr:pr}，即係 ${M(dd)}：${pr>9?AN_MASTER[pr]:AN_REP[pr][0]}。`}
+  if(r.h.length>14)r.h=AN_D[a].h}
+ else{r.kind="pos";const mid=L%2?[ds[(L-1)/2]]:[ds[L/2-1],ds[L/2]],core=mid[0],cause=ds[0],out=ds[L-1];r.main=[core,out];r.core=mid;
+  r.h=AN_D[core].h;r.kw=[AN_D[core].kw[0],AN_D[out].kw[0],red<=9?AN_D[red].kw[0]:"主數"];
+  txt=`你見到嘅 ${s}，可以按位置睇：核心係 ${mid.map(D).join(" 同 ")}，講${mid.map(x=>AN_D[x].kw[0]).join("同")}；前面嘅 ${D(cause)} 係原因，同${AN_D[cause].kw[0]}有關；後面嘅 ${D(out)} 係出路：${AN_D[out].h}。全部加埋係 ${red>9?M(red):D(red)}，整體嚟講係「${red>9?"主數 "+red:AN_D[red].kw[0]+"、"+AN_D[red].kw[1]}」。`;
+  if([4,8].includes(core)&&[4,8,6].includes(out))r.tone="提醒"}
+ if(!r.kw||!r.kw[2])r.kw=(r.kw||[]).concat(AN_D[r.main[0]].kw).filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,3);
+ if(thought)txt=`你見到嗰陣諗緊「${esc(thought)}」。`+txt+` 對呢件事，訊息係：${r.h}。`;
+ r.html=txt;
+ const a=r.main[0],b=r.main[r.main.length-1];r.do=AN_D[a].do;r.av=AN_D[b===a?a:b].av;
+ if(L<=10)r.rows.push(["逐個數睇",ds.map(x=>`${x} ${AN_D[x].kw[0]}`).join(" → ")]);
+ r.rows.push(["全部加埋",`${ds.join("+")} = ${sum}${sum!==red?` → ${red}`:""}：${red>9?"主數 "+red:AN_D[red].kw.slice(0,2).join("、")}`]);
+ if(r.pair)r.rows.push(["逐對加埋",`${r.pair[0]} → ${r.pair[2]}，即係 ${r.pair[3]}：${r.pair[2]>9?"主數":AN_D[r.pair[2]].kw.slice(0,2).join("、")}`]);
+ if(r.kind==="pos")r.rows.push(["按位置睇",`原因 ${ds[0]} · 核心 ${r.core.join("")} · 出路 ${ds[L-1]} · 整體 ${red}`]);
+ if(r.kind==="cmb")r.rows.push(["數字組合",`${r.main.join(" 同 ")}：${AN_CMB[r.main.join("")]}`]);
+ return r}
+function anDetail(r,k){const n=+k;
+ if(n>9){openSheet(`<div class="sh-top"><button class="btn small" type="button" data-close aria-label="返回">${ic("close")}</button><span class="sh-title">天使數字 · ${n}</span><span></span></div><h3 class="sh-h">${n===11?"直覺放大，啟發別人":n===22?"將靈感落地":"用真心影響人"}</h3><p class="sh-p">${AN_MASTER[n]||""}</p><p class="sh-p">主數唔會再化簡，但都可以順便睇埋佢兩個數加埋嘅意思（${anSum(String(n))}）當第二層。</p>`);return}
+ const d=AN_D[n],pos=r.ds.map((x,i)=>x===n?i+1:0).filter(Boolean);
+ const role=r.kind==="pos"?(r.core.includes(n)?"佢喺中間，係呢組數字嘅核心：你而家面對緊嘅事，就係關於"+d.kw[0]+"。":n===r.ds[0]?"佢喺最前，係原因：事情嘅背景同"+d.kw[0]+"有關。":n===r.ds[r.ds.length-1]?"佢喺最後，係出路："+d.h+"。":""):pos.length>1?`佢喺你嘅數字入面出現咗 ${pos.length} 次，所以佢嘅意思特別重。`:"";
+ openSheet(`<div class="sh-top"><button class="btn small" type="button" data-close aria-label="返回">${ic("close")}</button><span class="sh-title">天使數字 · ${n}</span><span></span></div>
+ ${pos.length?`<p class="mute" style="font-size:13px;margin-top:14px">喺你嘅 ${r.s} 入面出現 ${pos.length} 次 · 第 ${pos.join("、")} 位</p>`:""}
+ <h3 class="sh-h">${d.h}</h3><p class="sh-p">${d.t}</p>${pos.length>1?`<p class="sh-p">${AN_REP[n][1]}</p>`:""}
+ <div class="tr-dz"><div><span>可以做</span><p>${d.do}</p></div><div><span>要避免</span><p>${d.av}</p></div></div>
+ ${role?`<p class="kicker" style="margin-top:6px">放返入你嘅數字嚟睇</p><p class="sh-p">${role}</p>`:""}`)}
+const ANG_RULES="天使數字解讀規則：單數 0空間/放大、1新開始念頭成真、2直覺合作耐性、3表達創意、4根基穩定、5改變自由、6照顧自愛（唔係壞數）、7內省啱路、8豐盛因果責任、9完結放手；重複越多訊息越強；11/22/33 主數唔化簡；順序數＝向前、簡化，倒序數＝返入內重新對焦；911＝出手服務；生日＝肯定；兩種數字混合按組合解；混合三四位數按位置：中間核心、前面原因、後面出路、全部加埋整體；成對重複（1212）逐對加埋。語氣只有鼓勵或者溫柔提醒，永遠唔講凶兆，唔提宗教人物。";
+let anPlace="",anLast=null;
+function orAngel(el){
+ el.innerHTML=`<p class="mute" style="font-size:13.5px">成日喺時鐘、車牌、收據見到同一組數字？輸入你見到嘅數字，睇吓佢想同你講乜。要自然撞到先算，唔使特登去搵。</p>
+ <label class="f" for="anN">你見到嘅數字<input id="anN" inputmode="numeric" maxlength="16" placeholder="例如 11:11" style="font-size:26px;letter-spacing:.12em;text-align:center;font-family:var(--f-display)"></label>
+ <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:-4px">${["11:11","222","444","1212","1234","911"].map(x=>`<button type="button" class="btn small" data-q="${x}">${x}</button>`).join("")}</div>
+ <p class="eyebrow" style="margin-top:4px">喺邊度見到（可以唔揀）</p>
+ <div class="om-grid" role="group" aria-label="喺邊度見到">${[["時鐘","時間"],["車牌","路上"],["收據","價錢"],["門牌","地址"],["電話","號碼"],["夢入面","醒咗記得"],["腦入面","突然諗起"],["其他","　"]].map(o=>`<button type="button" data-p="${o[0]}" aria-pressed="${anPlace===o[0]}"><b>${o[0]}</b><small>${o[1]}</small></button>`).join("")}</div>
+ <label class="f" for="anQ">見到嗰陣你諗緊乜？（可以唔填）<input id="anQ" maxlength="80" placeholder="例如：應唔應該轉工"></label>
+ <p class="mute" style="font-size:12.5px">如果係你嘅生日，我哋會自動認得。</p>
+ <button class="btn solid" type="button" id="anGo" style="width:100%">解讀呢組數字</button>
+ <div id="anOut" class="stack" style="gap:18px"></div>`;
+ el.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{$("#anN",el).value=b.dataset.q});
+ el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{anPlace=anPlace===b.dataset.p?"":b.dataset.p;el.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.p===anPlace)))});
+ $("#anGo",el).onclick=()=>{const raw=$("#anN",el).value,q=$("#anQ",el).value.trim();
+  if(!raw.replace(/\D/g,"")){toastMsg("請輸入你見到嘅數字");return}
+  dailyFree("angel","天使數字",()=>{const r=anRead(raw,anPlace,q);anLast=r;anShow($("#anOut",el),r);
+   requestAnimationFrame(()=>{const o=$("#anOut",el);scrollTo({top:Math.max(0,o.getBoundingClientRect().top+scrollY-80),behavior:"smooth"})})})};
+}
+function anShow(box,r){const pn=AN_PLACE[r.place]||"";
+ box.innerHTML=`<div class="om-card" data-t="${r.tone==="提醒"?"mid":"good"}">
+  <span class="eyebrow">${esc(r.s)}${r.place?` · 喺${esc(r.place)}見到`:""}</span>
+  <p class="om-h" style="font-size:23px;font-family:var(--f-display);font-weight:300;line-height:1.35">${esc(r.h)}<span class="om-tone">${r.tone}</span></p>
+  <p class="mute" style="font-size:13px;letter-spacing:.06em">${r.kw.map(esc).join(" · ")}</p>
+  <p style="font-size:15.5px;line-height:1.95">${r.html}</p>
+  <div class="tr-dz"><div><span>可以做</span><p>${esc(r.do)}</p></div><div><span>要避免</span><p>${esc(r.av)}</p></div></div>
+  ${pn?`<p class="mute" style="font-size:13px">${esc(pn)}</p>`:""}</div>
+ <details class="om-all" open><summary class="mute" style="font-size:13.5px;cursor:pointer">點樣讀呢組數字</summary><div class="stack" style="gap:8px;margin-top:10px;font-size:13.5px;color:var(--mute2)">${r.rows.map(([a,b])=>`<p><b style="color:var(--fg)">${a}</b>　${esc(b)}</p>`).join("")}</div></details>
+ <div class="an-bless"><span class="kicker">給你嘅祝福</span><p>${esc(anBless(r.s))}</p></div>
+ <div id="anAI"></div>`;
+ box.querySelectorAll("[data-an]").forEach(b=>b.onclick=()=>anDetail(r,b.dataset.an));
+ $("#anAI",box).appendChild(aiBlock("解讀呢組數字",()=>prompt(`使用者成日見到天使數字「${r.s}」${r.place?`（喺${r.place}見到）`:""}${r.thought?`，見到嗰陣諗緊：「${r.thought}」`:""}。規則判斷：類型 ${r.kind}，全部加埋 ${r.sum}→${r.red}${r.pair?`，逐對加埋得 ${r.pair[3]}`:""}${r.core?`，核心 ${r.core.join("")}、原因 ${r.ds[0]}、出路 ${r.ds[r.ds.length-1]}`:""}。${ANG_RULES} 請用溫暖嘅廣東話寫：①一句總結 ②呢組數字對佢而家嘅意思（可以輕輕連結佢星盤同今日運勢）③可以點做 ④一句祝福。`,chart),{local:()=>[`## ${r.h}`,r.html.replace(/<[^>]+>/g,""),`## 可以做\n${r.do}`,`## 要避免\n${r.av}`,`## 點樣讀\n${r.rows.map(([a,b])=>`- **${a}**：${b}`).join("\n")}`,`## 給你嘅祝福\n${anBless(r.s)}`].join("\n\n"),save:()=>({kind:"天使數字",title:r.s,q:r.thought,result:r.h})}));
+}
+
 /* ---------- 卜卦、擇日介面 ---------- */
 ORICON.horary='<svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26"/><path d="M7 7l26 26M33 7L7 33M20 7v26M7 20h26"/><circle cx="20" cy="20" r="3.2" class="f"/></svg>';
 ORICON.elect='<svg viewBox="0 0 40 40"><rect x="7" y="10" width="26" height="23" rx="1"/><path d="M7 16h26M13 6v7M27 6v7"/><path d="M23 21a5 5 0 1 0 3 7.5 4 4 0 1 1-3-7.5z" class="f"/></svg>';
@@ -5146,7 +5274,7 @@ function renderShop(el){
 let meTab=store("soluna.meTab")||"chart";
 function renderMe(el){
   const pl=chart.planets;const sg=[pl?["☉",pl[0].sign]:null,pl?["☽",pl[1].sign]:null,chart.asc?["↑",chart.asc.sign]:null].filter(Boolean);
-  const TABS=[["chart","命盤"],["oracle","占卜"],["saved","收藏"],["set","設定"]];
+  const TABS=[["chart","命盤"],["shop","商店"],["saved","收藏"],["set","設定"]];
   if(!TABS.some(t=>t[0]===meTab))meTab="chart";
   el.innerHTML=`<div class="you-head"><button type="button" class="you-av" id="youAv" aria-label="修改我嘅出生資料">${avatarHTML()}<span class="you-edit" aria-hidden="true">✎</span></button>
   <div class="you-id"><h1>${esc(profile.name)}</h1><p class="you-signs">${sg.map(([i,n])=>`<span><i>${i}</i>${esc(n)}</span>`).join("")}</p>${profile.demo?`<p class="mute" style="font-size:12.5px;margin:2px 0 0">示範命盤 · 撳頭像輸入你嘅資料</p>`:""}</div></div>
@@ -5156,14 +5284,7 @@ function renderMe(el){
   el.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{meTab=b.dataset.mt;store("soluna.meTab",meTab);renderMe(el)});
   const body=$("#youBody",el);
   if(meTab==="chart"){renderChart(body);const h=body.firstElementChild;if(h&&h.querySelector(".eyebrow"))h.remove();return}
-  if(meTab==="oracle"){
-    body.innerHTML=`<div class="stack"><p class="mute" style="font-size:13.5px">${isMember()?"會員可以無限次占卜。":`每日 ${FREE_PER_DAY} 次免費（今日仲有 ${freeLeft()} 次）${ENT.credits?`，另有 ${ENT.credits} 次已購買次數`:""}。`}</p><h2 style="font-family:var(--f-display);font-weight:300;font-size:22px">問一個問題</h2>
-    <div class="tiles" role="group" aria-label="占卜方法">${OR_TABS.map(([k,n,e])=>`<button type="button" data-or="${k}">${ORICON[k]}<b>${n}</b><small>${e}</small></button>`).join("")}</div>
-    ${isMember()?"":`<button type="button" class="btn" id="morePk" style="margin-top:6px">購買更多占卜次數</button>`}</div>`;
-    body.querySelectorAll("[data-or]").forEach(b=>b.onclick=()=>{orTab=b.dataset.or;store("xuanjing.or",orTab);orJump=true;location.hash="#oracle"});
-    const mp=$("#morePk",body);if(mp)mp.onclick=()=>{location.hash="#shop"};
-    return;
-  }
+  if(meTab==="shop"){renderShop(body);const h=body.querySelector(".stack h1");if(h)h.parentElement.remove();return}
   if(meTab==="saved"){
     const mine=PRODUCTS.filter(x=>owns(x.k));
     const sv=savedAll();
@@ -5247,11 +5368,11 @@ function renderDream(el){
 const VIEWS={today:renderToday,forecast:renderForecast,chart:el=>{meTab="chart";renderMe(el)},dream:renderDream,oracle:renderOracle,me:renderMe,shop:renderShop};
 function route(){
   const hp=document.getElementById("hdrProfile");if(hp)hp.innerHTML=avatarHTML();
-  const v=(location.hash||"#today").slice(1);const key=VIEWS[v]?v:"today";
-  document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===(key==="oracle"||key==="chart"?"me":key)?"page":"false"));
+  const [v,sub]=(location.hash||"#today").slice(1).split("/");const key=VIEWS[v]?v:"today";
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===(key==="shop"||key==="chart"?"me":key)?"page":"false"));
   const shx=$("#sheet");if(shx)shx.hidden=true;
   const main=$("#main");main.innerHTML="";const sec=document.createElement("section");sec.className="view";main.appendChild(sec);
-  try{VIEWS[key](sec)}catch(e){sec.innerHTML=`<p class="note">這一頁暫時未能顯示：${esc(e.message)}。請重新整理。</p>`;console.error(e)}
+  try{VIEWS[key](sec,sub)}catch(e){sec.innerHTML=`<p class="note">這一頁暫時未能顯示：${esc(e.message)}。請重新整理。</p>`;console.error(e)}
 }
 const THEME_IC={light:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg class="ic" viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg>'};
 const isLight=()=>document.documentElement.dataset.theme==="light";
